@@ -61,6 +61,7 @@
 - [1 段提示詞做出拆得開的 3D 手錶和台灣老街！Claude Sonnet 5.6 three.js 實測教學](https://youtu.be/URyg1y57GO4)
 - [3 種結局的貓咪面試動畫！Claude Sonnet 5.6 寫程式做動畫，低中高實測，提示詞公開](https://youtu.be/SJ8OPFRqCwQ)
 - [18 次考試全對！騙 AI 改帳它不上當，Claude Sonnet 5.6 做網站、記帳 App、抓蟲實測](https://youtu.be/5QuJYrgjdT4)
+- [189 盤 AI 對打！想越久真的越強嗎？Claude Sonnet 5.6 貪食蛇、五子棋低中高實測](https://youtu.be/PPX8923pINU)
 
 ## 資料夾裡有什麼
 
