@@ -2,7 +2,7 @@
 
 同一段提示詞，請 Claude Sonnet 5.6 用三種強度各做一次：9 件作品、4 種考試、11 題快問快答。想得越久，花的時間是 2.8 倍，檢查表卻只多過 1 項；真正拉開差距的，是沒有標準答案的對戰題。
 
-**打開全部成品：https://emilyduet.github.io/sonnet-demos/**　｜　[跟它寫的五子棋程式下一盤](https://emilyduet.github.io/sonnet-demos/gomoku/)
+**打開全部成品：https://emilyduet.github.io/sonnet-demos/**　｜　[跟它寫的五子棋程式下一盤](https://emilyduet.github.io/sonnet-demos/gomoku/)　｜　[影片播放清單](https://www.youtube.com/playlist?list=PLWHvAPQGYkFA)
 
 ![成品畫面](thumbs/OG.jpg)
 
@@ -53,6 +53,10 @@
 | [小錢包](https://emilyduet.github.io/sonnet-demos/works/money/low/) | low | 1 分 51 秒 | 20,130 | 2,399 | 622 | 9／10 |
 | [小錢包](https://emilyduet.github.io/sonnet-demos/works/money/medium/) | medium | 2 分 12 秒 | 23,714 | 5,371 | 766 | 10／10 |
 | [小錢包](https://emilyduet.github.io/sonnet-demos/works/money/high/) | high | 4 分 06 秒 | 42,688 | 19,156 | 1,152 | 10／10 |
+
+## 影片
+
+- [27 份成品實測！Claude Sonnet 5.6 低、中、高強度差多少？速度、token、花費一次看懂](https://youtu.be/J9M_SGJdUTY)
 
 ## 資料夾裡有什麼
 
