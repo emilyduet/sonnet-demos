@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<!-- EmilyDuet:start -->
+<!--
+  透明機芯（Claude Sonnet 5.6，強度 low）
+  製作：EmilyDuet（YouTube）https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ
+  原版：https://emilyduet.github.io/sonnet-demos/works/watch/low/
+  專案：https://github.com/emilyduet/sonnet-demos
+  授權：CC BY-NC 4.0。可以分享和修改，請保留這段、標示 EmilyDuet 並附上原版連結；不可以商業使用。
+-->
+<link rel="canonical" href="https://emilyduet.github.io/sonnet-demos/works/watch/low/"><meta name="author" content="EmilyDuet"><meta name="copyright" content="EmilyDuet，CC BY-NC 4.0"><link rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "透明機芯（Claude Sonnet 5.6，強度 low）", "url": "https://emilyduet.github.io/sonnet-demos/works/watch/low/", "author": {"@type": "Organization", "name": "EmilyDuet", "url": "https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ"}, "license": "https://creativecommons.org/licenses/by-nc/4.0/", "isBasedOn": "https://github.com/emilyduet/sonnet-demos"}</script>
+<!-- EmilyDuet:end -->
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>透明機芯｜可拆解的 3D 機械錶</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; }
+  body {
+    background: radial-gradient(ellipse at 50% 42%, #2c3646 0%, #151a24 55%, #090b10 100%);
+    color: #eef1f6; font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+    -webkit-user-select: none; user-select: none;
+  }
+  canvas { position: fixed; inset: 0; display: block; touch-action: none; cursor: grab; }
+  canvas:active { cursor: grabbing; }
+  header { position: fixed; top: max(16px, env(safe-area-inset-top)); left: 0; right: 0; text-align: center; pointer-events: none; }
+  h1 { font-size: 22px; letter-spacing: .3em; padding-left: .3em; font-weight: 600; }
+  header p { font-size: 13px; color: #9aa6b8; margin-top: 4px; }
+  #lines { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  #card {
+    position: fixed; left: 40px; top: 34%; width: 320px; padding: 18px 20px;
+    background: rgba(18, 23, 33, .88); border: 1px solid rgba(255, 190, 90, .5); border-radius: 14px;
+    opacity: 0; transition: opacity .25s; pointer-events: none;
+  }
+  #card.on { opacity: 1; }
+  #card h2 { font-size: 22px; color: #ffc875; margin-bottom: 8px; }
+  #card div { font-size: 16px; line-height: 1.7; }
+  #panel {
+    position: fixed; left: 50%; transform: translateX(-50%); bottom: max(18px, env(safe-area-inset-bottom));
+    width: min(560px, calc(100% - 24px)); display: flex; align-items: center; gap: 12px;
+    padding: 6px 18px; background: rgba(18, 23, 33, .75); border: 1px solid rgba(255,255,255,.1); border-radius: 40px;
+    font-size: 15px; white-space: nowrap;
+  }
+  input[type=range] { flex: 1; min-width: 0; height: 44px; background: transparent; -webkit-appearance: none; appearance: none; touch-action: none; }
+  input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, #8a6a3a, #ffc875); }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; margin-top: -12px; border-radius: 50%; background: #f4f6fa; border: 4px solid #d99c48; cursor: pointer; }
+  input[type=range]::-moz-range-track { height: 6px; border-radius: 3px; background: #b98c4c; }
+  input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: #f4f6fa; border: 4px solid #d99c48; }
+  #error { position: fixed; inset: 0; display: none; place-content: center; text-align: center; padding: 30px; line-height: 2; }
+  @media (max-width: 700px) {
+    h1 { font-size: 19px; }
+    #card { left: 12px; right: 12px; width: auto; top: auto; bottom: calc(max(18px, env(safe-area-inset-bottom)) + 70px); padding: 12px 16px; }
+    #card h2 { font-size: 19px; margin-bottom: 4px; }
+    #card div { font-size: 15px; line-height: 1.6; }
+  }
+</style>
+<script type="importmap">
+{ "imports": { "three": "../../../vendor/three/build/three.module.js", "three/addons/": "../../../vendor/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<header><h1>透明機芯</h1><p id="hint">拖曳旋轉・滾輪或雙指縮放・點零件看說明</p></header>
+<svg id="lines"><line id="leader" stroke="#ffc875" stroke-width="1.5" opacity="0"/><circle id="dot" r="5" fill="#ffc875" opacity="0"/></svg>
+<div id="card"><h2 id="pname"></h2><div id="pdesc"></div></div>
+<div id="panel"><span>組合</span><input id="slider" type="range" min="0" max="1000" value="0" aria-label="拆解"><span>拆解</span></div>
+<div id="error">畫面無法啟動。<br>請透過本機網頁伺服器開啟這個資料夾（直接雙擊檔案時，瀏覽器會擋下模組），<br>並確認瀏覽器支援 WebGL。</div>
+<script>
+  setTimeout(() => { if (!window.__ready) document.getElementById('error').style.display = 'grid'; }, 5000);
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const TAU = Math.PI * 2;
+const DEMO = new URLSearchParams(location.search).get('demo') === '1';
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+document.body.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(28, 1, 1, 600);
+const envMap = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environment = envMap;
+const sun = new THREE.DirectionalLight(0xffffff, 1.6);
+sun.position.set(-12, 16, 24);
+scene.add(sun);
+const rim = new THREE.DirectionalLight(0x9fc4ff, 1.2);
+rim.position.set(18, -8, -14);
+scene.add(rim);
+
+const pivot = new THREE.Group();
+const model = new THREE.Group();
+pivot.add(model);
+scene.add(pivot);
+
+/* ---------- 貼圖與材質 ---------- */
+function canvasTexture(size, draw, color) {
+  const c = document.createElement('canvas');
+  c.width = c.height = size;
+  draw(c.getContext('2d'), size);
+  const t = new THREE.CanvasTexture(c);
+  t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  if (color) t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+// 放射拉絲紋：當作粗糙度貼圖
+const sunburst = canvasTexture(512, (g, s) => {
+  g.fillStyle = '#bbb'; g.fillRect(0, 0, s, s);
+  g.translate(s / 2, s / 2);
+  for (let i = 0; i < 1400; i++) {
+    const v = 130 + Math.random() * 125 | 0;
+    g.strokeStyle = `rgb(${v},${v},${v})`;
+    g.rotate(TAU * 0.381966);
+    g.beginPath(); g.moveTo(0, 0); g.lineTo(s, 0); g.stroke();
+  }
+});
+sunburst.repeat.set(0.125, 0.125);
+sunburst.offset.set(0.5, 0.5);
+
+const KINDS = {
+  brass:  { color: 0xe0b463, metalness: 1, roughness: 0.34, roughnessMap: sunburst },
+  gold:   { color: 0xf1c879, metalness: 1, roughness: 0.22 },
+  steel:  { color: 0xd5dae1, metalness: 1, roughness: 0.24 },
+  dark:   { color: 0x6d7480, metalness: 1, roughness: 0.35 },
+  blued:  { color: 0x3565d8, metalness: 1, roughness: 0.2 },
+  red:    { color: 0xe0483a, metalness: 0.7, roughness: 0.28 },
+  ruby:   { color: 0xd4144a, metalness: 0.2, roughness: 0.08, emissive: 0x30000c },
+  case:   { color: 0xcfd4dc, metalness: 1, roughness: 0.18 },
+  glass:  { color: 0xcfe6ff, metalness: 0, roughness: 0.03, transparent: true, opacity: 0.07, depthWrite: false, side: THREE.DoubleSide }
+};
+
+/* ---------- 零件與分層 ---------- */
+const layers = {};
+for (const [name, off] of Object.entries({ cover: 13, hands: 9, dial: 5.5, gears: 2, balance: -2, barrel: -5.5, plate: -8, case: -11 })) {
+  const g = new THREE.Group();
+  g.userData.off = off;
+  layers[name] = g;
+  model.add(g);
+}
+const parts = {};
+const pickables = [];
+function part(key, layer, name, desc, anchor) {
+  return parts[key] = { key, layer: layers[layer], name, desc, anchor: new THREE.Vector3(...anchor), mats: {}, nodes: [] };
+}
+// 每個零件有自己的材質，點選時才能單獨發亮
+function mat(p, kind, extra) {
+  const id = extra ? kind + Object.keys(p.mats).length : kind;
+  if (!p.mats[id]) {
+    const m = new THREE.MeshStandardMaterial({ ...KINDS[kind], envMap, ...extra });
+    m.userData = { emissive: m.emissive.getHex(), opacity: m.opacity };
+    p.mats[id] = m;
+  }
+  return p.mats[id];
+}
+function node(p, x = 0, y = 0, z = 0) {
+  const g = new THREE.Group();
+  g.position.set(x, y, z);
+  p.layer.add(g);
+  p.nodes.push(g);
+  return g;
+}
+function add(p, parent, geo, material, x = 0, y = 0, z = 0) {
+  const m = new THREE.Mesh(geo, typeof material === 'string' ? mat(p, material) : material);
+  m.position.set(x, y, z);
+  m.userData.part = p;
+  m.userData.glass = !!m.material.transparent && m.material.opacity < 0.5;
+  parent.add(m);
+  pickables.push(m);
+  return m;
+}
+
+/* ---------- 幾何工具 ---------- */
+const cyl = (r, h, seg = 32) => new THREE.CylinderGeometry(r, r, h, seg).rotateX(Math.PI / 2);
+const torus = (r, t, seg = 96) => new THREE.TorusGeometry(r, t, 12, seg);
+const box = (w, h, d) => new THREE.BoxGeometry(w, h, d);
+function extrude(shape, depth, bevel = 0.025) {
+  const g = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 1, curveSegments: 16 });
+  return g.translate(0, 0, -depth / 2);
+}
+const polar = (r, a) => new THREE.Vector2(r * Math.cos(a), r * Math.sin(a));
+function lathe(profile) {
+  return new THREE.LatheGeometry(profile.map(([r, z]) => new THREE.Vector2(r, z)), 128).rotateX(Math.PI / 2);
+}
+function ringShape(ro, ri) {
+  const s = new THREE.Shape().absarc(0, 0, ro, 0, TAU, false);
+  s.holes.push(new THREE.Path().absarc(0, 0, ri, 0, TAU, true));
+  return s;
+}
+function gearShape(N, m, spokes) {
+  const r = m * N / 2, ro = r + m * 0.85, ri = r - m * 1.15, step = TAU / N;
+  const pts = [];
+  for (let k = 0; k < N; k++) {
+    const a = k * step;
+    pts.push(polar(ri, a - step * 0.33), polar(r, a - step * 0.23), polar(ro, a - step * 0.1),
+             polar(ro, a + step * 0.1), polar(r, a + step * 0.23), polar(ri, a + step * 0.33));
+  }
+  const s = new THREE.Shape(pts);
+  if (spokes) {
+    const out = ri - Math.max(0.22, r * 0.11), inn = r * 0.27;
+    for (let i = 0; i < spokes; i++) {
+      const a0 = i * TAU / spokes, a1 = a0 + TAU / spokes;
+      const go = 0.13 / out, gi = 0.13 / inn;
+      const h = new THREE.Path();
+      h.absarc(0, 0, out, a0 + go, a1 - go, false);
+      h.absarc(0, 0, inn, a1 - gi, a0 + gi, true);
+      h.closePath();
+      s.holes.push(h);
+    }
+  }
+  return s;
+}
+function ribbon(pointsCount, height, material) {
+  const geo = new THREE.BufferGeometry();
+  const pos = new Float32Array(pointsCount * 6);
+  const idx = [];
+  for (let i = 0; i < pointsCount - 1; i++) {
+    const a = i * 2;
+    idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2);
+  }
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  geo.setIndex(idx);
+  material.side = THREE.DoubleSide;
+  const set = (fn) => {
+    for (let i = 0; i < pointsCount; i++) {
+      const [x, y] = fn(i / (pointsCount - 1));
+      pos.set([x, y, -height / 2, x, y, height / 2], i * 6);
+    }
+    geo.attributes.position.needsUpdate = true;
+    geo.computeVertexNormals();
+    geo.computeBoundingSphere();
+  };
+  return { geo, set };
+}
+
+/* ---------- 輪系配置（從正面看；順時針為負） ---------- */
+const POS = {
+  center: [0, 0], barrel: [0, 3.99], third: [2.665, -2.744],
+  fourth: [0, -4.5], escape: [-2.5, -4.5], balance: [-4.9, -0.8]
+};
+const dirAngle = (a, b) => Math.atan2(b[1] - a[1], b[0] - a[0]);
+function meshPhase(driverPhase, NA, NB, A, B) {
+  const al = dirAngle(A, B);
+  const f = (((al - driverPhase) * NA / TAU) % 1 + 1) % 1;
+  return al + Math.PI - (0.5 - f) * TAU / NB;
+}
+
+const barrel = part('barrel', 'barrel', '發條盒', '裡面裝著發條的圓盒，外圈的齒把力量傳給整組齒輪。', [2.2, 5.6, -0.5]);
+const spring = part('spring', 'barrel', '發條', '捲緊的長鋼片，慢慢鬆開時提供手錶走動的能量。', [0, 5.6, -0.8]);
+const center = part('center', 'gears', '中心輪', '每小時轉一圈，帶著分針一起走。', [-2.4, 1.6, -0.1]);
+const third = part('third', 'gears', '第三輪', '夾在中心輪和秒輪中間，負責把轉速加快。', [4.2, -2.7, 0.3]);
+const fourth = part('fourth', 'gears', '秒輪', '每分鐘剛好轉一圈，小秒針就裝在它的軸上。', [1.4, -5.6, 0.55]);
+const escape = part('escape', 'gears', '擒縱輪', '形狀像鋸齒，一格一格地放出動力，滴答聲就從這裡來。', [-2.5, -5.4, 0.15]);
+const motion = part('motion', 'gears', '跨輪與時輪', '一組減速齒輪，讓時針走得比分針慢十二倍。', [1.34, 1.34, 0.72]);
+
+// 一根軸：轉動的節點，加上軸心
+function arbor(p, at, z0, z1) {
+  const n = node(p, at[0], at[1], 0);
+  add(p, n, cyl(0.13, z1 - z0, 16), 'steel', 0, 0, (z0 + z1) / 2);
+  return n;
+}
+function gear(p, n, N, m, z, phase, kind, spokes = 0, depth = 0.17) {
+  const g = add(p, n, extrude(gearShape(N, m, spokes), depth), kind, 0, 0, z);
+  g.rotation.z = phase;
+  add(p, n, cyl(Math.min(0.34, m * N * 0.18), depth + 0.12), 'gold', 0, 0, z);
+  return g;
+}
+
+const barrelN = arbor(barrel, POS.barrel, -1.4, -0.2);
+const centerN = arbor(center, POS.center, -1.4, 1.62);
+const thirdN = arbor(third, POS.third, -1.4, 0.55);
+const fourthN = arbor(fourth, POS.fourth, -1.4, 1.4);
+const escapeN = arbor(escape, POS.escape, -1.4, 0.75);
+
+gear(barrel, barrelN, 72, 0.095, -0.5, 0, 'gold');
+const cpPhase = meshPhase(0, 72, 12, POS.barrel, POS.center);
+gear(center, centerN, 12, 0.095, -0.5, cpPhase, 'steel', 0, 0.26);
+gear(center, centerN, 80, 0.085, -0.1, 0, 'brass', 5);
+const tpPhase = meshPhase(0, 80, 10, POS.center, POS.third);
+gear(third, thirdN, 10, 0.085, -0.1, tpPhase, 'steel', 0, 0.26);
+gear(third, thirdN, 75, 0.075, 0.3, 0, 'brass', 5);
+const fpPhase = meshPhase(0, 75, 10, POS.third, POS.fourth);
+gear(fourth, fourthN, 10, 0.075, 0.3, fpPhase, 'steel', 0, 0.24);
+gear(fourth, fourthN, 70, 0.065, 0.55, 0, 'brass', 4);
+const epPhase = meshPhase(0, 70, 7, POS.fourth, POS.escape);
+gear(escape, escapeN, 7, 0.065, 0.55, epPhase, 'steel', 0, 0.22);
+
+{ // 擒縱輪：15 齒
+  const pts = [];
+  for (let k = 0; k < 15; k++) {
+    const a = k * TAU / 15;
+    pts.push(polar(0.86, a), polar(1.2, a + 0.27), polar(1.16, a + 0.33), polar(0.86, a + 0.25));
+  }
+  const s = new THREE.Shape(pts);
+  for (let i = 0; i < 4; i++) {
+    const h = new THREE.Path();
+    h.absarc(0, 0, 0.68, i * TAU / 4 + 0.16, (i + 1) * TAU / 4 - 0.16, false);
+    h.absarc(0, 0, 0.3, (i + 1) * TAU / 4 - 0.4, i * TAU / 4 + 0.4, true);
+    s.holes.push(h);
+  }
+  add(escape, escapeN, extrude(s, 0.12, 0.015), 'steel', 0, 0, 0.15);
+  add(escape, escapeN, cyl(0.24, 0.26), 'gold', 0, 0, 0.15);
+}
+
+// 指針傳動：分輪 12 → 跨輪 36，跨小齒 10 → 時輪 40
+const MD = 1.9, mA = MD / 24, mB = MD / 25;
+const minutePos = [MD * Math.cos(Math.PI / 4), MD * Math.sin(Math.PI / 4)];
+const cannonN = node(motion), minuteN = node(motion, ...minutePos), hourN = node(motion);
+gear(motion, cannonN, 12, mA, 0.72, 0, 'steel', 0, 0.12);
+const mwPhase = meshPhase(0, 12, 36, POS.center, minutePos);
+gear(motion, minuteN, 36, mA, 0.72, mwPhase, 'gold', 4, 0.11);
+add(motion, minuteN, cyl(0.09, 0.6), 'steel', 0, 0, 0.75);
+const mpPhase = 0;
+gear(motion, minuteN, 10, mB, 0.92, mpPhase, 'steel', 0, 0.14);
+const hwPhase = meshPhase(mpPhase, 10, 40, minutePos, POS.center);
+gear(motion, hourN, 40, mB, 0.92, hwPhase, 'gold', 4, 0.1);
+
+/* ---------- 擺輪、游絲、擒縱叉 ---------- */
+const balance = part('balance', 'balance', '擺輪', '像鐘擺一樣來回轉動，每一下時間都一樣長，決定手錶快慢。', [-6.9, 0.2, 0.4]);
+const hair = part('hair', 'balance', '游絲', '很細的螺旋彈簧，把擺輪拉回來，讓它能一直來回擺。', [-4.9, 0.1, 0.65]);
+const fork = part('fork', 'balance', '擒縱叉', '左右搖擺，一邊卡住擒縱輪，一邊推擺輪一把。', [-3.45, -2.9, 0.15]);
+const balN = node(balance, ...POS.balance);
+add(balance, balN, torus(2.15, 0.14), 'gold', 0, 0, 0.4);
+for (let i = 0; i < 3; i++) {
+  const spoke = add(balance, balN, box(4.2, 0.17, 0.1), 'gold', 0, 0, 0.4);
+  spoke.rotation.z = i * TAU / 6;
+  spoke.scale.x = 1;
+}
+for (let i = 0; i < 12; i++) {
+  const a = i * TAU / 12 + 0.26;
+  add(balance, balN, cyl(0.11, 0.3, 12), 'steel', 2.32 * Math.cos(a), 2.32 * Math.sin(a), 0.4);
+}
+add(balance, balN, cyl(0.12, 2.0, 16), 'steel', 0, 0, -0.1);
+add(balance, balN, cyl(0.3, 0.24), 'steel', 0, 0, 0.45);
+add(balance, balN, cyl(0.55, 0.08), 'steel', 0, 0, -0.06);
+const toFork = dirAngle(POS.balance, POS.escape);
+add(balance, balN, cyl(0.1, 0.3, 12), 'ruby', 0.7 * Math.cos(toFork), 0.7 * Math.sin(toFork), 0.1);
+
+const hairN = node(hair, ...POS.balance, 0.66);
+const hairR = ribbon(420, 0.12, mat(hair, 'blued'));
+add(hair, hairN, hairR.geo, 'blued');
+add(hair, hairN, box(0.22, 0.22, 0.24), 'steel', 1.65, 0, 0);
+function setHair(theta) {
+  hairR.set(s => {
+    const r = 0.3 + 1.35 * s, a = s * 6 * TAU + theta * (1 - s);
+    return [r * Math.cos(a), r * Math.sin(a)];
+  });
+}
+
+const toBal = dirAngle(POS.escape, POS.balance);
+const forkPos = [POS.escape[0] + 1.75 * Math.cos(toBal), POS.escape[1] + 1.75 * Math.sin(toBal)];
+const forkN = node(fork, ...forkPos, 0.15);
+{
+  const bar = (x0, y0, x1, y1, w) => {
+    const m = add(fork, forkN, box(Math.hypot(x1 - x0, y1 - y0), w, 0.12), 'steel', (x0 + x1) / 2, (y0 + y1) / 2, 0);
+    m.rotation.z = Math.atan2(y1 - y0, x1 - x0);
+  };
+  bar(0, 0, -0.85, 0.75, 0.2);
+  bar(0, 0, -0.85, -0.75, 0.2);
+  bar(0, 0, 1.75, 0, 0.18);
+  bar(1.7, 0, 2.0, 0.2, 0.1);
+  bar(1.7, 0, 2.0, -0.2, 0.1);
+  for (const s of [1, -1]) add(fork, forkN, box(0.34, 0.18, 0.18), 'ruby', -0.89, 0.73 * s, 0).rotation.z = -0.5 * s;
+  add(fork, forkN, cyl(0.24, 0.24), 'gold');
+  add(fork, forkN, cyl(0.09, 1.7, 12), 'steel', 0, 0, -0.7);
+}
+
+/* ---------- 發條盒本體與發條 ---------- */
+{
+  const n = barrelN;
+  add(barrel, n, lathe([[2.75, -1.25], [2.95, -1.25], [2.95, -0.55], [2.75, -0.55], [2.75, -1.25]]), mat(barrel, 'brass', { roughnessMap: null, side: THREE.DoubleSide }));
+  for (let i = 0; i < 5; i++) add(barrel, n, box(2.8, 0.22, 0.1), 'brass', 1.4 * Math.cos(i * TAU / 5), 1.4 * Math.sin(i * TAU / 5), -1.22).rotation.z = i * TAU / 5;
+  add(barrel, n, cyl(0.55, 0.85), 'steel', 0, 0, -0.85);
+  const sn = node(spring, ...POS.barrel, -0.86);
+  const r = ribbon(600, 0.48, mat(spring, 'blued', { color: 0x8fa4cc }));
+  r.set(s => {
+    // 內圈較疏、外圈貼緊盒壁
+    const rad = 0.6 + 2.05 * Math.pow(s, 0.7), a = s * 11 * TAU;
+    return [rad * Math.cos(a), rad * Math.sin(a)];
+  });
+  add(spring, sn, r.geo, Object.values(spring.mats)[0]);
+  spring.spin = sn;
+}
+
+/* ---------- 主夾板與寶石 ---------- */
+const plate = part('plate', 'plate', '主夾板', '整個機芯的地基，所有齒輪的軸都架在上面。', [6.2, -5.2, -1.45]);
+const jewels = part('jewels', 'plate', '寶石軸承', '很硬又很滑的紅寶石，讓軸轉動時少磨損。', [0, -4.5, -1.25]);
+{
+  const n = node(plate, 0, 0, -1.5);
+  add(plate, n, cyl(8.85, 0.12, 96), 'glass');
+  add(plate, n, torus(8.75, 0.17), 'steel');
+  const pivots = [POS.barrel, POS.third, POS.fourth, POS.escape, POS.balance, forkPos];
+  const beam = (a, b) => {
+    const m = add(plate, n, box(Math.hypot(b[0] - a[0], b[1] - a[1]), 0.34, 0.1), 'steel', (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, 0);
+    m.rotation.z = dirAngle(a, b);
+  };
+  for (const p of pivots) {
+    const a = Math.atan2(p[1], p[0]);
+    beam([0, 0], p);
+    beam(p, [8.7 * Math.cos(a), 8.7 * Math.sin(a)]);
+  }
+  for (const p of [...pivots, POS.center]) {
+    add(jewels, node(jewels, p[0], p[1], -1.35), torus(0.33, 0.09, 32), 'gold');
+    add(jewels, node(jewels, p[0], p[1], -1.35), cyl(0.27, 0.2), 'ruby');
+  }
+  for (let i = 0; i < 6; i++) {
+    const a = i * TAU / 6 + 0.4;
+    add(plate, n, cyl(0.28, 0.24), 'blued', 8.2 * Math.cos(a), 8.2 * Math.sin(a), 0.05);
+    add(plate, n, box(0.44, 0.07, 0.04), 'dark', 8.2 * Math.cos(a), 8.2 * Math.sin(a), 0.19).rotation.z = i * 1.7;
+  }
+}
+
+/* ---------- 錶盤 ---------- */
+const dial = part('dial', 'dial', '錶盤', '上面有刻度和數字，讓我們看懂指針指的時間。', [-7.2, 3.4, 1.15]);
+{
+  const n = node(dial, 0, 0, 1.12);
+  const R = 8.95;
+  const tex = canvasTexture(2048, (g, s) => {
+    const k = s / 2 / R;
+    g.translate(s / 2, s / 2);
+    g.fillStyle = '#e9e6dc'; g.fillRect(-s / 2, -s / 2, s, s);
+    g.fillStyle = g.strokeStyle = '#1b2233';
+    for (let i = 0; i < 60; i++) {
+      g.save(); g.rotate(i * TAU / 60);
+      const big = i % 5 === 0;
+      g.fillRect((big ? -0.07 : -0.025) * k, -8.82 * k, (big ? 0.14 : 0.05) * k, (big ? 0.42 : 0.26) * k);
+      g.restore();
+    }
+    g.font = `600 ${0.85 * k}px Georgia, serif`;
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    for (let h = 1; h <= 12; h++) {
+      const a = h * TAU / 12;
+      g.fillText(h, 7.75 * k * Math.sin(a), -7.75 * k * Math.cos(a));
+    }
+  }, true);
+  const ring = new THREE.RingGeometry(7.05, R, 128);
+  const face = mat(dial, 'steel', { color: 0xffffff, map: tex, metalness: 0.25, roughness: 0.45, side: THREE.DoubleSide });
+  add(dial, n, ring, face);
+  add(dial, n, torus(7.05, 0.09), 'gold');
+  add(dial, n, torus(R, 0.09), 'gold');
+  add(dial, n, new THREE.CircleGeometry(7.0, 96), mat(dial, 'glass', { opacity: 0.035 }), 0, 0, -0.03);
+  add(dial, n, new THREE.RingGeometry(1.72, 2.1, 64), mat(dial, 'steel', { color: 0xe9e6dc, metalness: 0.3, side: THREE.DoubleSide }), ...POS.fourth, 0);
+  add(dial, n, torus(2.1, 0.05, 64), 'gold', ...POS.fourth, 0);
+  for (let i = 0; i < 12; i++) {
+    const a = i * TAU / 12;
+    add(dial, n, box(i % 3 ? 0.18 : 0.34, 0.07, 0.03), 'dark', POS.fourth[0] + 1.9 * Math.cos(a), POS.fourth[1] + 1.9 * Math.sin(a), 0.03).rotation.z = a;
+  }
+}
+
+/* ---------- 指針 ---------- */
+const hourP = part('hour', 'hands', '時針', '最短最粗的針，十二小時繞一圈。', [0, 0, 1.4]);
+const minP = part('minute', 'hands', '分針', '長長的針，一小時繞一圈。', [0, 0, 1.62]);
+const secP = part('second', 'hands', '秒針', '下方小圓圈裡的紅針，一分鐘繞一圈。', [0, -4.5, 1.45]);
+function hand(p, at, z, len, w, tail, kind) {
+  const n = node(p, at[0], at[1], z);
+  const s = new THREE.Shape();
+  s.moveTo(-w * 0.45, -tail); s.lineTo(w * 0.45, -tail); s.lineTo(w, len * 0.18);
+  s.lineTo(0.03, len); s.lineTo(-0.03, len); s.lineTo(-w, len * 0.18); s.closePath();
+  add(p, n, extrude(s, 0.08, 0.02), kind);
+  add(p, n, cyl(w * 1.5 + 0.08, 0.15), kind);
+  // 看不見的加寬範圍，手指比較好點
+  add(p, n, box(Math.max(0.9, w * 3), len, 0.1), mat(p, 'glass', { visible: false }), 0, len / 2, 0).userData.glass = false;
+  return n;
+}
+const hourH = hand(hourP, POS.center, 1.32, 5.3, 0.33, 1.0, 'blued');
+const minH = hand(minP, POS.center, 1.55, 8.2, 0.24, 1.4, 'blued');
+const secH = hand(secP, POS.fourth, 1.38, 1.85, 0.09, 0.7, 'red');
+add(minP, minH, cyl(0.15, 0.14), 'gold', 0, 0, 0.14);
+
+/* ---------- 錶蓋與錶殼 ---------- */
+const crystal = part('crystal', 'cover', '錶鏡', '透明的上蓋，擋住灰塵和水氣，也讓我們看得到裡面。', [-3, 4, 2.6]);
+const bezel = part('bezel', 'cover', '錶圈', '固定錶鏡的金屬圓環。', [-7, -6.6, 2.1]);
+{
+  const n = node(crystal);
+  const dome = [];
+  for (let i = 0; i <= 12; i++) { const r = 9.15 * i / 12; dome.push([r, 2.05 + 0.65 * (1 - (r / 9.15) ** 2)]); }
+  add(crystal, n, lathe(dome), 'glass');
+  add(bezel, node(bezel), lathe([[9.1, 1.7], [10.05, 1.7], [10, 2.05], [9.55, 2.35], [9.15, 2.2], [9.1, 1.7]]), mat(bezel, 'case', { side: THREE.DoubleSide }));
+}
+const caseP = part('case', 'case', '錶殼', '手錶的外殼，保護裡面精密的零件，兩端用來裝錶帶。', [-9.6, 2.5, 0]);
+const crown = part('crown', 'case', '錶冠', '轉動它可以上發條，拉出來還能調時間。', [11.1, 0, 0]);
+const back = part('back', 'case', '透明底蓋', '裝在背面的玻璃，翻過來就能欣賞機芯運作。', [3, -4, -2.3]);
+{
+  add(caseP, node(caseP), lathe([[9.1, -1.95], [9.8, -1.9], [10.35, -0.9], [10.4, 0.6], [10.05, 1.65], [9.1, 1.65], [9.1, -1.95]]), mat(caseP, 'case', { side: THREE.DoubleSide }));
+  const lug = new THREE.Shape();
+  lug.moveTo(-0.6, 0); lug.lineTo(0.6, 0); lug.lineTo(0.45, 2.6);
+  lug.quadraticCurveTo(0, 3.1, -0.45, 2.6); lug.closePath();
+  const n = node(caseP);
+  for (const sx of [-1, 1]) for (const sy of [-1, 1]) {
+    const m = add(caseP, n, extrude(lug, 0.9, 0.18), 'case', sx * 4.7, sy * 8.9, -0.5);
+    if (sy < 0) m.rotation.z = Math.PI;
+  }
+  for (const sy of [-1, 1]) add(caseP, n, cyl(0.18, 8.6, 16), 'steel', 0, sy * 11.1, -0.5).rotation.y = Math.PI / 2;
+  const c = node(crown);
+  add(crown, c, new THREE.CylinderGeometry(0.45, 0.45, 0.8, 24), 'steel', 0, 0, 0).rotation.z = Math.PI / 2;
+  c.children[0].position.x = 10.55;
+  const knurl = new THREE.Shape(Array.from({ length: 48 }, (_, i) => polar(i % 2 ? 1.0 : 1.12, i * TAU / 48)));
+  add(crown, c, extrude(knurl, 0.9, 0.08), 'case', 11.4, 0, 0).rotation.y = Math.PI / 2;
+  const b = node(back, 0, 0, -2.0);
+  add(back, b, cyl(8.7, 0.1, 96), mat(back, 'glass', { opacity: 0.06 }));
+  add(back, b, extrude(ringShape(9.3, 8.65), 0.25, 0.05), 'case');
+}
+
+/* ---------- 視角、操作 ---------- */
+const slider = document.getElementById('slider');
+const card = document.getElementById('card');
+const pname = document.getElementById('pname');
+const pdesc = document.getElementById('pdesc');
+const leader = document.getElementById('leader');
+const dot = document.getElementById('dot');
+let yaw = -0.22, pitch = 0.14, zoom = 1, explode = 0, selected = null, camDist = 0;
+let W = 1, H = 1, pad = { top: 60, bottom: 90 };
+
+function select(p) {
+  if (p === selected) return;
+  selected = p;
+  for (const q of Object.values(parts)) {
+    for (const m of Object.values(q.mats)) {
+      m.emissive.setHex(q === p ? 0xff8a1f : m.userData.emissive);
+      m.envMapIntensity = p && q !== p ? 0.5 : 1;
+      m.opacity = q === p && m.transparent ? Math.min(1, m.userData.opacity + 0.14) : m.userData.opacity;
+    }
+  }
+  card.classList.toggle('on', !!p);
+  if (p) { pname.textContent = p.name; pdesc.textContent = p.desc; }
+}
+
+const ray = new THREE.Raycaster();
+function pickAt(x, y) {
+  ray.setFromCamera({ x: x / W * 2 - 1, y: 1 - y / H * 2 }, camera);
+  return ray.intersectObjects(pickables, false);
+}
+function tap(x, y) {
+  let glass = null;
+  // 先點正中央，點不到實體零件再往周圍找
+  for (let i = 0; i <= 8; i++) {
+    const r = i ? 12 : 0;
+    const hits = pickAt(x + r * Math.cos(i * TAU / 8), y + r * Math.sin(i * TAU / 8));
+    const solid = hits.find(h => !h.object.userData.glass);
+    if (solid) return select(solid.object.userData.part);
+    if (!i && hits[0]) glass = hits[0].object.userData.part;
+  }
+  select(glass);
+}
+
+const el = renderer.domElement;
+const pointers = new Map();
+let moved = 0, multi = false;
+const spread = () => { const [a, b] = [...pointers.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
+const clampZoom = z => Math.min(3.2, Math.max(0.55, z));
+if (!DEMO) {
+  el.addEventListener('pointerdown', e => {
+    el.setPointerCapture(e.pointerId);
+    if (!pointers.size) { moved = 0; multi = false; }
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pointers.size > 1) multi = true;
+  });
+  el.addEventListener('pointermove', e => {
+    const p = pointers.get(e.pointerId);
+    if (!p) return;
+    const dx = e.clientX - p.x, dy = e.clientY - p.y;
+    const before = pointers.size === 2 ? spread() : 0;
+    p.x = e.clientX; p.y = e.clientY;
+    moved += Math.abs(dx) + Math.abs(dy);
+    if (pointers.size === 1 && !multi) {
+      yaw += dx * 0.008;
+      pitch = Math.min(1.5, Math.max(-1.5, pitch + dy * 0.008));
+    } else if (pointers.size === 2 && before > 0) {
+      zoom = clampZoom(zoom * spread() / before);
+    }
+  });
+  const end = e => {
+    if (!pointers.delete(e.pointerId)) return;
+    if (e.type === 'pointerup' && !multi && moved < 10) tap(e.clientX, e.clientY);
+  };
+  el.addEventListener('pointerup', end);
+  el.addEventListener('pointercancel', end);
+  el.addEventListener('wheel', e => { e.preventDefault(); zoom = clampZoom(zoom * Math.exp(-e.deltaY * 0.0012)); }, { passive: false });
+} else {
+  slider.disabled = true;
+  document.getElementById('hint').textContent = '自動展示中';
+}
+
+function resize() {
+  W = innerWidth; H = innerHeight;
+  renderer.setSize(W, H);
+  pad = W <= 700 ? { top: 70, bottom: 200 } : { top: 78, bottom: 88 };
+  camera.aspect = W / H;
+  camera.setViewOffset(W, H, 0, (pad.bottom - pad.top) / 2, W, H);
+  camDist = 0;
+}
+addEventListener('resize', resize);
+resize();
+
+const corner = new THREE.Vector3();
+function fitDistance() {
+  const tv = Math.tan(camera.fov * Math.PI / 360);
+  const tx = tv * camera.aspect * 0.94, ty = tv * (H - pad.top - pad.bottom) / H;
+  const half = (15 + 12) / 2 * explode;
+  const z0 = -2 - half, z1 = 2.7 + half;
+  let d = 0;
+  for (let i = 0; i < 24; i++) {
+    const a = i * TAU / 24;
+    for (const z of [z0, z1]) {
+      // 錶耳讓上下比左右略長
+      corner.set(10.8 * Math.cos(a), 12 * Math.sin(a), z).applyQuaternion(pivot.quaternion);
+      d = Math.max(d, corner.z + Math.abs(corner.x) / tx, corner.z + Math.abs(corner.y) / ty);
+    }
+  }
+  return d;
+}
+
+/* ---------- 展示模式：40 秒循環 ---------- */
+const TOUR = ['crystal', 'minute', 'dial', 'center', 'escape', 'balance', 'hair', 'barrel', 'case'];
+const smooth = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
+function runDemo(t) {
+  t %= 40;
+  explode = smooth((t - 4) / 7) * (1 - smooth((t - 33) / 5.5));
+  slider.value = explode * 1000;
+  yaw = -0.1 + 0.28 * Math.sin(TAU * t / 40);
+  pitch = 0.14 + 0.1 * Math.sin(TAU * t / 20);
+  select(t >= 11 && t < 33 ? parts[TOUR[Math.floor((t - 11) / 22 * TOUR.length)]] : null);
+}
+
+/* ---------- 主迴圈 ---------- */
+const anchor = new THREE.Vector3();
+const start = performance.now();
+let last = start;
+renderer.setAnimationLoop(() => {
+  const now = performance.now();
+  const dt = Math.min(0.1, (now - last) / 1000);
+  last = now;
+
+  if (DEMO) runDemo((now - start) / 1000);
+  else explode += (slider.value / 1000 - explode) * (1 - Math.exp(-dt * 10));
+
+  // 時間以每秒 5 拍前進，每一拍開頭快速走一步
+  const d = new Date();
+  const sec = d.getHours() * 3600 + d.getMinutes() * 60 + d.getSeconds() + d.getMilliseconds() / 1000;
+  const beats = sec * 5, beat = Math.floor(beats), frac = beats - beat;
+  const step = smooth(frac / 0.22);
+  const T = (beat + step) / 5;
+  const angle = period => -TAU * ((T % period) / period);
+
+  centerN.rotation.z = cannonN.rotation.z = minH.rotation.z = angle(3600);
+  hourN.rotation.z = hourH.rotation.z = angle(43200);
+  fourthN.rotation.z = secH.rotation.z = angle(60);
+  thirdN.rotation.z = -angle(450);
+  escapeN.rotation.z = -angle(6);
+  barrelN.rotation.z = spring.spin.rotation.z = -angle(21600);
+  minuteN.rotation.z = -angle(10800);
+
+  const theta = 3.6 * Math.sin(Math.PI * (beats % 2));
+  balN.rotation.z = theta;
+  setHair(theta);
+  forkN.rotation.z = toBal + (beat % 2 ? 1 : -1) * 0.11 * (2 * step - 1);
+
+  for (const l of Object.values(layers)) l.position.z = l.userData.off * explode;
+  model.position.z = -1 * explode;
+
+  // 拆開時自動側轉：橫螢幕往左右排開，直螢幕往上下排開
+  const tall = W / H < 0.9;
+  pivot.rotation.set(pitch - (tall ? explode * 1.05 : explode * 0.12), yaw + (tall ? explode * 0.12 : explode * 1.05), 0, 'XYZ');
+  pivot.updateMatrixWorld(true);
+
+  const want = fitDistance();
+  camDist = camDist ? camDist + (want - camDist) * (1 - Math.exp(-dt * 8)) : want;
+  camera.position.set(0, 0, camDist / zoom);
+  camera.updateMatrixWorld();
+
+  let show = 0;
+  if (selected) {
+    const glow = 0.42 + 0.22 * Math.sin(now / 220);
+    for (const m of Object.values(selected.mats)) m.emissiveIntensity = glow;
+    anchor.copy(selected.anchor);
+    selected.layer.localToWorld(anchor).project(camera);
+    const x = (anchor.x + 1) / 2 * W, y = (1 - anchor.y) / 2 * H;
+    const r = card.getBoundingClientRect();
+    const narrow = W <= 700;
+    leader.setAttribute('x1', narrow ? r.left + r.width / 2 : r.right);
+    leader.setAttribute('y1', narrow ? r.top : r.top + 34);
+    leader.setAttribute('x2', x); leader.setAttribute('y2', y);
+    dot.setAttribute('cx', x); dot.setAttribute('cy', y);
+    show = 1;
+  }
+  for (const q of Object.values(parts)) if (q !== selected) for (const m of Object.values(q.mats)) m.emissiveIntensity = 1;
+  leader.setAttribute('opacity', show * 0.8);
+  dot.setAttribute('opacity', show);
+
+  renderer.render(scene, camera);
+  window.__ready = true;
+});
+</script>
+<!-- EmilyDuet:start -->
+<a id="ed-credit" href="https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ" target="_blank" rel="noopener" style="position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:2147483647;writing-mode:vertical-rl;padding:10px 4px;border-radius:0 7px 7px 0;background:rgba(12,15,26,.55);color:#fff;font:600 12px/1.2 system-ui,'Microsoft JhengHei',sans-serif;letter-spacing:.06em;text-decoration:none">EmilyDuet</a>
+<script>(()=>{const a=document.getElementById('ed-credit'),h=location.hostname;for(const k of['pointerdown','mousedown','touchstart','click'])a.addEventListener(k,e=>e.stopPropagation());
+if(h&&h!=='emilyduet.github.io'&&!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(h)){a.textContent='原作 EmilyDuet，看原版';a.href='https://emilyduet.github.io/sonnet-demos/works/watch/low/'}
+console.log('%cEmilyDuet','font:700 22px sans-serif;color:#ff8a5c','\n原版：https://emilyduet.github.io/sonnet-demos/works/watch/low/\n頻道：https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ\n授權：CC BY-NC 4.0，分享請標示出處')})()</script>
+<!-- EmilyDuet:end -->
+</body>
+</html>

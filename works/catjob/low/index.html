@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<!-- EmilyDuet:start -->
+<!--
+  貓咪去面試（Claude Sonnet 5.6，強度 low）
+  製作：EmilyDuet（YouTube）https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ
+  原版：https://emilyduet.github.io/sonnet-demos/works/catjob/low/
+  專案：https://github.com/emilyduet/sonnet-demos
+  授權：CC BY-NC 4.0。可以分享和修改，請保留這段、標示 EmilyDuet 並附上原版連結；不可以商業使用。
+-->
+<link rel="canonical" href="https://emilyduet.github.io/sonnet-demos/works/catjob/low/"><meta name="author" content="EmilyDuet"><meta name="copyright" content="EmilyDuet，CC BY-NC 4.0"><link rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "貓咪去面試（Claude Sonnet 5.6，強度 low）", "url": "https://emilyduet.github.io/sonnet-demos/works/catjob/low/", "author": {"@type": "Organization", "name": "EmilyDuet", "url": "https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ"}, "license": "https://creativecommons.org/licenses/by-nc/4.0/", "isBasedOn": "https://github.com/emilyduet/sonnet-demos"}</script>
+<!-- EmilyDuet:end -->
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>貓咪去面試</title>
+<style>
+  html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#cfe3df;
+    font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif}
+  canvas{display:block;position:fixed;left:0;top:0}
+  #again{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);
+    min-width:200px;min-height:64px;padding:12px 36px;font-family:inherit;font-weight:bold;font-size:28px;line-height:1.2;
+    color:#fff;background:#e2572b;border:4px solid #2b2430;border-radius:40px;box-shadow:0 6px 0 #2b2430;
+    cursor:pointer;white-space:nowrap;touch-action:manipulation}
+  #again:active{box-shadow:0 2px 0 #2b2430;margin-bottom:-4px}
+  #again[hidden]{display:none}
+</style>
+</head>
+<body>
+<canvas id="c" role="img" aria-label="動畫短片：貓咪去面試"></canvas>
+<button id="again" type="button" hidden>再看一次</button>
+<script>
+"use strict";
+const cv = document.getElementById("c"), g = cv.getContext("2d"), btn = document.getElementById("again");
+const FONT = '"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif';
+const INK = "#2b2430", DUR = 30;
+// 舞台固定 720×900，背景向外延伸填滿任何螢幕
+const SW = 720, SH = 900, CX = 360, CATX = 185, BOSSX = 535, DESKL = 300, DESKY = 560, FLOOR = 760;
+let W = 0, H = 0, S = 1, OX = 0, OY = 0, T = 0;
+
+const clamp = v => Math.max(0, Math.min(1, v));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, k) => a + (b - a) * k;
+const ease = k => k * k * (3 - 2 * k);
+const within = (t, a, b) => t >= a && t < b;
+
+function resize() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  W = window.innerWidth; H = window.innerHeight;
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  cv.style.width = W + "px"; cv.style.height = H + "px";
+  S = Math.min(W / SW, H / SH);
+  OX = (W - SW * S) / 2; OY = (H - SH * S) / 2;
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  draw(T);
+}
+
+/* ---------- 基本圖形 ---------- */
+function paint(fill, lw) {
+  if (fill) { g.fillStyle = fill; g.fill(); }
+  if (lw !== 0) { g.lineWidth = lw || 5; g.strokeStyle = INK; g.stroke(); }
+}
+function ell(x, y, rx, ry, fill, lw, rot) { g.beginPath(); g.ellipse(x, y, rx, ry, rot || 0, 0, Math.PI * 2); paint(fill, lw); }
+function rr(x, y, w, h, r, fill, lw) {
+  g.beginPath(); g.moveTo(x + r, y);
+  g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r);
+  g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r);
+  g.closePath(); paint(fill, lw);
+}
+function poly(pts, fill, lw) {
+  g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]));
+  g.closePath(); paint(fill, lw);
+}
+function line(pts, w, color) {
+  g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]));
+  g.lineWidth = w || 5; g.strokeStyle = color || INK; g.lineCap = "round"; g.lineJoin = "round"; g.stroke();
+}
+function curve(x1, y1, qx, qy, x2, y2, w, color) {
+  g.beginPath(); g.moveTo(x1, y1); g.quadraticCurveTo(qx, qy, x2, y2);
+  g.lineWidth = w || 5; g.strokeStyle = color || INK; g.lineCap = "round"; g.stroke();
+}
+function limb(x1, y1, qx, qy, x2, y2, w, color) {
+  curve(x1, y1, qx, qy, x2, y2, w + 9, INK); curve(x1, y1, qx, qy, x2, y2, w, color);
+}
+function text(s, x, y, size, color, outline) {
+  g.font = "900 " + size + "px " + FONT; g.textAlign = "center"; g.textBaseline = "middle";
+  if (outline) { g.lineWidth = size / 6; g.lineJoin = "round"; g.strokeStyle = outline; g.strokeText(s, x, y); }
+  g.fillStyle = color || INK; g.fillText(s, x, y);
+}
+
+/* ---------- 場景 ---------- */
+function room(t) {
+  const l = -OX / S - 20, t0 = -OY / S - 20, w = W / S + 40, h = H / S + 40;
+  g.fillStyle = "#cfe3df"; g.fillRect(l, t0, w, h);
+  g.fillStyle = "#c3dad6";
+  for (let x = Math.floor(l / 80) * 80; x < l + w; x += 80) g.fillRect(x, t0, 30, FLOOR - 40 - t0);
+  g.fillStyle = "#b98a5e"; g.fillRect(l, FLOOR - 40, w, t0 + h - FLOOR + 40);
+  line([[l, FLOOR - 40], [l + w, FLOOR - 40]], 6);
+  for (let y = FLOOR + 10; y < t0 + h; y += 55) line([[l, y], [l + w, y]], 3, "#a0744c");
+  // 窗戶
+  rr(40, 270, 170, 150, 8, "#9fd4f5");
+  ell(90, 320, 34, 18, "#fff", 0); ell(120, 312, 30, 22, "#fff", 0);
+  line([[125, 270], [125, 420]]); line([[40, 345], [210, 345]]);
+  // 時鐘
+  ell(360, 320, 42, 42, "#fff");
+  line([[360, 320], [360, 292]], 5);
+  line([[360, 320], [360 + Math.sin(t * 2) * 30, 320 - Math.cos(t * 2) * 30]], 3, "#d33");
+  // 直式螢幕上方多出的空間
+  if (OY / S > 150) {
+    rr(160, -130, 400, 100, 16, "#fff8e6");
+    text("貓咪去面試", CX, -78, 54, INK);
+  }
+}
+function chair() {
+  rr(28, 540, 90, 150, 24, "#6b7fa8");
+  rr(20, 665, 108, 30, 12, "#56698f");
+  line([[40, 695], [34, 750]], 10); line([[110, 695], [116, 750]], 10);
+}
+function bigChair() {
+  rr(BOSSX - 115, 330, 230, 330, 70, "#8d3f45");
+}
+function boxBack() {
+  poly([[CATX - 100, 660], [CATX - 130, 615], [CATX - 70, 640]], "#b98545");
+  poly([[CATX + 100, 660], [CATX + 112, 622], [CATX + 70, 645]], "#b98545");
+  rr(CATX - 100, 640, 200, 40, 4, "#8f6431");
+}
+function boxFront() {
+  poly([[CATX - 102, 660], [CATX + 102, 660], [CATX + 92, FLOOR], [CATX - 92, FLOOR]], "#d9a45f");
+  line([[CATX, 662], [CATX, 692]], 16, "#c8b48a");
+  text("易碎", CATX, 722, 30, "#8a4b20");
+}
+function desk() {
+  rr(DESKL + 25, DESKY + 20, 370, 180, 6, "#8b5a36");
+  rr(DESKL, DESKY, 415, 30, 8, "#a9714a");
+  rr(DESKL + 75, DESKY + 70, 270, 80, 8, "#9c6841");
+}
+function mug(x, y, rot) {
+  g.save(); g.translate(x, y); g.rotate(rot);
+  g.beginPath(); g.arc(22, -22, 14, -1.6, 1.6); g.lineWidth = 8; g.strokeStyle = INK; g.stroke();
+  rr(-22, -46, 44, 46, 6, "#f4f0ff");
+  text("忙", 0, -22, 24, "#6a4fb0");
+  g.restore();
+}
+
+/* ---------- 貓 ---------- */
+function catHead(x, y, o) {
+  const fur = "#f2a23c", eyes = o.eyes || "open", mouth = o.mouth || "normal";
+  const lx = o.lookX || 0, ly = o.lookY || 0;
+  g.save(); g.translate(x, y); g.rotate(o.tilt || 0);
+  poly([[-68, -22], [-60, -96], [-16, -62]], fur); poly([[68, -22], [60, -96], [16, -62]], fur);
+  poly([[-55, -48], [-53, -76], [-32, -60]], "#f7b9b0", 0); poly([[55, -48], [53, -76], [32, -60]], "#f7b9b0", 0);
+  ell(0, 0, 78, 68, fur);
+  line([[-18, -64], [-13, -45]], 8, "#c8741c"); line([[0, -67], [0, -43]], 8, "#c8741c"); line([[18, -64], [13, -45]], 8, "#c8741c");
+  ell(0, 26, 40, 28, "#fff1d8", 0);
+  for (const s of [-1, 1]) {
+    const ex = s * 31, ey = -10;
+    if (eyes === "closed") curve(ex - 18, ey, ex, ey + 12, ex + 18, ey, 6);
+    else if (eyes === "happy") curve(ex - 18, ey + 6, ex, ey - 18, ex + 18, ey + 6, 6);
+    else if (eyes === "big") {
+      ell(ex, ey, 26, 27, "#fff");
+      ell(ex + lx * 6, ey + ly * 6, 19, 20, INK, 0); ell(ex + lx * 6 - 7, ey + ly * 6 - 8, 6, 6, "#fff", 0);
+    } else {
+      ell(ex, ey, 20, 22, "#d9ee5a");
+      ell(ex + lx * 9, ey + ly * 9, 6, 16, INK, 0);
+      if (eyes === "half") {
+        g.beginPath(); g.ellipse(ex, ey, 22, 24, 0, Math.PI, Math.PI * 2); g.closePath(); paint(fur, 0);
+        line([[ex - 22, ey], [ex + 22, ey]], 6);
+      }
+    }
+  }
+  poly([[-9, 12], [9, 12], [0, 22]], "#e8707a", 3);
+  if (mouth === "open") { ell(0, 40, 16, 17, "#7a2832"); ell(0, 49, 9, 6, "#f08a94", 0); }
+  else if (mouth === "smug") { curve(-30, 28, -12, 50, 0, 25, 5); curve(0, 25, 14, 50, 34, 24, 5); }
+  else { curve(-20, 32, -8, 44, 0, 24, 4); curve(0, 24, 8, 44, 20, 32, 4); }
+  if (mouth === "tongue") ell(o.tx || 0, 48, 11, 17, "#f08a94", 4);
+  for (const s of [-1, 1]) for (let i = -1; i <= 1; i++) line([[s * 44, 24 + i * 9], [s * 108, 20 + i * 20]], 3);
+  g.restore();
+}
+function suit(x, y) {
+  poly([[x - 45, y - 165], [x + 45, y - 165], [x + 66, y - 35], [x - 66, y - 35]], "#34415e");
+  poly([[x - 26, y - 163], [x + 26, y - 163], [x, y - 95]], "#fff", 4);
+  poly([[x - 8, y - 153], [x + 8, y - 153], [x + 13, y - 112], [x, y - 96], [x - 13, y - 112]], "#d63d3d", 4);
+}
+// y 是腳底位置，頭中心在 y-215
+function cat(x, y, o) {
+  const w = Math.sin(T * 3) * 18;
+  limb(x - 50, y - 50, x - 135, y - 50, x - 112 + w, y - 145, 20, "#f2a23c");
+  if (o.stand) {
+    const k = o.step || 0;
+    limb(x - 28, y - 40, x - 30, y - 20, x - 32 + k * 22, y - 6, 24, "#f2a23c");
+    limb(x + 28, y - 40, x + 30, y - 20, x + 32 - k * 22, y - 6, 24, "#f2a23c");
+  }
+  suit(x, y);
+  if (!o.noArms) {
+    limb(x - 42, y - 140, x - 80, y - 105, x - 55, y - 70, 22, "#34415e"); ell(x - 53, y - 67, 17, 15, "#fff1d8");
+    if (!o.armBusy) { limb(x + 42, y - 140, x + 80, y - 105, x + 55, y - 70, 22, "#34415e"); ell(x + 53, y - 67, 17, 15, "#fff1d8"); }
+  }
+  catHead(x, y - 215 + (o.headDy || 0), o);
+}
+function loaf(x, y, o) {
+  limb(x - 90, y - 25, x - 160, y - 10, x - 140, y + 55 + Math.sin(T * 4) * 8, 20, "#f2a23c");
+  const b = Math.sin(T * 4) * 4;
+  ell(x - 30, y - 45, 98, 45 + b, "#34415e");
+  g.save(); g.translate(x + 48, y - 52); g.scale(.88, .88); catHead(0, 0, o); g.restore();
+  ell(x + 20, y - 6, 20, 12, "#fff1d8"); ell(x + 75, y - 6, 20, 12, "#fff1d8");
+}
+
+/* ---------- 主管 ---------- */
+function boss(x, y, o) {
+  const f = o.face || "serious";
+  const skin = f === "pale" ? "#dfe8f2" : f === "angry" ? "#f28b72" : "#f6c9a0";
+  poly([[x - 70, y + 65], [x + 70, y + 65], [x + 105, y + 230], [x - 105, y + 230]], "#6d6a75");
+  poly([[x - 30, y + 66], [x + 30, y + 66], [x, y + 140]], "#fff", 4);
+  poly([[x - 9, y + 76], [x + 9, y + 76], [x + 14, y + 130], [x, y + 148], [x - 14, y + 130]], "#2f8f6b", 4);
+  ell(x - 77, y, 15, 20, skin); ell(x + 77, y, 15, 20, skin);
+  ell(x, y, 76, 82, skin);
+  // 三根頭髮
+  const up = (f === "shock" || f === "angry") ? 30 : 0;
+  for (const i of [-1, 0, 1]) curve(x + i * 16, y - 80, x + i * 34, y - 110 - up, x + i * 30 + (up ? 0 : 22), y - 100 - up, 5);
+  curve(x - 74, y - 25, x - 68, y - 62, x - 40, y - 68, 12); curve(x + 74, y - 25, x + 68, y - 62, x + 40, y - 68, 12);
+
+  const ex = [x - 30, x + 30], ey = y - 10;
+  const brow = {serious: [0, 0], puzzled: [-14, 6], shock: [-22, -22], angry: [-14, 14],
+                pale: [-16, -4], nervous: [2, -14], lick: [-8, -8], happy: [-10, -10]}[f];
+  // [外側高度, 內側高度]
+  line([[x - 52, ey - 30 + brow[0]], [x - 13, ey - 30 + brow[1]]], 9);
+  line([[x + 52, ey - 30 + (f === "puzzled" ? 6 : brow[0])], [x + 13, ey - 30 + (f === "puzzled" ? 0 : brow[1])]], 9);
+  ex.forEach(px => {
+    if (f === "happy" || f === "lick") curve(px - 15, ey + 4, px, ey - 15, px + 15, ey + 4, 6);
+    else {
+      const big = f === "shock" || f === "pale";
+      ell(px, ey, big ? 22 : 14, big ? 24 : 15, "#fff", 4);
+      const jit = f === "nervous" ? Math.sin(T * 30) * 5 : 0;
+      ell(px + jit - (big ? 0 : 4), ey, big ? 4 : 7, big ? 4 : 7, INK, 0);
+    }
+    if (f !== "happy" && f !== "lick") { rr(px - 27, ey - 22, 54, 44, 14, null, 4); }
+  });
+  if (f !== "happy" && f !== "lick") line([[x - 3, ey - 4], [x + 3, ey - 4]], 4);
+  curve(x - 4, y + 4, x - 16, y + 26, x + 4, y + 24, 4);
+
+  if (f === "shock") ell(x, y + 50, 18, 26, "#7a2832");
+  else if (f === "pale") rr(x - 26, y + 36, 52, 40, 16, "#7a2832");
+  else if (f === "angry") {
+    rr(x - 40, y + 34, 80, 38, 12, "#7a2832"); rr(x - 30, y + 36, 60, 11, 3, "#fff", 0);
+    for (const a of [[-1, -1], [1, -1], [-1, 1], [1, 1]])
+      curve(x + 66 + a[0] * 22, y - 68 + a[1] * 5, x + 66 + a[0] * 5, y - 68 + a[1] * 5, x + 66 + a[0] * 5, y - 68 + a[1] * 22, 6, "#c8202a");
+  } else if (f === "puzzled") curve(x - 20, y + 48, x, y + 38, x + 22, y + 54, 5);
+  else if (f === "nervous") line([[x - 26, y + 48], [x - 13, y + 42], [x, y + 50], [x + 13, y + 42], [x + 26, y + 48]], 5);
+  else if (f === "happy") { g.beginPath(); g.arc(x, y + 36, 28, 0, Math.PI); g.closePath(); paint("#7a2832"); }
+  else if (f === "lick") curve(x - 20, y + 40, x, y + 56, x + 20, y + 40, 5);
+  else line([[x - 22, y + 46], [x + 22, y + 46]], 5);
+
+  if (f === "nervous" || f === "pale") {
+    for (let i = 0; i < 3; i++) {
+      const k = (T * 1.3 + i / 3) % 1, sx = x + [-88, 90, 64][i], sy = y - 50 + k * 70;
+      g.beginPath(); g.moveTo(sx, sy - 18); g.quadraticCurveTo(sx + 14, sy + 8, sx, sy + 8);
+      g.quadraticCurveTo(sx - 14, sy + 8, sx, sy - 18); paint("#7cc8f5", 3);
+    }
+  }
+  if (f === "lick") {
+    const b = Math.sin(T * 14) * 9;
+    limb(x + 85, y + 120, x + 115, y + 70, x + 42, y + 62 + b, 26, "#6d6a75");
+    ell(x + 34, y + 58 + b, 22, 20, skin);
+    ell(x + 8, y + 56 + b / 2, 16, 11, "#f08a94", 4, -.3);
+  }
+}
+
+/* ---------- 對話框與字幕 ---------- */
+// [開始, 結束, 文字行, 中心x, 底部y, 尾巴x, 尾巴y]
+const LINES = [
+  [0.9, 3.0, ["請坐。"], 500, 260, 525, 310],
+  [3.9, 5.9, ["……那是紙箱。"], 480, 260, 525, 310],
+  [6.1, 8.4, ["你最大的優點", "是什麼？"], 480, 270, 525, 315],
+  [8.8, 10.5, ["很……", "注重儀容。"], 480, 270, 525, 315],
+  [10.7, 12.5, ["抗壓性如何？"], 480, 260, 525, 310],
+  [12.6, 14.0, ["不、要。"], 480, 260, 525, 310],
+  [14.3, 15.5, ["喵。"], 190, 390, 185, 440],
+  [15.7, 17.8, ["為什麼想來", "本公司？"], 480, 270, 525, 315],
+  [20.0, 22.1, ["夠了！", "你被淘汰了！"], 470, 225, 525, 270],
+  [23.0, 25.2, ["我是新來的", "董事長。"], 285, 200, 340, 252],
+  [25.9, 27.9, ["換我面試你。", "你的優點是？"], 440, 245, 510, 320]
+];
+function bubble(t, b) {
+  const [a, z, lines, x, bottom, tx, ty] = b;
+  if (!within(t, a, z)) return;
+  const size = lines.length === 1 && lines[0].length < 4 ? 60 : 48;
+  g.font = "900 " + size + "px " + FONT;
+  const w = Math.max(170, ...lines.map(s => g.measureText(s).width + 64));
+  const h = lines.length * (size + 14) + 36;
+  const p = seg(t, a, a + .22), sc = p < 1 ? .5 + .6 * p - .1 * p * p : 1;
+  g.save(); g.translate(tx, ty); g.scale(sc, sc); g.translate(-tx, -ty);
+  const left = Math.max(8, Math.min(SW - 8 - w, x - w / 2));
+  rr(left, bottom - h, w, h, 34, "#fff", 6);
+  poly([[tx - 24, bottom - 4], [tx, ty], [tx + 20, bottom - 4]], "#fff", 6);
+  g.fillStyle = "#fff"; g.fillRect(tx - 24, bottom - 11, 44, 9);
+  lines.forEach((s, i) => text(s, left + w / 2, bottom - h + 18 + (size + 14) * (i + .5), size));
+  g.restore();
+}
+
+/* ---------- 時間軸 ---------- */
+function catState(t) {
+  const o = {eyes: "open", mouth: "normal", lookX: .6};
+  if (t < 3) { o.eyes = t > 2.3 ? "half" : "open"; o.lookX = t > 2.3 ? -.8 : .6; }
+  else if (t < 6.1) { o.eyes = "happy"; if (t > 4.6) { o.eyes = "half"; o.lookX = .8; } }
+  else if (t < 7.2) { o.eyes = "open"; o.lookX = 0; }
+  else if (t < 10.5) { o.eyes = "closed"; o.mouth = "tongue"; o.tx = 18; o.tilt = .22; o.headDy = 8 + Math.sin(t * 14) * 7; }
+  else if (t < 11.3) { o.lookX = 1; }
+  else if (t < 14.2) { o.eyes = "half"; o.lookX = 1; o.tilt = -.06; }
+  else if (t < 15.6) { o.eyes = "half"; o.mouth = t < 15 ? "open" : "smug"; o.lookX = 1; }
+  else if (t < 16.3) { o.lookX = .5; }
+  else { o.eyes = "big"; o.lookX = (laser(t)[0] - CATX) / 250; o.lookY = (laser(t)[1] - 545) / 200; }
+  return o;
+}
+function laser(t) {
+  const P = [[16.2, 330, 200], [16.6, 90, 450], [17.0, 410, 340], [17.4, 280, 500], [17.7, 535, 420], [18.5, 535, 420]];
+  for (let i = 1; i < P.length; i++) if (t < P[i][0]) {
+    const k = ease(seg(t, P[i - 1][0], P[i - 1][0] + .2));
+    return [lerp(P[i - 1][1], P[i][1], k), lerp(P[i - 1][2], P[i][2], k)];
+  }
+  return [535, 420];
+}
+function bossState(t) {
+  let face = "serious", x = BOSSX, y = 420;
+  if (within(t, 3.3, 6)) face = "puzzled";
+  else if (within(t, 7.5, 10.5)) face = "puzzled";
+  else if (within(t, 11.4, 13.95)) { face = "nervous"; x -= 25 * seg(t, 11.4, 13.5); }
+  else if (within(t, 13.95, 15.7)) { face = "shock"; y -= 40 * Math.sin(Math.PI * seg(t, 13.95, 14.35)); }
+  else if (within(t, 18.0, 19.9)) { face = "shock"; if (t > 18.5) { x += 25 * (1 - seg(t, 19.2, 19.9)); y += 25 * (1 - seg(t, 19.2, 19.9)); } }
+  else if (within(t, 19.9, 22.6)) { face = "angry"; y -= 45 * ease(seg(t, 19.9, 20.15)); if (t < 21) x += Math.sin(t * 50) * 4; }
+  else if (within(t, 22.6, 23.4)) { face = "puzzled"; y -= 45 * (1 - seg(t, 22.6, 23.4)); }
+  else if (within(t, 23.4, 25.7)) { face = "pale"; if (t > 24) x += Math.sin(t * 60) * 3; }
+  return {face, x, y};
+}
+function scene(t) {
+  room(t);
+  const swapped = t >= 25.6;
+  chair(); boxBack();
+  if (swapped) {
+    bigChair();
+    const stamp = t >= 28.9;
+    cat(BOSSX, 660, {eyes: stamp ? "happy" : "half", mouth: stamp ? "smug" : t < 27.9 && Math.sin(t * 16) > 0 ? "open" : "normal", lookX: -1, noArms: false});
+    desk(); mug(DESKL + 330, DESKY, 0);
+    boss(CATX, 520, {face: t < 28.3 ? "nervous" : "lick"});
+    boxFront();
+    return;
+  }
+
+  const b = bossState(t);
+  boss(b.x, b.y, b);
+  desk();
+  // 杯子
+  if (t < 13.6) mug(DESKL + 58 - 58 * seg(t, 11.7, 13.6) - 4, DESKY, -.25 * seg(t, 13.2, 13.6));
+
+  const o = catState(t);
+  if (t < 3) {
+    boxFront();
+    const k = ease(seg(t, 0, 2.2));
+    const x = lerp(-OX / S - 130, CATX, k), walking = t < 2.2;
+    o.stand = true; o.step = walking ? Math.sin(t * 11) : 0;
+    cat(x, 750 - (walking ? Math.abs(Math.sin(t * 11)) * 14 : 0), o);
+  } else if (t < 3.6) {
+    const k = seg(t, 3, 3.6);
+    o.stand = true;
+    cat(CATX, lerp(750, 760, k) - Math.sin(Math.PI * k) * 230, o);
+    boxFront();
+  } else if (t < 18) {
+    const reach = within(t, 11.2, 14.2);
+    o.armBusy = reach;
+    const wig = t > 17.2 ? Math.sin(t * 40) * 9 : 0;
+    const squash = 18 * Math.sin(Math.PI * seg(t, 3.6, 3.95)) + 30 * seg(t, 17.2, 17.6);
+    cat(CATX + wig, 760 + squash, o);
+    boxFront();
+    if (reach) {
+      const k = ease(seg(t, 11.2, 11.7)), push = 58 * seg(t, 11.7, 13.6), back = seg(t, 13.8, 14.2);
+      const px = lerp(CATX + 55, lerp(DESKL + 90 - push, CATX + 55, back), k);
+      const py = lerp(690, lerp(DESKY - 20, 690, back), k);
+      limb(CATX + 42, 620, CATX + 90, 540, px, py, 22, "#34415e");
+      ell(px, py, 20, 17, "#fff1d8");
+    }
+  } else {
+    boxFront();
+    if (t < 18.5) {
+      const k = seg(t, 18, 18.5);
+      cat(lerp(CATX, BOSSX, k), lerp(790, 635, k) - Math.sin(Math.PI * k) * 190,
+        {eyes: "big", mouth: "open", tilt: k * .5, stand: true, step: 1});
+    } else if (t < 19.4) {
+      // 整隻貓掛在主管臉上
+      cat(BOSSX + Math.sin(t * 25) * 10, 635, {eyes: "happy", mouth: "open", tilt: Math.sin(t * 18) * .2, stand: true, step: Math.sin(t * 30)});
+    } else if (t < 22.4) {
+      const k = ease(seg(t, 19.4, 19.9));
+      loaf(lerp(BOSSX, CX + 15, k), lerp(540, DESKY, k), {eyes: t > 21.7 ? "half" : "closed", lookX: 1});
+      if (within(t, 20, 21.7)) for (let i = 0; i < 3; i++) {
+        const z = (t * .9 + i / 3) % 1;
+        text("Z", 310 - z * 80, 440 - z * 130, 28 + z * 30, "#3b56a5", "#fff");
+      }
+    } else {
+      const smug = t > 23;
+      cat(CX - 20, DESKY + 15, {eyes: smug ? "half" : "open", lookX: 1,
+        mouth: smug && t < 25 && Math.sin(t * 16) > 0 ? "open" : smug ? "smug" : "normal", armBusy: t > 22.6});
+      if (t > 22.6) {
+        const k = ease(seg(t, 22.6, 23));
+        const nx = lerp(CX, 425, k);
+        limb(CX + 22, 435, CX + 70, 520, nx - 35, 535, 22, "#34415e");
+        rr(nx - 70, DESKY - 55, 150, 55, 8, "#ffd84d");
+        text("董事長", nx + 5, DESKY - 26, 36);
+      }
+    }
+  }
+  // 掉落中的杯子
+  if (t >= 13.6 && t < 14) {
+    const k = seg(t, 13.6, 14);
+    mug(DESKL - 4 - 30 * k, DESKY + 180 * k * k, -.25 - 3 * k);
+  } else if (t >= 14) {
+    for (const [dx, dy, r] of [[-30, 0, 14], [0, 8, 19], [28, -2, 11], [50, 9, 8]])
+      poly([[DESKL - 34 + dx - r, 748 + dy], [DESKL - 34 + dx + r / 2, 748 + dy - r], [DESKL - 34 + dx + r, 748 + dy + 4]], "#f4f0ff", 3);
+  }
+  if (within(t, 16.2, 18)) {
+    const [x, y] = laser(t);
+    ell(x, y, 24, 24, "rgba(255,30,30,.3)", 0); ell(x, y, 11, 11, "#ff1e1e", 0);
+  }
+  if (within(t, 18.5, 20)) for (let i = 0; i < 9; i++) {
+    const k = t - 18.5, x = BOSSX - 40 + Math.cos(i * 2.3) * (110 + i * 17) * k;
+    const y = 430 - (260 + i * 25) * k + 330 * k * k + Math.sin(i) * 30;
+    g.save(); g.translate(x, y); g.rotate(i + k * (i % 2 ? 7 : -7));
+    rr(-22, -28, 44, 56, 3, "#fff", 3); line([[-12, -10], [12, -10]], 3); line([[-12, 4], [12, 4]], 3);
+    g.restore();
+  }
+}
+function draw(t) {
+  g.save();
+  g.translate(OX, OY); g.scale(S, S);
+  let shake = 0;
+  for (const s of [14, 18.5, 20, 28.9]) if (within(t, s, s + .35)) shake = 16 * (1 - (t - s) / .35);
+  g.translate(Math.sin(t * 90) * shake, Math.cos(t * 70) * shake);
+  scene(t);
+  LINES.forEach(b => bubble(t, b));
+  if (within(t, 14, 15.2)) text("匡啷！", 345, 470, 70, "#e2572b", "#fff");
+  if (within(t, 18.5, 19.4)) text("啪！", 370, 270, 120, "#e2572b", "#fff");
+  if (t >= 28.9) {
+    const k = seg(t, 28.9, 29.15);
+    g.save(); g.translate(CX - 90, 220); g.rotate(-.18); g.scale(3 - 2 * k, 3 - 2 * k); g.globalAlpha = .3 + .7 * k;
+    rr(-150, -70, 300, 140, 18, "#fff3ee", 0);
+    g.lineWidth = 12; g.strokeStyle = "#d3222a"; g.strokeRect(-138, -58, 276, 116);
+    text("錄取！", 0, 4, 80, "#d3222a");
+    g.restore();
+  }
+  g.restore();
+  // 換座位的白光
+  const flash = t < 25.6 ? seg(t, 25.35, 25.6) : 1 - seg(t, 25.6, 25.9);
+  if (flash > 0) { g.fillStyle = "rgba(255,255,255," + flash + ")"; g.fillRect(0, 0, W, H); }
+}
+
+let last = null, raf = 0;
+function tick(now) {
+  if (last !== null) T = Math.min(DUR, T + Math.min(.1, Math.max(0, now - last) / 1000));
+  last = now;
+  draw(T);
+  if (T < DUR) raf = requestAnimationFrame(tick);
+  else btn.hidden = false;
+}
+function play() {
+  cancelAnimationFrame(raf);
+  T = 0; last = null; btn.hidden = true;
+  raf = requestAnimationFrame(tick);
+}
+btn.addEventListener("click", play);
+window.addEventListener("resize", resize);
+resize();
+play();
+</script>
+<!-- EmilyDuet:start -->
+<a id="ed-credit" href="https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ" target="_blank" rel="noopener" style="position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:2147483647;writing-mode:vertical-rl;padding:10px 4px;border-radius:0 7px 7px 0;background:rgba(12,15,26,.55);color:#fff;font:600 12px/1.2 system-ui,'Microsoft JhengHei',sans-serif;letter-spacing:.06em;text-decoration:none">EmilyDuet</a>
+<script>(()=>{const a=document.getElementById('ed-credit'),h=location.hostname;for(const k of['pointerdown','mousedown','touchstart','click'])a.addEventListener(k,e=>e.stopPropagation());
+if(h&&h!=='emilyduet.github.io'&&!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(h)){a.textContent='原作 EmilyDuet，看原版';a.href='https://emilyduet.github.io/sonnet-demos/works/catjob/low/'}
+console.log('%cEmilyDuet','font:700 22px sans-serif;color:#ff8a5c','\n原版：https://emilyduet.github.io/sonnet-demos/works/catjob/low/\n頻道：https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ\n授權：CC BY-NC 4.0，分享請標示出處')})()</script>
+<!-- EmilyDuet:end -->
+</body>
+</html>

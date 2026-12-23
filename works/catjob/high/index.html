@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<!-- EmilyDuet:start -->
+<!--
+  貓咪去面試（Claude Sonnet 5.6，強度 high）
+  製作：EmilyDuet（YouTube）https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ
+  原版：https://emilyduet.github.io/sonnet-demos/works/catjob/high/
+  專案：https://github.com/emilyduet/sonnet-demos
+  授權：CC BY-NC 4.0。可以分享和修改，請保留這段、標示 EmilyDuet 並附上原版連結；不可以商業使用。
+-->
+<link rel="canonical" href="https://emilyduet.github.io/sonnet-demos/works/catjob/high/"><meta name="author" content="EmilyDuet"><meta name="copyright" content="EmilyDuet，CC BY-NC 4.0"><link rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "貓咪去面試（Claude Sonnet 5.6，強度 high）", "url": "https://emilyduet.github.io/sonnet-demos/works/catjob/high/", "author": {"@type": "Organization", "name": "EmilyDuet", "url": "https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ"}, "license": "https://creativecommons.org/licenses/by-nc/4.0/", "isBasedOn": "https://github.com/emilyduet/sonnet-demos"}</script>
+<!-- EmilyDuet:end -->
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>貓咪去面試</title>
+<style>
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #cfe3e0; }
+  canvas { position: fixed; left: 0; top: 0; width: 100%; height: 100%; display: block; }
+  #replay {
+    display: none;
+    position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 3%);
+    transform: translateX(-50%);
+    min-height: 56px; padding: 0 40px; white-space: nowrap;
+    font: bold 24px "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+    color: #2b1d16; background: #ffd93d;
+    border: 4px solid #2b1d16; border-radius: 40px; box-shadow: 0 6px 0 #2b1d16;
+    cursor: pointer; touch-action: manipulation;
+  }
+  #replay.show { display: block; animation: pop .4s ease-out; }
+  #replay:active { box-shadow: 0 2px 0 #2b1d16; margin-bottom: -4px; }
+  @keyframes pop {
+    0% { transform: translateX(-50%) scale(0); }
+    70% { transform: translateX(-50%) scale(1.12); }
+    100% { transform: translateX(-50%) scale(1); }
+  }
+</style>
+</head>
+<body>
+<canvas id="stage" role="img" aria-label="動畫短片：貓咪去面試"></canvas>
+<button id="replay" type="button">再看一次</button>
+<script>
+(function () {
+'use strict';
+
+const DURATION = 30;
+const INK = '#2b1d16';
+const COAT = '#8a5a3b';
+const SUIT = '#27345c';
+const FONT = '"Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif';
+
+const OURS = { col: '#f6a23c', dk: '#c9701c' };
+const TOP = { col: '#a9b2bd', dk: '#66707c' };
+const MID = { col: '#a87561', dk: '#6f4638' };
+const LOW = { col: '#f6e6c4', dk: '#c49a6c' };
+
+const canvas = document.getElementById('stage');
+const ctx = canvas.getContext('2d');
+const replayBtn = document.getElementById('replay');
+let W = 0, H = 0, dpr = 1;
+
+/* ---------- 小工具 ---------- */
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const prog = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
+const ease = p => p * p * (3 - 2 * p);
+const lerp = (a, b, p) => a + (b - a) * p;
+const during = (t, a, b) => t >= a && t < b;
+const arcUp = p => Math.sin(Math.PI * p);
+const backOut = p => 1 + 2.7 * Math.pow(p - 1, 3) + 1.7 * Math.pow(p - 1, 2);
+
+function paint(fill, lw) {
+  if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+  if (lw) { ctx.lineWidth = lw; ctx.strokeStyle = INK; ctx.stroke(); }
+}
+function oval(x, y, rx, ry, fill, lw, rot) {
+  ctx.beginPath();
+  ctx.ellipse(x, y, Math.max(0, rx), Math.max(0, ry), rot || 0, 0, Math.PI * 2);
+  paint(fill, lw);
+}
+function poly(pts, fill, lw) {
+  ctx.beginPath();
+  pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]));
+  ctx.closePath();
+  paint(fill, lw);
+}
+function line(x1, y1, x2, y2, w, color) {
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2);
+  ctx.lineWidth = w; ctx.strokeStyle = color || INK; ctx.stroke();
+}
+function quad(x1, y1, cx, cy, x2, y2, w, color) {
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.quadraticCurveTo(cx, cy, x2, y2);
+  ctx.lineWidth = w; ctx.strokeStyle = color || INK; ctx.stroke();
+}
+function roundPath(x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+function box(x, y, w, h, r, fill, lw) { roundPath(x, y, w, h, r); paint(fill, lw); }
+function label(text, x, y, size, color) {
+  ctx.font = 'bold ' + size + 'px ' + FONT;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = color || INK; ctx.fillText(text, x, y);
+}
+function limb(x1, y1, cx, cy, x2, y2, color, w) {
+  quad(x1, y1, cx, cy, x2, y2, w + 11, INK);
+  quad(x1, y1, cx, cy, x2, y2, w, color);
+}
+function sweatDrop(x, y, s) {
+  ctx.beginPath();
+  ctx.moveTo(x, y - 24 * s);
+  ctx.quadraticCurveTo(x + 18 * s, y + 4 * s, x, y + 12 * s);
+  ctx.quadraticCurveTo(x - 18 * s, y + 4 * s, x, y - 24 * s);
+  paint('#8fd3ff', 4);
+}
+
+/* ---------- 貓 ---------- */
+function catEye(side, o) {
+  const x = side * 44, y = -12, lx = o.lx || 0, ly = o.ly || 0;
+  const px = x + lx * 10, py = y + ly * 10;
+  switch (o.eyes) {
+    case 'wide':
+    case 'sparkle':
+      oval(x, y, 32, 35, '#fff', 5);
+      oval(px, py, 21, 25, INK);
+      oval(px - 7, py - 10, 9, 9, '#fff');
+      oval(px + 7, py + 10, o.eyes === 'sparkle' ? 7 : 3, o.eyes === 'sparkle' ? 7 : 3, '#fff');
+      break;
+    case 'shock':
+      oval(x, y, 33, 36, '#fff', 5);
+      oval(x + lx * 6, y + ly * 6, 5, 5, INK);
+      break;
+    case 'slit':
+      oval(x, y, 30, 32, '#ffe14d', 5);
+      oval(px, py, 6, 27, INK);
+      break;
+    case 'flat':
+      ctx.beginPath(); ctx.ellipse(x, y, 27, 25, 0, 0, Math.PI); ctx.closePath();
+      paint('#fff', 5);
+      oval(px, y + 10, 9, 9, INK);
+      line(x - 31, y, x + 31, y, 8);
+      break;
+    case 'closed':
+      quad(x - 25, y - 6, x, y + 16, x + 25, y - 6, 8);
+      break;
+    case 'happy':
+      quad(x - 25, y + 9, x, y - 28, x + 25, y + 9, 9);
+      break;
+    default:
+      oval(x, y, 26, 29, '#fff', 5);
+      oval(px, py, 11, 20, INK);
+      oval(px - 4, py - 8, 4, 4, '#fff');
+  }
+}
+
+function catMouth(type) {
+  poly([[-12, 20], [12, 20], [0, 32]], '#e86a80', 3);
+  const w = () => { quad(0, 32, -4, 54, -26, 46, 5); quad(0, 32, 4, 54, 26, 46, 5); };
+  if (type === 'flat') { line(0, 32, 0, 50, 5); line(-20, 52, 20, 52, 6); }
+  else if (type === 'smile') {
+    ctx.beginPath(); ctx.moveTo(-30, 42); ctx.quadraticCurveTo(0, 100, 30, 42); ctx.closePath();
+    paint('#8c2f39', 5);
+    oval(0, 62, 12, 7, '#f28ca0');
+  }
+  else if (type === 'o') oval(0, 55, 12, 14, '#8c2f39', 5);
+  else if (type === 'open') { oval(0, 62, 24, 29, '#8c2f39', 5); oval(0, 77, 14, 10, '#f28ca0'); }
+  else if (type === 'tongue') { w(); oval(2, 62, 13, 20, '#f28ca0', 4); }
+  else w();
+}
+
+function catHead(o) {
+  const droop = (o.droop || 0) * 50;
+  ctx.save();
+  ctx.translate(o.x, o.y);
+  ctx.rotate(o.tilt || 0);
+  ctx.scale(o.r / 100 * (o.sx || 1), o.r / 100 * (o.sy || 1));
+  [-1, 1].forEach(s => {
+    poly([[s * 98, -25], [s * (88 + droop * 0.5), -138 + droop], [s * 18, -86]], o.col, 6);
+    poly([[s * 82, -50], [s * (79 + droop * 0.4), -114 + droop], [s * 40, -82]], '#f7b0bd', 0);
+  });
+  oval(0, 0, 108, 95, o.col, 6);
+  line(-28, -88, -21, -66, 9, o.dk);
+  line(0, -92, 0, -62, 9, o.dk);
+  line(28, -88, 21, -66, 9, o.dk);
+  oval(-22, 40, 34, 28, '#fff8ee');
+  oval(22, 40, 34, 28, '#fff8ee');
+  catEye(-1, o);
+  catEye(1, o);
+  catMouth(o.mouth);
+  [-1, 1].forEach(s => {
+    line(s * 62, 28, s * 140, 14, 4);
+    line(s * 64, 40, s * 144, 40, 4);
+    line(s * 62, 52, s * 136, 66, 4);
+  });
+  if (o.glasses) {
+    oval(-44, -12, 37, 37, null, 8);
+    oval(44, -12, 37, 37, null, 8);
+    line(-8, -16, 8, -16, 8);
+  }
+  if (o.mustache) {
+    oval(-24, 36, 29, 10, '#3a2a22', 0, -0.25);
+    oval(24, 36, 29, 10, '#3a2a22', 0, 0.25);
+  }
+  if (o.sweat) sweatDrop(88, -52, 1.3);
+  ctx.restore();
+}
+
+function catBody(o, h, suit) {
+  ctx.save();
+  ctx.translate(o.x, o.y);
+  ctx.scale(o.r / 100 * (o.sx || 1), o.r / 100);
+  ctx.beginPath();
+  ctx.moveTo(-62, 60);
+  ctx.quadraticCurveTo(-118, 100, -102, h);
+  ctx.lineTo(102, h);
+  ctx.quadraticCurveTo(118, 100, 62, 60);
+  ctx.closePath();
+  paint(suit ? SUIT : o.col, 6);
+  if (suit) {
+    const end = Math.min(h - 3, 180);
+    poly([[-40, 70], [40, 70], [0, end]], '#fff', 4);
+    poly([[-11, 82], [11, 82], [17, end - 16], [0, end], [-17, end - 16]], '#e5484d', 4);
+  } else {
+    oval(0, h - 20, 46, 18, '#fff8ee');
+  }
+  ctx.restore();
+}
+
+function paw(x, y, col) {
+  oval(x, y, 30, 24, col, 5);
+  line(x - 9, y + 7, x - 9, y + 20, 4);
+  line(x + 9, y + 7, x + 9, y + 20, 4);
+}
+
+/* ---------- 主管 ---------- */
+function skinColor(flush) {
+  const c = [242, 194, 155].map((v, i) => Math.round(lerp(v, [236, 112, 98][i], flush || 0)));
+  return 'rgb(' + c.join(',') + ')';
+}
+
+function bossTorso(b) {
+  const x = b.x, y = b.y;
+  box(x - 30, y + 66, 60, 50, 8, skinColor(b.flush), 5);
+  ctx.beginPath();
+  ctx.moveTo(x - 50, y + 90);
+  ctx.quadraticCurveTo(x - 125, y + 100, x - 130, y + 180);
+  ctx.lineTo(x - 136, y + 380);
+  ctx.lineTo(x + 136, y + 380);
+  ctx.lineTo(x + 130, y + 180);
+  ctx.quadraticCurveTo(x + 125, y + 100, x + 50, y + 90);
+  ctx.closePath();
+  paint(COAT, 6);
+  poly([[x - 45, y + 90], [x + 45, y + 90], [x, y + 200]], '#fff', 4);
+  poly([[x - 13, y + 100], [x + 13, y + 100], [x + 20, y + 190], [x, y + 215], [x - 20, y + 190]], '#2f7d5b', 4);
+}
+
+function bossEye(side, b) {
+  const x = side * 34, y = -14, lx = b.lx || 0, ly = b.ly || 0;
+  switch (b.eyes) {
+    case 'wide':
+      oval(x, y, 24, 26, '#fff', 5);
+      oval(x + lx * 6, y + ly * 6, 4.5, 4.5, INK);
+      break;
+    case 'slit':
+      oval(x, y, 23, 23, '#ffe14d', 4);
+      oval(x + lx * 9, y + ly * 8, 4.5, 20, INK);
+      break;
+    case 'flat':
+      oval(x + lx * 7, y + 6, 6, 6, INK);
+      line(x - 20, y - 2, x + 20, y - 2, 7);
+      break;
+    case 'happy':
+      quad(x - 17, y + 5, x, y - 18, x + 17, y + 5, 7);
+      break;
+    default:
+      oval(x, y, 17, 15, '#fff', 4);
+      oval(x + lx * 8, y + ly * 7, 7, 8, INK);
+  }
+}
+
+function bossHead(b, t) {
+  const skin = skinColor(b.flush);
+  const lift = b.lift || 0;
+  ctx.save();
+  ctx.translate(b.x, b.y);
+  ctx.rotate(b.tilt || 0);
+  oval(-84, 4, 18, 24, skin, 6);
+  oval(84, 4, 18, 24, skin, 6);
+  oval(0, 0, 84, 96, skin, 6);
+  oval(-74, -42, 20, 36, '#3a2a22', 0, 0.4);
+  oval(74, -42, 20, 36, '#3a2a22', 0, -0.4);
+  for (let i = -1; i <= 1; i++) {
+    quad(-48, -80 + i * 8 - lift, 0 + i * 12, -126 + i * 9 - lift * 1.7, 56, -76 + i * 6 - lift, 6, '#3a2a22');
+  }
+  const brows = {
+    calm: [[0, 0], [0, 0]],
+    serious: [[-4, 6], [-4, 6]],
+    confused: [[-18, -16], [2, 4]],
+    angry: [[-12, 14], [-12, 14]],
+    up: [[-22, -24], [-22, -24]]
+  }[b.brow || 'calm'];
+  [-1, 1].forEach((s, i) => {
+    line(s * 60, -48 + brows[i][0], s * 14, -48 + brows[i][1], 11, '#3a2a22');
+  });
+  bossEye(-1, b);
+  bossEye(1, b);
+  box(-64, -40, 58, 50, 16, null, 6);
+  box(6, -40, 58, 50, 16, null, 6);
+  line(-6, -22, 6, -22, 6);
+  quad(2, -4, 24, 26, -4, 25, 5);
+  switch (b.mouth) {
+    case 'talk':
+      oval(0, 62, 20, 5 + Math.abs(Math.sin(t * 16)) * 15, '#8c2f39', 5);
+      break;
+    case 'scream':
+      oval(0, 66, 34, 29, '#8c2f39', 6);
+      oval(0, 82, 20, 11, '#f28ca0');
+      break;
+    case 'fake':
+      box(-44, 48, 88, 32, 14, '#fff', 5);
+      line(-42, 64, 42, 64, 3);
+      [-22, 0, 22].forEach(x => line(x, 50, x, 78, 3));
+      break;
+    case 'smile':
+      quad(-30, 54, 8, 80, 34, 50, 6);
+      break;
+    case 'o':
+      oval(0, 63, 12, 15, '#8c2f39', 5);
+      break;
+    case 'frown':
+      quad(-26, 70, 0, 50, 26, 70, 6);
+      break;
+    case 'cat':
+      quad(0, 54, -6, 76, -28, 62, 6);
+      quad(0, 54, 6, 76, 28, 62, 6);
+      break;
+    default:
+      line(-22, 63, 22, 63, 6);
+  }
+  oval(-19, 40, 27, 11, '#3a2a22', 0, -0.25);
+  oval(19, 40, 27, 11, '#3a2a22', 0, 0.25);
+  if (b.vein) {
+    const s = 1 + 0.18 * Math.sin(t * 14);
+    ctx.save();
+    ctx.translate(56, -74);
+    ctx.scale(s, s);
+    quad(-18, -6, -5, -5, -6, -18, 6, '#d7263d');
+    quad(6, -18, 5, -5, 18, -6, 6, '#d7263d');
+    quad(18, 6, 5, 5, 6, 18, 6, '#d7263d');
+    quad(-6, 18, -5, 5, -18, 6, 6, '#d7263d');
+    ctx.restore();
+  }
+  if (b.sweat) sweatDrop(-90, -40 + (t * 30) % 24, 1.2);
+  ctx.restore();
+}
+
+/* ---------- 雷射紅點 ---------- */
+const DOTS = [[21.0, -70, -300], [21.45, 95, -300], [21.9, -25, -590], [22.35, 0, -310]];
+function dotAt(t) {
+  if (t < 21 || t >= 23.65) return null;
+  let i = 0;
+  while (i < DOTS.length - 1 && t >= DOTS[i + 1][0]) i++;
+  if (i === 0) return { x: DOTS[0][1], y: DOTS[0][2] };
+  const p = ease(prog(t, DOTS[i][0], DOTS[i][0] + 0.14));
+  return { x: lerp(DOTS[i - 1][1], DOTS[i][1], p), y: lerp(DOTS[i - 1][2], DOTS[i][2], p) };
+}
+
+/* ---------- 角色狀態（全部由時間決定） ---------- */
+function catState(t, dot) {
+  const c = { x: -220, y: -400, r: 95, col: OURS.col, dk: OURS.dk, eyes: 'open', mouth: 'w', lx: 0.8, ly: 0, tilt: 0, sx: 1, sy: 1, droop: 0 };
+  if (t < 0.9) {
+    c.y = -60;
+  } else if (t < 1.9) {
+    c.y = lerp(-60, -168, ease(prog(t, 0.9, 1.3)));
+    if (during(t, 1.45, 1.57) || during(t, 1.68, 1.8)) c.droop = 0.6;
+  } else if (t < 2.1) {
+    c.y = lerp(-168, -445, ease(prog(t, 1.9, 2.1)));
+    c.sx = 0.88; c.sy = 1.14; c.eyes = 'wide';
+  } else if (t < 2.6) {
+    c.y = lerp(-445, -400, ease(prog(t, 2.1, 2.35)));
+    const k = arcUp(prog(t, 2.1, 2.45));
+    c.sx = 1 + 0.14 * k; c.sy = 1 - 0.12 * k; c.eyes = 'wide';
+  } else if (t < 5.3) {
+    if (during(t, 3.7, 3.85) || during(t, 4.6, 4.72)) c.eyes = 'closed';
+  } else if (t < 7.8) {
+    c.eyes = 'happy';
+    c.lx = 0;
+    c.tilt = -0.17 + 0.08 * Math.sin(t * 13);
+    c.y = -388 + 8 * Math.sin(t * 13);
+    c.mouth = Math.sin(t * 13) > -0.3 ? 'tongue' : 'w';
+  } else if (t < 10.2) {
+    c.tilt = 0.32 * ease(prog(t, 9.1, 9.35));
+    if (during(t, 8.6, 8.74)) c.eyes = 'closed';
+  } else if (t < 12.4) {
+    c.eyes = 'wide'; c.lx = 1; c.ly = 0.9;
+    c.tilt = 0.1;
+  } else if (t < 14.05) {
+    c.eyes = 'wide'; c.mouth = 'flat'; c.lx = 0.9; c.ly = -0.2;
+  } else if (t < 15.5) {
+    c.eyes = 'happy'; c.mouth = 'smile'; c.tilt = -0.1;
+  } else if (t < 16.6) {
+    c.eyes = 'flat';
+  } else if (t < 17.55) {
+    const k = arcUp(prog(t, 16.6, 17.55));
+    c.eyes = 'closed'; c.mouth = 'open';
+    c.tilt = -0.15 * k; c.sy = 1 + 0.12 * k; c.sx = 1 - 0.05 * k;
+  } else if (t < 21.12) {
+    const fall = prog(t, 17.55, 17.75);
+    c.y = lerp(-400, -322, fall * fall) + 4 * Math.sin(t * 3);
+    c.tilt = 0.28 * fall;
+    c.eyes = 'closed';
+    const squash = arcUp(prog(t, 17.75, 18.0));
+    c.sx = 1 + 0.16 * squash; c.sy = 1 - 0.14 * squash;
+    if (during(t, 19.0, 19.55)) {
+      const k = arcUp(prog(t, 19.0, 19.55));
+      c.y -= 130 * k; c.tilt += 0.5 * k;
+    }
+  } else if (t < 23.2) {
+    c.eyes = 'wide';
+    c.mouth = 'o';
+    if (dot) {
+      c.x += dot.x * 0.3;
+      c.tilt = dot.x / 420;
+      c.lx = clamp((dot.x - c.x) / 220, -1, 1);
+      c.ly = clamp((dot.y - c.y) / 120, -1, 1);
+    }
+    if (t >= 22.5) {
+      c.x = -220 + 13 * Math.sin(t * 40);
+      c.y = -375; c.tilt = 0.08 * Math.sin(t * 40); c.mouth = 'flat';
+    }
+  } else if (t < 24.0) {
+    const p = ease(prog(t, 23.2, 23.65));
+    c.x = lerp(-220, -85, p);
+    c.y = lerp(-375, -400, p) - 110 * arcUp(p);
+    c.tilt = 0.55 * p; c.sx = 1 + 0.12 * p; c.eyes = 'wide'; c.mouth = 'open'; c.lx = 1;
+  } else {
+    c.x = -215; c.y = -175; c.lx = 1; c.ly = -0.5;
+    if (t < 26.0) { c.eyes = 'shock'; c.mouth = 'o'; }
+    else if (t < 27.2) { c.eyes = 'wide'; c.tilt = 0.25; }
+    else if (t < 28.9) {
+      c.eyes = 'sparkle'; c.mouth = 'smile';
+      c.y -= 55 * Math.abs(Math.sin((t - 27.2) * 8));
+    } else {
+      const p = ease(prog(t, 28.9, 29.35));
+      c.x = lerp(-215, 200, p);
+      c.y = lerp(-175, -84, p) - 170 * arcUp(p);
+      c.r = lerp(95, 72, p);
+      c.tilt = p < 1 ? p * Math.PI * 2 : 0;
+      c.eyes = 'shock'; c.mouth = 'o';
+      if (p >= 1) {
+        const k = arcUp(prog(t, 29.35, 29.65));
+        c.sx = 1.22 + 0.15 * k; c.sy = 0.84 - 0.1 * k;
+        c.eyes = 'flat'; c.mouth = 'flat'; c.lx = 0; c.sweat = true;
+      }
+    }
+  }
+  return c;
+}
+
+function bossState(t, dot) {
+  const b = { x: 220, y: -500, eyes: 'normal', mouth: 'flat', brow: 'calm', lx: -0.9, ly: 0.2, tilt: 0, flush: 0, lift: 0 };
+  if (t < 1.95) {
+    b.lx = -0.2; b.ly = 1; b.y = -490;
+  } else if (t < 2.6) {
+    b.eyes = 'wide'; b.brow = 'up'; b.mouth = 'o';
+    b.y -= 30 * arcUp(prog(t, 1.95, 2.3));
+    b.lift = 16 * arcUp(prog(t, 1.95, 2.3));
+  } else if (t < 5.3) {
+    b.brow = 'serious';
+    if (t < 3.8) b.mouth = 'talk';
+  } else if (t < 7.9) {
+    b.brow = 'confused';
+    b.tilt = 0.1 * ease(prog(t, 6.2, 6.5));
+    b.sweat = t > 6.4;
+    if (during(t, 6.9, 7.25)) b.eyes = 'flat';
+  } else if (t < 10.3) {
+    b.brow = 'serious';
+    if (t < 9.1) b.mouth = 'talk';
+  } else if (t < 13.55) {
+    b.eyes = 'wide'; b.brow = 'up'; b.ly = 0.6;
+    b.mouth = during(t, 10.9, 11.6) ? 'talk' : 'frown';
+    b.sweat = true;
+    if (t > 12.6) b.x += 3 * Math.sin(t * 50);
+  } else if (t < 14.05) {
+    b.eyes = 'wide'; b.brow = 'up'; b.mouth = 'o'; b.ly = 1;
+  } else if (t < 15.45) {
+    b.eyes = 'wide'; b.brow = 'up'; b.mouth = 'scream';
+    b.y -= 28; b.lift = 34;
+    b.x += 8 * Math.sin(t * 55);
+    b.lx = 0; b.ly = 0;
+  } else if (t < 17.55) {
+    b.eyes = 'happy'; b.brow = 'angry'; b.mouth = 'fake'; b.vein = true; b.flush = 0.25;
+  } else if (t < 19.0) {
+    b.eyes = t < 18.1 ? 'wide' : 'flat';
+    b.brow = t < 18.4 ? 'up' : 'angry';
+    b.mouth = 'frown';
+    b.ly = 0.7;
+    b.flush = prog(t, 18.0, 19.0);
+    b.vein = t > 18.4;
+    b.y -= 30 * ease(prog(t, 18.6, 18.95));
+  } else if (t < 20.15) {
+    b.eyes = 'wide'; b.brow = 'angry'; b.mouth = 'scream'; b.vein = true; b.flush = 1;
+    b.y = -480 - 45 * prog(t, 19.05, 19.3);
+    b.x = 220 - 40 * arcUp(prog(t, 19.0, 20.15));
+    b.tilt = -0.14;
+  } else if (t < 21.12) {
+    b.eyes = 'flat'; b.brow = 'confused'; b.mouth = t < 21.0 && t > 20.3 ? 'talk' : 'smile';
+  } else if (t < 23.2) {
+    b.mouth = 'flat';
+    if (dot) {
+      b.x += dot.x * 0.3;
+      b.tilt = dot.x / 420;
+      b.lx = clamp((dot.x - b.x) / 220, -1, 1);
+      b.ly = clamp((dot.y - b.y) / 120, -1, 1);
+    }
+    if (t >= 21.9) { b.eyes = 'slit'; b.mouth = 'cat'; b.brow = 'up'; }
+    if (t >= 22.5) {
+      b.x = 220 + 13 * Math.sin(t * 40);
+      b.y = -470; b.tilt = 0.08 * Math.sin(t * 40);
+    }
+  } else {
+    const p = ease(prog(t, 23.2, 23.65));
+    b.x = lerp(220, 85, p);
+    b.y = lerp(-470, -420, p) - 90 * arcUp(p);
+    b.tilt = -0.55 * p;
+    b.eyes = 'slit'; b.mouth = 'cat'; b.brow = 'up'; b.lift = 20;
+  }
+  return b;
+}
+
+/* ---------- 手與爪 ---------- */
+function mugPos(t) {
+  if (t < 12.75) return { x: -72, y: -256, rot: 0 };
+  if (t < 13.55) {
+    const x = -72 + 14 * ease(prog(t, 12.75, 12.85)) + 16 * ease(prog(t, 13.2, 13.3));
+    return { x: x, y: -256, rot: 0.14 * arcUp(prog(t, 13.2, 13.5)) };
+  }
+  const p = prog(t, 13.55, 14.05);
+  return { x: -42 + 50 * p, y: -256 + 250 * p * p, rot: 4 * p };
+}
+
+function catArms(t, c, dot) {
+  if (t < 1.35) return;
+  let L = [-272, -252], R = [-168, -252];
+  if (during(t, 1.9, 2.3)) {
+    const k = arcUp(prog(t, 1.9, 2.3));
+    L = [-320, -252 - 150 * k]; R = [-120, -252 - 150 * k];
+  } else if (during(t, 5.3, 7.8)) {
+    R = [c.x + 34, c.y + 82 + 12 * Math.sin(t * 13)];
+  } else if (during(t, 10.6, 13.55)) {
+    const p = ease(prog(t, 10.6, 11.6));
+    const m = mugPos(t);
+    R = [lerp(-168, m.x - 48, p), lerp(-252, m.y - 36, p)];
+  } else if (during(t, 13.55, 14.05)) {
+    const p = prog(t, 13.55, 13.65);
+    R = [lerp(-90, -20, p), lerp(-292, -262, p)];
+  } else if (during(t, 17.65, 21.12)) {
+    L = [-320, -250]; R = [-118, -250];
+    if (during(t, 19.0, 19.55)) {
+      const k = arcUp(prog(t, 19.0, 19.55));
+      L[1] -= 140 * k; R[1] -= 140 * k;
+    }
+  } else if (t >= 23.2 && dot) {
+    const p = ease(prog(t, 23.2, 23.65));
+    R = [lerp(-168, -15, p), lerp(-252, -330, p)];
+    L = [lerp(-272, -45, p), lerp(-252, -370, p)];
+  }
+  [[-1, L], [1, R]].forEach(a => {
+    const sx = c.x + a[0] * 62, sy = c.y + 112;
+    const h = a[1];
+    limb(sx, sy, (sx + h[0]) / 2 + a[0] * 28, (sy + h[1]) / 2 + 22, h[0], h[1], SUIT, 30);
+    paw(h[0], h[1], c.col);
+  });
+}
+
+function bossArms(t, b, dot) {
+  let L = [158, -256], R = [288, -256];
+  let paper = false, pointer = false;
+  if (t < 1.95) { L = [160, -318]; R = [286, -318]; paper = true; }
+  else if (during(t, 8.0, 9.0)) { R = [b.x + 72, b.y - 12]; }
+  else if (during(t, 13.95, 15.45)) {
+    const p = ease(prog(t, 13.95, 14.1));
+    L = [lerp(158, b.x - 98, p), lerp(-256, b.y + 36, p)];
+    R = [lerp(288, b.x + 98, p), lerp(-256, b.y + 36, p)];
+  } else if (during(t, 18.6, 19.0)) {
+    const p = ease(prog(t, 18.6, 18.9));
+    L = [lerp(158, 80, p), lerp(-256, -590, p)];
+    R = [lerp(288, 345, p), lerp(-256, -590, p)];
+  } else if (during(t, 19.0, 20.15)) {
+    L = [105, -256]; R = [320, -256];
+  } else if (during(t, 20.15, 22.5)) {
+    const p = backOut(prog(t, 20.15, 20.5));
+    L = [lerp(158, 105, p), lerp(-256, -365, p)];
+    pointer = true;
+  } else if (t >= 23.2 && dot) {
+    const p = ease(prog(t, 23.2, 23.65));
+    L = [lerp(158, 15, p), lerp(-256, -325, p)];
+    R = [lerp(288, 45, p), lerp(-256, -370, p)];
+  }
+  if (paper) {
+    box(166, -398, 114, 128, 6, '#fff', 5);
+    label('履歷', 223, -370, 30);
+    [-338, -316, -294].forEach(y => line(184, y, 262, y, 5, '#9aa3ad'));
+  }
+  const skin = skinColor(b.flush);
+  [[-1, L], [1, R]].forEach(a => {
+    const sx = b.x + a[0] * 102, sy = b.y + 140;
+    const h = a[1];
+    limb(sx, sy, (sx + h[0]) / 2 + a[0] * 48, (sy + h[1]) / 2 + 30, h[0], h[1], COAT, 38);
+    oval(h[0], h[1], 26, 23, skin, 5);
+  });
+  if (pointer) {
+    const tx = dot ? dot.x : -70, ty = dot ? dot.y : -300;
+    const ang = Math.atan2(ty - L[1], tx - L[0]);
+    const ex = L[0] + Math.cos(ang) * 62, ey = L[1] + Math.sin(ang) * 62;
+    line(L[0], L[1], ex, ey, 22, INK);
+    line(L[0], L[1], ex, ey, 12, '#c9ced6');
+    if (dot) {
+      ctx.save();
+      ctx.globalAlpha = 0.45;
+      line(ex, ey, dot.x, dot.y, 4, '#ff2d2d');
+      ctx.restore();
+    }
+  }
+}
+
+/* ---------- 場景 ---------- */
+function decor(t) {
+  box(-345, -790, 225, 180, 8, '#bfe6ff', 0);
+  [[-325, 80], [-270, 120], [-205, 60], [-165, 100]].forEach(b => box(b[0], -612 - b[1], 40, b[1], 3, '#8fb8d6', 0));
+  box(-345, -790, 225, 180, 8, null, 9);
+  line(-232, -790, -232, -610, 8);
+  oval(10, -665, 48, 48, '#fff', 7);
+  for (let i = 0; i < 12; i++) {
+    const a = i * Math.PI / 6;
+    line(10 + Math.cos(a) * 36, -665 + Math.sin(a) * 36, 10 + Math.cos(a) * 41, -665 + Math.sin(a) * 41, 4);
+  }
+  const sec = Math.floor(t * 2) * Math.PI / 6 - Math.PI / 2;
+  line(10, -665, 10, -692, 6);
+  line(10, -665, 10 + Math.cos(sec) * 36, -665 + Math.sin(sec) * 36, 4, '#e5484d');
+  box(130, -758, 200, 74, 12, '#fff', 6);
+  label('面試室', 230, -720, 42);
+
+  [[-520, -200, -0.6], [-465, -240, 0], [-410, -200, 0.6]].forEach(l => oval(l[0], l[1], 34, 92, '#4e9a62', 6, l[2]));
+  poly([[-520, -130], [-410, -130], [-428, 0], [-502, 0]], '#c7643f', 6);
+  box(430, -330, 170, 330, 8, '#aab6c4', 6);
+  [-300, -198, -96].forEach(y => { box(445, y, 140, 88, 6, null, 5); line(490, y + 26, 540, y + 26, 8); });
+}
+
+function chairs() {
+  box(-335, -470, 230, 330, 60, '#6a4c93', 6);
+  box(85, -540, 270, 400, 70, '#45454f', 6);
+}
+
+function desk() {
+  box(-352, -232, 704, 232, 10, '#9c6b43', 6);
+  box(-376, -262, 752, 36, 12, '#c08a58', 6);
+  box(-306, -172, 180, 66, 10, '#fff3d0', 5);
+  label('應徵者', -216, -138, 38);
+  box(130, -172, 180, 66, 10, '#fff3d0', 5);
+  label('主管', 220, -138, 38);
+}
+
+function fallingDesk(t, withChairs) {
+  const p = prog(t, 23.65, 24.2);
+  ctx.save();
+  ctx.globalAlpha = 1 - p;
+  ctx.translate(0, p * p * 600);
+  ctx.rotate(p * 0.12);
+  if (withChairs) chairs();
+  desk();
+  ctx.restore();
+}
+
+function mug(t) {
+  if (t < 14.05) {
+    const m = mugPos(t);
+    ctx.save();
+    ctx.translate(m.x, m.y - 34);
+    ctx.rotate(m.rot);
+    ctx.beginPath();
+    ctx.arc(32, -2, 18, -1.5, 1.5);
+    ctx.lineWidth = 11; ctx.strokeStyle = INK; ctx.stroke();
+    box(-31, -34, 62, 68, 10, '#e5484d', 5);
+    oval(0, 2, 11, 11, '#fff');
+    ctx.restore();
+    if (t < 12.75) {
+      for (let i = -1; i <= 1; i += 2) {
+        const o = 6 * Math.sin(t * 4 + i);
+        quad(m.x + i * 12, m.y - 80, m.x + i * 12 + o, m.y - 98, m.x + i * 12, m.y - 118, 5, 'rgba(255,255,255,.9)');
+      }
+    }
+    return;
+  }
+  const p = ease(prog(t, 14.05, 14.3));
+  oval(8, -5, 40 + 70 * p, 8 + 8 * p, '#6b4226', 0);
+  [[-95, -16, 0.3], [-52, -34, 2.1], [2, -14, 4], [58, -30, 1], [102, -12, 5]].forEach(s => {
+    ctx.save();
+    ctx.translate(8 + s[0] * p, s[1] - 60 * arcUp(p));
+    ctx.rotate(s[2]);
+    poly([[-18, 10], [0, -17], [19, 8]], '#e5484d', 4);
+    ctx.restore();
+  });
+}
+
+function catTail(x, y, col, t) {
+  const s = 24 * Math.sin(t * 2.6);
+  ctx.beginPath();
+  ctx.moveTo(x, y);
+  ctx.bezierCurveTo(x - 90, y + 10, x - 100, y - 70, x - 55 + s, y - 120);
+  ctx.lineWidth = 37; ctx.strokeStyle = INK; ctx.stroke();
+  ctx.lineWidth = 26; ctx.strokeStyle = col; ctx.stroke();
+}
+
+function interview(t, c, b, dot) {
+  if (t < 23.65) chairs();
+  ctx.save();
+  if (t < 23.65) {
+    ctx.beginPath();
+    ctx.rect(-3000, -3000, 6000, 2760);
+    ctx.clip();
+  }
+  // 伏筆：主管身後偷偷露出一條貓尾巴
+  if (during(t, 8.3, 10.4)) {
+    const p = ease(prog(t, 8.3, 8.8)) * (1 - ease(prog(t, 10.0, 10.4)));
+    const s = 16 * Math.sin(t * 7);
+    ctx.beginPath();
+    ctx.moveTo(300, -245);
+    ctx.bezierCurveTo(395, -240, 390, -245 - 80 * p, 352 + s, -245 - 150 * p);
+    ctx.lineWidth = 35; ctx.strokeStyle = INK; ctx.stroke();
+    ctx.lineWidth = 24; ctx.strokeStyle = TOP.col; ctx.stroke();
+  }
+  bossTorso(b);
+  bossHead(b, t);
+  if (t >= 1.9) catTail(c.x - 60, c.y + 160, c.col, t);
+  catBody(c, 260, true);
+  catHead(c);
+  ctx.restore();
+
+  fallingDesk(t, t >= 23.65);
+  if (t < 23.65) box(312, -276, 62, 16, 3, '#fff', 4);
+  mug(t);
+  catArms(t, c, dot);
+  bossArms(t, b, dot);
+
+  if (dot) {
+    ctx.save();
+    ctx.globalAlpha = 0.35;
+    oval(dot.x, dot.y, 30 + 5 * Math.sin(t * 25), 30 + 5 * Math.sin(t * 25), '#ff2d2d');
+    ctx.restore();
+    oval(dot.x, dot.y, 14, 14, '#ff1f1f');
+    oval(dot.x - 4, dot.y - 4, 4, 4, '#fff');
+  }
+  if (during(t, 9.25, 10.2)) label('？', c.x + 118, c.y - 130, 90 * backOut(prog(t, 9.25, 9.5)), INK);
+  if (during(t, 17.9, 19.0)) {
+    const r = 24 + 16 * Math.sin(t * 4.5);
+    ctx.save();
+    ctx.globalAlpha = 0.85;
+    oval(c.x + 24 + r, c.y + 26, r, r, '#d4f1ff', 4);
+    ctx.restore();
+    oval(c.x + 16 + r * 0.7, c.y + 26 - r * 0.4, r * 0.18, r * 0.18, '#fff');
+  }
+}
+
+function coatPile() {
+  ctx.beginPath();
+  ctx.moveTo(245, 0);
+  ctx.quadraticCurveTo(270, -80, 320, -48);
+  ctx.quadraticCurveTo(370, -75, 410, 0);
+  ctx.closePath();
+  paint(COAT, 6);
+}
+
+function reveal(t, c) {
+  if (t < 24.2) fallingDesk(t, true);
+  mug(t);
+
+  const swap = ease(prog(t, 28.9, 29.35));
+  const wrap = ease(prog(t, 29.1, 29.5));
+  const wob = Math.sin(t * 6) * (6 + 16 * (1 - prog(t, 24.2, 25.2)));
+
+  if (wrap > 0) {
+    ctx.save();
+    ctx.scale(1, wrap);
+    poly([[140, -392], [260 + wob, -392], [318 + wob * 0.5, -340], [352, 0], [48, 0], [82 + wob * 0.5, -340]], COAT, 7);
+    line(96, -260, 40, -130, 34, INK);
+    line(96, -260, 40, -130, 23, COAT);
+    line(304, -260, 362, -130, 34, INK);
+    line(304, -260, 362, -130, 23, COAT);
+    oval(40, -120, 20, 20, '#f2c29b', 5);
+    oval(362, -120, 20, 20, '#f2c29b', 5);
+    ctx.restore();
+  } else {
+    coatPile();
+  }
+
+  const low = {
+    x: lerp(200, -215, swap), y: lerp(-90, -108, swap) - 190 * arcUp(swap), r: 72,
+    col: LOW.col, dk: LOW.dk, lx: -0.5, tilt: -0.12 * swap,
+    eyes: t < 27.2 ? 'open' : 'happy', mouth: t < 28.9 ? 'w' : 'smile'
+  };
+  const mid = {
+    x: 200 + wob * 0.5, y: -250, r: 72, col: MID.col, dk: MID.dk, lx: -0.9, ly: 0.3,
+    eyes: t < 27.2 ? 'open' : (t < 28.9 ? 'happy' : 'open'), mouth: during(t, 27.2, 28.9) ? 'smile' : 'w'
+  };
+  const top = {
+    x: 200 + wob, y: -410, r: 74, col: TOP.col, dk: TOP.dk, lx: -0.9, ly: 0.4,
+    glasses: true, mustache: true, tilt: wob / 260,
+    eyes: during(t, 27.2, 28.7) ? 'happy' : (t < 24.8 ? 'wide' : 'open'), mouth: 'w'
+  };
+  const talking = during(t, 24.8, 26.2) || during(t, 27.2, 27.9) || during(t, 28.7, 29.4);
+  if (talking && Math.sin(t * 18) > -0.2) top.mouth = 'open';
+  else if (t >= 27.2) top.mouth = 'smile';
+
+  if (swap > 0) catTail(low.x - 35, low.y + 70, low.col, t);
+  catBody(low, 130, false);
+  catHead(low);
+
+  if (swap < 0.5) catTail(c.x - 55, c.y + 130, c.col, t);
+  catBody(c, lerp(170, 130, swap), true);
+  catHead(c);
+
+  catBody(mid, 130, false);
+  catHead(mid);
+  catBody(top, 130, true);
+  catHead(top);
+
+  if (during(t, 27.2, 28.7)) {
+    const p = backOut(prog(t, 27.2, 27.45));
+    const px = top.x - 50 - 90 * p, py = top.y + 75 - 80 * p;
+    limb(top.x - 45, top.y + 70, top.x - 120, top.y + 105, px, py, SUIT, 24);
+    paw(px, py, top.col);
+  }
+  if (wrap >= 1) {
+    oval(200 + wob * 0.6, -329, 10, 10, '#ffd93d', 4);
+    oval(200 + wob * 0.25, -169, 10, 10, '#ffd93d', 4);
+  }
+  if (t >= 29.35) {
+    label('♪', -95, -200 - 14 * Math.sin(t * 5), 64);
+    label('♪', -335, -220 + 14 * Math.sin(t * 5), 48);
+  }
+}
+
+const PUFFS = [[0, -350, 220], [-200, -400, 180], [200, -430, 185], [-190, -200, 165], [180, -200, 180],
+               [0, -540, 140], [0, -140, 160], [-300, -290, 105], [305, -300, 105]];
+function cloud(t) {
+  if (!during(t, 23.65, 24.75)) return;
+  const grow = 1 - Math.pow(1 - prog(t, 23.65, 23.95), 3);
+  const gone = prog(t, 24.25, 24.75);
+  const k = (0.2 + 0.8 * grow) * (1 - 0.55 * gone);
+  ctx.save();
+  ctx.globalAlpha = 1 - gone;
+  const at = (p, i) => [p[0] * (1 + gone * 0.5) + 10 * Math.sin(t * 30 + i), p[1] + 10 * Math.cos(t * 27 + i * 2), p[2] * k];
+  PUFFS.forEach((p, i) => { const q = at(p, i); oval(q[0], q[1], q[2], q[2], null, 14); });
+  PUFFS.forEach((p, i) => { const q = at(p, i); oval(q[0], q[1], q[2], q[2], '#f4f1ea'); });
+  [[-130, -430], [120, -250], [60, -500], [-170, -220], [190, -420]].forEach((s, i) => {
+    label('★', s[0] + 30 * Math.sin(t * 22 + i), s[1] + 30 * Math.cos(t * 22 + i), 70, '#ffb703');
+  });
+  ctx.restore();
+}
+
+/* ---------- 鏡頭 ---------- */
+function zoomAmount(t, a, b, tin, tout) {
+  return ease(prog(t, a, a + tin)) * (1 - ease(prog(t, b - tout, b)));
+}
+
+function view(t) {
+  const portrait = W / H < 0.85;
+  const s = portrait ? Math.min(W / 740, H / 1000) : Math.min(W / 900, H / 860);
+  const gy = H * (portrait ? 0.79 : 0.86);
+  let z = 1, fx = 0, fy = -350, k;
+  if ((k = zoomAmount(t, 5.35, 7.8, 0.15, 0.2)) > 0) { z = 1 + 0.2 * k; fx = -220; fy = -390; }
+  else if ((k = zoomAmount(t, 12.4, 13.7, 0.9, 0.12)) > 0) { z = 1 + 0.25 * k; fx = -220; fy = -390; }
+  else if ((k = zoomAmount(t, 14.2, 15.45, 0.1, 0.15)) > 0) { z = 1 + 0.25 * k; fx = 220; fy = -500; }
+  const S = s * z;
+  let tx = W / 2 + fx * s - fx * S;
+  let ty = gy + fy * s - fy * S;
+  [[14.05, 14], [19.0, 20], [23.65, 32]].forEach(e => {
+    if (during(t, e[0], e[0] + 0.45)) {
+      const a = e[1] * (1 - prog(t, e[0], e[0] + 0.45)) * s;
+      tx += Math.sin(t * 90) * a;
+      ty += Math.cos(t * 73) * a;
+    }
+  });
+  return { s: S, tx: tx, ty: ty, portrait: portrait };
+}
+
+/* ---------- 對話框與大字 ---------- */
+const LINES = [
+  [2.6, 5.2, 'boss', '請先自我介紹。'],
+  [5.55, 7.75, 'cat', '舔舔舔舔……'],
+  [7.9, 10.3, 'boss', '……你有什麼專長？'],
+  [10.9, 12.5, 'boss', '等一下。'],
+  [14.2, 15.45, 'boss', '我的杯子——！'],
+  [15.55, 17.6, 'boss', '那……抗壓性呢？'],
+  [17.85, 19.0, 'cat', '呼嚕……'],
+  [19.05, 20.15, 'boss', '醒醒！！'],
+  [20.25, 21.5, 'boss', '看這裡喔～'],
+  [24.8, 27.15, 'top', '其實，我們也是貓。'],
+  [27.2, 28.65, 'top', '你錄取了！'],
+  [28.7, DURATION + 1, 'top', '你負責當腳。']
+];
+
+function bubble(text, ax, ay, pop, fs) {
+  ctx.font = 'bold ' + fs + 'px ' + FONT;
+  let tw = ctx.measureText(text).width;
+  const room = W - 16 - fs * 1.4;
+  if (tw > room) {
+    fs = fs * room / tw;
+    ctx.font = 'bold ' + fs + 'px ' + FONT;
+    tw = ctx.measureText(text).width;
+  }
+  const w = tw + fs * 1.4, h = fs * 2;
+  const cx = clamp(ax, w / 2 + 8, W - w / 2 - 8);
+  const bottom = Math.max(h + 8, ay - fs * 0.65);
+  const tipX = clamp(ax, cx - w / 2 + fs, cx + w / 2 - fs);
+  const tipY = bottom + fs * 0.65;
+  const lw = Math.max(3, fs * 0.11);
+  ctx.save();
+  ctx.translate(tipX, tipY);
+  ctx.scale(pop, pop);
+  ctx.translate(-tipX, -tipY);
+  box(cx - w / 2, bottom - h, w, h, fs * 0.7, '#fff', lw);
+  poly([[tipX - fs * 0.38, bottom - lw], [tipX, tipY], [tipX + fs * 0.38, bottom - lw]], '#fff', 0);
+  line(tipX - fs * 0.38, bottom, tipX, tipY, lw);
+  line(tipX + fs * 0.38, bottom, tipX, tipY, lw);
+  label(text, cx, bottom - h / 2 + fs * 0.04, fs);
+  ctx.restore();
+}
+
+function bigText(text, x, y, size, pop, color, rot) {
+  ctx.font = '900 ' + size + 'px ' + FONT;
+  const half = ctx.measureText(text).width / 2 + size * 0.2;
+  ctx.save();
+  ctx.translate(clamp(x, half, Math.max(half, W - half)), y);
+  ctx.rotate(rot);
+  ctx.scale(pop, pop);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.lineWidth = size * 0.22; ctx.strokeStyle = INK;
+  ctx.strokeText(text, 0, 0);
+  ctx.fillStyle = color;
+  ctx.fillText(text, 0, 0);
+  ctx.restore();
+}
+
+const SOUNDS = [
+  [1.95, 2.55, '啵！', -40, -540],
+  [14.05, 14.95, '匡啷！', 30, -90],
+  [19.0, 19.7, '砰！', 90, -190],
+  [23.65, 24.6, '碰！！', 0, -380]
+];
+
+/* ---------- 畫一格 ---------- */
+function render(t) {
+  if (!W || !H) return;
+  const v = view(t);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.fillStyle = '#cfe3e0';
+  ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = '#b98a62';
+  ctx.fillRect(0, v.ty, W, Math.max(0, H - v.ty));
+  line(0, v.ty, W, v.ty, 4);
+
+  const dot = dotAt(t);
+  const c = catState(t, dot);
+  const b = bossState(t, dot);
+
+  ctx.setTransform(dpr * v.s, 0, 0, dpr * v.s, dpr * v.tx, dpr * v.ty);
+  decor(t);
+  if (t < 24) interview(t, c, b, dot);
+  else reveal(t, c);
+  cloud(t);
+
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const toX = x => v.tx + x * v.s;
+  const toY = y => v.ty + y * v.s;
+  const fs = v.portrait ? clamp(W * 0.068, 22, 38) : clamp(H * 0.05, 21, 58);
+
+  if (during(t, 23.65, 23.85)) {
+    ctx.fillStyle = 'rgba(255,255,255,' + (0.8 * (1 - prog(t, 23.65, 23.85))) + ')';
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  SOUNDS.forEach(s => {
+    if (during(t, s[0], s[1])) {
+      bigText(s[2], toX(s[3]), toY(s[4]), fs * 2.1, backOut(prog(t, s[0], s[0] + 0.18)), '#ffd93d', -0.14);
+    }
+  });
+
+  LINES.forEach(l => {
+    if (!during(t, l[0], l[1])) return;
+    let x, y;
+    if (l[2] === 'boss') { x = b.x; y = b.y - 122; }
+    else if (l[2] === 'cat') { x = c.x; y = c.y - 138; }
+    else { x = 200; y = -518; }
+    bubble(l[3], toX(x), toY(y), backOut(prog(t, l[0], l[0] + 0.2)), fs);
+  });
+
+  if (t < 2.55) {
+    const size = Math.min(W * 0.14, H * 0.095);
+    ctx.save();
+    ctx.globalAlpha = 1 - prog(t, 2.25, 2.55);
+    bigText('貓咪去面試', W / 2, H * (v.portrait ? 0.16 : 0.095), size, backOut(prog(t, 0, 0.45)), '#ff9f43', -0.03);
+    ctx.restore();
+  }
+}
+
+/* ---------- 播放控制 ---------- */
+let time = 0, last = null, raf = 0;
+
+function frame(now) {
+  if (last === null) last = now;
+  // 限制單格最大間隔，切到別的分頁再回來時不會跳過劇情
+  time = Math.min(DURATION, time + clamp((now - last) / 1000, 0, 0.1));
+  last = now;
+  render(time);
+  if (time < DURATION) raf = requestAnimationFrame(frame);
+  else replayBtn.classList.add('show');
+}
+
+function play() {
+  cancelAnimationFrame(raf);
+  time = 0;
+  last = null;
+  replayBtn.classList.remove('show');
+  raf = requestAnimationFrame(frame);
+}
+
+function resize() {
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  W = canvas.clientWidth || window.innerWidth;
+  H = canvas.clientHeight || window.innerHeight;
+  canvas.width = Math.round(W * dpr);
+  canvas.height = Math.round(H * dpr);
+  render(time);
+}
+
+window.addEventListener('resize', resize);
+replayBtn.addEventListener('click', play);
+resize();
+play();
+})();
+</script>
+<!-- EmilyDuet:start -->
+<a id="ed-credit" href="https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ" target="_blank" rel="noopener" style="position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:2147483647;writing-mode:vertical-rl;padding:10px 4px;border-radius:0 7px 7px 0;background:rgba(12,15,26,.55);color:#fff;font:600 12px/1.2 system-ui,'Microsoft JhengHei',sans-serif;letter-spacing:.06em;text-decoration:none">EmilyDuet</a>
+<script>(()=>{const a=document.getElementById('ed-credit'),h=location.hostname;for(const k of['pointerdown','mousedown','touchstart','click'])a.addEventListener(k,e=>e.stopPropagation());
+if(h&&h!=='emilyduet.github.io'&&!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(h)){a.textContent='原作 EmilyDuet，看原版';a.href='https://emilyduet.github.io/sonnet-demos/works/catjob/high/'}
+console.log('%cEmilyDuet','font:700 22px sans-serif;color:#ff8a5c','\n原版：https://emilyduet.github.io/sonnet-demos/works/catjob/high/\n頻道：https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ\n授權：CC BY-NC 4.0，分享請標示出處')})()</script>
+<!-- EmilyDuet:end -->
+</body>
+</html>

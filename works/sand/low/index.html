@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<!-- EmilyDuet:start -->
+<!--
+  元素沙盒（Claude Sonnet 5.6，強度 low）
+  製作：EmilyDuet（YouTube）https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ
+  原版：https://emilyduet.github.io/sonnet-demos/works/sand/low/
+  專案：https://github.com/emilyduet/sonnet-demos
+  授權：CC BY-NC 4.0。可以分享和修改，請保留這段、標示 EmilyDuet 並附上原版連結；不可以商業使用。
+-->
+<link rel="canonical" href="https://emilyduet.github.io/sonnet-demos/works/sand/low/"><meta name="author" content="EmilyDuet"><meta name="copyright" content="EmilyDuet，CC BY-NC 4.0"><link rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "元素沙盒（Claude Sonnet 5.6，強度 low）", "url": "https://emilyduet.github.io/sonnet-demos/works/sand/low/", "author": {"@type": "Organization", "name": "EmilyDuet", "url": "https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ"}, "license": "https://creativecommons.org/licenses/by-nc/4.0/", "isBasedOn": "https://github.com/emilyduet/sonnet-demos"}</script>
+<!-- EmilyDuet:end -->
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>元素沙盒</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:radial-gradient(circle at 40% 20%,#26314a,#0b0e17 70%);color:#e8edf7;font-family:system-ui,"Microsoft JhengHei","PingFang TC",sans-serif}
+#app{display:flex;gap:16px;padding:16px;height:100vh;height:100dvh;width:100%}
+#stage{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:10px}
+h1{font-size:22px;letter-spacing:6px;font-weight:700}
+#glass{flex:1;min-height:0;position:relative;border:3px solid rgba(190,225,255,.45);border-top-width:2px;border-radius:6px 6px 18px 18px;background:linear-gradient(#111a2c,#0a0f1b);box-shadow:0 0 30px rgba(120,180,255,.18),inset 0 0 40px rgba(130,190,255,.12);overflow:hidden}
+#glass canvas{position:absolute;left:0;top:0;width:100%;height:100%}
+#sim{image-rendering:pixelated;touch-action:none;cursor:crosshair}
+#glow{pointer-events:none;mix-blend-mode:screen;opacity:.85}
+#shine{position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 6%,rgba(255,255,255,.07) 9%,rgba(255,255,255,.02) 16%,transparent 19%,transparent 90%,rgba(255,255,255,.05) 93%,transparent 96%)}
+#ring{position:absolute;border:2px solid #fff;border-radius:50%;pointer-events:none;display:none;transform:translate(-50%,-50%);box-shadow:0 0 6px #000}
+#caption{position:absolute;top:12px;left:50%;transform:translateX(-50%);white-space:nowrap;max-width:96%;background:rgba(0,0,0,.7);padding:8px 18px;border-radius:30px;font-size:clamp(14px,2.2vw,24px);pointer-events:none;display:none}
+#panel{width:250px;flex:none;display:flex;flex-direction:column;gap:14px;min-height:0;overflow-y:auto}
+#elements{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button{font:inherit;font-size:16px;color:inherit;background:rgba(255,255,255,.08);border:2px solid transparent;border-radius:12px;min-height:48px;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+button:hover{background:rgba(255,255,255,.15)}
+.el{display:flex;align-items:center;justify-content:center;gap:8px}
+.el i{width:18px;height:18px;border-radius:5px;flex:none;box-shadow:inset 0 -3px 5px rgba(0,0,0,.35)}
+.el.on{border-color:#ffe27a;background:rgba(255,226,122,.18)}
+#brushBox{display:flex;align-items:center;gap:10px;font-size:15px;white-space:nowrap}
+#brush{flex:1;min-width:0;height:44px;accent-color:#ffe27a}
+#actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#scene{grid-column:1/-1;background:linear-gradient(90deg,#8a5a17,#8a2f4a)}
+@media (max-width:760px){
+ #app{flex-direction:column;gap:8px;padding:8px;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+ h1{font-size:17px;text-align:center}
+ #panel{width:100%;gap:6px;overflow:visible}
+ #elements{grid-template-columns:repeat(5,1fr);gap:5px}
+ .el{flex-direction:column;gap:2px;font-size:13px;min-height:50px}
+ .el i{width:16px;height:16px}
+ #actions{grid-template-columns:1fr 1fr 1fr 1.4fr;gap:5px}
+ #scene{grid-column:auto}
+ #actions button{min-height:44px;font-size:14px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+ <div id="stage">
+  <h1>元素沙盒</h1>
+  <div id="glass">
+   <canvas id="sim"></canvas>
+   <canvas id="glow"></canvas>
+   <div id="shine"></div>
+   <div id="ring"></div>
+   <div id="caption"></div>
+  </div>
+ </div>
+ <div id="panel">
+  <div id="elements"></div>
+  <label id="brushBox">筆刷大小<input id="brush" type="range" min="1" max="12" value="5"></label>
+  <div id="actions">
+   <button id="pause">暫停</button>
+   <button id="clear">清空</button>
+   <button id="save">存成圖片</button>
+   <button id="scene">示範場景</button>
+  </div>
+ </div>
+</div>
+<script>
+"use strict";
+const EMPTY=0,SAND=1,WATER=2,WOOD=3,FIRE=4,STONE=5,OIL=6,SEED=7,ICE=8,LAVA=9,STEAM=10,SMOKE=11,PLANT=12,FLOWER=13,ERASER=99;
+const DENSITY=[0,5,3,9,0,6,2,4,9,4.5,0,0,9,9];
+const COLORS=[null,[222,187,105],[56,132,226],[138,90,48],[255,140,30],[128,132,142],[122,100,42],[196,222,90],[170,222,248],[240,80,18],[200,214,230],[84,84,92],[60,168,72],[240,120,180]];
+const PALETTE=[[SAND,"沙子"],[WATER,"水"],[WOOD,"木頭"],[FIRE,"火"],[STONE,"石頭"],[OIL,"油"],[SEED,"種子"],[ICE,"冰"],[LAVA,"岩漿"],[ERASER,"橡皮擦"]];
+
+const $=id=>document.getElementById(id);
+const glass=$("glass"),sim=$("sim"),glow=$("glow"),ring=$("ring"),caption=$("caption");
+const ctx=sim.getContext("2d"),gctx=glow.getContext("2d");
+let W=0,H=0,type,shade,aux,grow,stamp,img,pix,gimg,gpix,GW,GH;
+let tick=1,selected=SAND,paused=false,demo=null;
+
+const rnd=Math.random;
+const chance=p=>rnd()<p;
+const rint=(a,b)=>a+(rnd()*(b-a+1)|0);
+
+function resize(){
+ const cw=glass.clientWidth,ch=glass.clientHeight;
+ if(cw<20||ch<20)return;
+ const cell=Math.max(3,Math.ceil(Math.sqrt(cw*ch/52000)));
+ const nw=Math.floor(cw/cell),nh=Math.floor(ch/cell);
+ if(nw===W&&nh===H)return;
+ const old={W,H,type,shade,aux,grow};
+ W=nw;H=nh;
+ type=new Uint8Array(W*H);shade=new Uint8Array(W*H);aux=new Uint16Array(W*H);grow=new Uint8Array(W*H);stamp=new Uint32Array(W*H);
+ if(old.type){
+  const dx=(W-old.W)>>1,dy=H-old.H;
+  for(let y=0;y<old.H;y++)for(let x=0;x<old.W;x++){
+   const X=x+dx,Y=y+dy;
+   if(X<0||X>=W||Y<0||Y>=H)continue;
+   const i=y*old.W+x,j=Y*W+X;
+   type[j]=old.type[i];shade[j]=old.shade[i];aux[j]=old.aux[i];grow[j]=old.grow[i];
+  }
+ }
+ sim.width=W;sim.height=H;
+ img=ctx.createImageData(W,H);pix=new Uint32Array(img.data.buffer);
+ GW=Math.ceil(W/4);GH=Math.ceil(H/4);
+ glow.width=GW;glow.height=GH;
+ gimg=gctx.createImageData(GW,GH);gpix=new Uint32Array(gimg.data.buffer);
+}
+
+function set(i,t){
+ type[i]=t;shade[i]=rnd()*256|0;grow[i]=0;
+ aux[i]=t===FIRE?rint(18,45):t===STEAM?rint(160,340):t===SMOKE?rint(40,110):0;
+ stamp[i]=tick;
+}
+function swap(i,j){
+ let v=type[i];type[i]=type[j];type[j]=v;
+ v=shade[i];shade[i]=shade[j];shade[j]=v;
+ v=aux[i];aux[i]=aux[j];aux[j]=v;
+ v=grow[i];grow[i]=grow[j];grow[j]=v;
+ stamp[i]=stamp[j]=tick;
+}
+
+const isGas=t=>t===EMPTY||t===FIRE||t===STEAM||t===SMOKE;
+const isLiquid=t=>t===WATER||t===OIL||t===LAVA;
+const flammable=t=>t===WOOD||t===OIL||t===PLANT||t===FLOWER||t===SEED;
+
+function ignite(i){
+ if(aux[i])return;
+ const t=type[i];
+ aux[i]=t===WOOD?rint(200,380):t===OIL?rint(45,100):rint(40,90);
+ grow[i]=0;
+}
+
+const NB=new Int32Array(8);
+function neighbors(x,y){
+ let n=0;
+ for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){
+  if(!dx&&!dy)continue;
+  const X=x+dx,Y=y+dy;
+  if(X>=0&&X<W&&Y>=0&&Y<H)NB[n++]=Y*W+X;
+ }
+ return n;
+}
+
+function canSink(t,j){
+ const o=type[j];
+ return isGas(o)||(isLiquid(o)&&DENSITY[o]<DENSITY[t]);
+}
+function fall(i,x,y,t,diagonal){
+ if(y>=H-1)return false;
+ const b=i+W;
+ if(canSink(t,b)){
+  // 液體中下沉較慢
+  if(isLiquid(type[b])&&!chance(.6))return true;
+  swap(i,b);return true;
+ }
+ if(!diagonal)return false;
+ const d=chance(.5)?1:-1;
+ for(let k=0;k<2;k++){
+  const nx=x+(k?-d:d);
+  if(nx>=0&&nx<W&&canSink(t,b+nx-x)){swap(i,b+nx-x);return true;}
+ }
+ return false;
+}
+function flow(i,x,y,t,reach){
+ if(fall(i,x,y,t,true))return;
+ const d=chance(.5)?1:-1;
+ for(let k=0;k<2;k++){
+  const s=k?-d:d;
+  let best=-1;
+  for(let n=1;n<=reach;n++){
+   const nx=x+s*n;
+   if(nx<0||nx>=W)break;
+   const j=i+s*n;
+   if(!isGas(type[j]))break;
+   best=j;
+   if(y<H-1&&canSink(t,j+W))break;
+  }
+  if(best>=0){swap(i,best);return;}
+ }
+}
+function rise(i,x,y){
+ const d=chance(.5)?1:-1;
+ if(y>0){
+  const nx=x+(chance(.5)?0:d);
+  if(nx>=0&&nx<W){
+   const j=i-W+nx-x,o=type[j];
+   if(o===EMPTY||isLiquid(o)){swap(i,j);return;}
+  }
+ }
+ const nx=x+d;
+ if(nx>=0&&nx<W&&type[i+d]===EMPTY)swap(i,i+d);
+}
+
+function burnStep(i,x,y,t){
+ const n=neighbors(x,y);
+ for(let k=0;k<n;k++){
+  const j=NB[k],o=type[j];
+  if(o===WATER&&t!==OIL){
+   aux[i]=0;
+   if(chance(.5))set(j,STEAM);
+   return false;
+  }
+  if(o===EMPTY||o===SMOKE){if(chance(j<i-1?.07:.015))set(j,FIRE);}
+  else if(flammable(o)&&!aux[j]){if(chance(o===OIL?.12:o===WOOD?.009:.05))ignite(j);}
+ }
+ if(--aux[i]===0){set(i,chance(.25)?SMOKE:chance(.4)?FIRE:EMPTY);return true;}
+ return false;
+}
+
+function growPlant(i,x,y){
+ if(!chance(.09))return;
+ const g=grow[i];
+ if(y>1){
+  let nx=x+(chance(.25)?(chance(.5)?1:-1):0);
+  nx=Math.max(0,Math.min(W-1,nx));
+  const j=i-W+nx-x,o=type[j];
+  if(o===EMPTY||o===WATER){
+   set(j,PLANT);grow[j]=g-1;grow[i]=0;
+   if(chance(.22)){
+    const s=chance(.5)?1:-1;
+    for(let k=1;k<=2;k++){
+     const lx=x+s*k;
+     if(lx>=0&&lx<W&&(type[i+s*k]===EMPTY||type[i+s*k]===WATER))set(i+s*k,PLANT);
+    }
+   }
+   if(g>1)return;
+   i=j;x=nx;y--;
+  }
+ }
+ grow[i]=0;
+ const n=neighbors(x,y);
+ for(let k=0;k<n;k++)if(type[NB[k]]===EMPTY&&chance(.8))set(NB[k],FLOWER);
+ set(i,FLOWER);shade[i]=255;
+}
+
+function update(x,y){
+ const i=y*W+x,t=type[i];
+ if(t===EMPTY||stamp[i]===tick)return;
+ if(aux[i]&&flammable(t)&&burnStep(i,x,y,t))return;
+ let n,k,j,o;
+ switch(t){
+ case SAND:fall(i,x,y,t,true);break;
+ case STONE:fall(i,x,y,t,false);break;
+ case WATER:flow(i,x,y,t,6);break;
+ case OIL:flow(i,x,y,t,3);break;
+ case LAVA:
+  n=neighbors(x,y);
+  for(k=0;k<n;k++){
+   j=NB[k];o=type[j];
+   if(o===WATER){set(i,STONE);set(j,STEAM);return;}
+   if(o===ICE){set(i,STONE);set(j,WATER);return;}
+   if(flammable(o)){if(chance(.15))ignite(j);}
+   else if(o===EMPTY&&j<i-1&&chance(.002))set(j,FIRE);
+  }
+  if(chance(.01))shade[i]=rnd()*256|0;
+  if(chance(.4))flow(i,x,y,t,1);
+  break;
+ case FIRE:
+  n=neighbors(x,y);
+  for(k=0;k<n;k++){
+   j=NB[k];o=type[j];
+   if(flammable(o)){if(chance(o===OIL?.3:o===WOOD?.035:.12))ignite(j);}
+   else if(o===WATER){set(i,STEAM);if(chance(.3))set(j,STEAM);return;}
+  }
+  if(--aux[i]===0){set(i,chance(.12)?SMOKE:EMPTY);return;}
+  if(chance(.55))rise(i,x,y);
+  break;
+ case STEAM:
+  if(--aux[i]===0){set(i,chance(.25)?WATER:EMPTY);return;}
+  if(chance(.65))rise(i,x,y);
+  break;
+ case SMOKE:
+  if(--aux[i]===0){set(i,EMPTY);return;}
+  if(chance(.55))rise(i,x,y);
+  break;
+ case ICE:
+  if(chance(.00035)){set(i,WATER);return;}
+  n=neighbors(x,y);
+  for(k=0;k<n;k++){
+   j=NB[k];o=type[j];
+   if((o===FIRE||o===LAVA||(aux[j]&&flammable(o)))&&chance(.09)){set(i,WATER);return;}
+   if(o===WATER&&chance(.0004)){set(i,WATER);return;}
+  }
+  // 附近的熱源（隔幾格）也會加速融化
+  if(chance(.15)){
+   const X=x+rint(-7,7),Y=y+rint(-7,7);
+   if(X>=0&&X<W&&Y>=0&&Y<H){
+    o=type[Y*W+X];
+    if((o===FIRE||o===LAVA)&&chance(.12))set(i,WATER);
+   }
+  }
+  break;
+ case SEED:
+  if(fall(i,x,y,t,true)||aux[i])return;
+  if(y<H-1&&(isGas(type[i+W])||isLiquid(type[i+W])))return;
+  n=neighbors(x,y);
+  for(k=0;k<n;k++){
+   j=NB[k];
+   if(type[j]===WATER&&chance(.08)){
+    set(j,EMPTY);set(i,PLANT);grow[i]=rint(12,30);return;
+   }
+  }
+  break;
+ case PLANT:
+  if(grow[i]&&!aux[i])growPlant(i,x,y);
+  break;
+ }
+}
+
+function step(){
+ tick++;
+ for(let y=H-1;y>=0;y--){
+  if((tick+y)&1)for(let x=0;x<W;x++)update(x,y);
+  else for(let x=W-1;x>=0;x--)update(x,y);
+ }
+}
+
+const rgba=(r,g,b,a)=>((a<<24)|(b<<16)|(g<<8)|r)>>>0;
+const clamp=v=>v<0?0:v>255?255:v|0;
+
+function render(){
+ gpix.fill(0);
+ for(let y=0,i=0;y<H;y++)for(let x=0;x<W;x++,i++){
+  const t=type[i];
+  if(!t){pix[i]=0;continue;}
+  const s=shade[i];
+  let c=COLORS[t],r=c[0],g=c[1],b=c[2],a=255,v=(s-128)/7,hot=false;
+  if(t===FIRE){
+   const l=Math.min(1,aux[i]/36);
+   r=255;g=50+180*l+rnd()*30;b=20+90*l*l;a=150+105*l;v=0;hot=true;
+  }else if(t===LAVA){
+   const p=Math.sin(tick*.05+s*.1+x*.12);
+   g+=p*45;v=(s>225?50:0);hot=true;
+  }else if(t===WATER){
+   v=(s-128)/14;a=218;
+   if(y&&!type[i-W]){r+=80;g+=80;b+=25;}
+  }else if(t===STEAM){a=85+(s>>2);}
+  else if(t===SMOKE){a=110+(s>>3);}
+  else if(t===ICE){a=232;if(s>240)v=35;}
+  else if(t===WOOD){v=((x*3+(y>>2))%7<2?-20:6)+(s-128)/16;}
+  else if(t===FLOWER){
+   if(s===255){r=255;g=220;b=70;v=0;}
+   else if(s<85){r=250;g=245;b=250;}
+   else if(s>170){r=190;g=130;b=245;}
+  }
+  if(aux[i]&&flammable(t)){r=230+rnd()*25;g=70+rnd()*110;b=20;v=0;hot=true;}
+  pix[i]=rgba(clamp(r+v),clamp(g+v),clamp(b+v),a|0);
+  if(hot&&((x^y)&1)===0)gpix[(y>>2)*GW+(x>>2)]=rgba(255,t===LAVA?90:130,20,190);
+ }
+ ctx.putImageData(img,0,0);
+ gctx.putImageData(gimg,0,0);
+}
+
+/* 筆刷 */
+function paint(cx,cy,r,el,solid){
+ cx|=0;cy|=0;
+ const full=el===WOOD||el===ICE||el===ERASER||solid;
+ const p=full?1:el===SEED?.035:el===FIRE?.3:el===STONE?.5:.18;
+ for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){
+  if(dx*dx+dy*dy>r*r+r*.6)continue;
+  const x=cx+dx,y=cy+dy;
+  if(x<0||x>=W||y<0||y>=H||!chance(p))continue;
+  const i=y*W+x,t=type[i];
+  if(el===ERASER)set(i,EMPTY);
+  else if(el===FIRE&&flammable(t))ignite(i);
+  else if(isGas(t))set(i,el);
+ }
+}
+function rect(x0,y0,x1,y1,el){
+ for(let y=Math.max(0,y0|0);y<Math.min(H,y1|0);y++)
+  for(let x=Math.max(0,x0|0);x<Math.min(W,x1|0);x++)set(y*W+x,el);
+}
+
+const pointers=new Map();
+function toGrid(e){
+ const b=sim.getBoundingClientRect();
+ return {x:(e.clientX-b.left)/b.width*W,y:(e.clientY-b.top)/b.height*H};
+}
+function showRing(x,y,r){
+ const d=(r*2+1)*sim.clientWidth/W;
+ ring.style.cssText=`display:block;left:${x/W*100}%;top:${y/H*100}%;width:${d}px;height:${d}px`;
+}
+const brushR=()=>+$("brush").value;
+function stroke(a,b){
+ const r=brushR(),n=Math.max(1,Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)/Math.max(1,r)));
+ for(let k=1;k<=n;k++)paint(a.x+(b.x-a.x)*k/n,a.y+(b.y-a.y)*k/n,r,selected);
+}
+sim.addEventListener("pointerdown",e=>{
+ if(e.button>0)return;
+ e.preventDefault();
+ sim.setPointerCapture(e.pointerId);
+ const p=toGrid(e);
+ pointers.set(e.pointerId,p);
+ stroke(p,p);showRing(p.x,p.y,brushR());
+});
+sim.addEventListener("pointermove",e=>{
+ const p=toGrid(e),last=pointers.get(e.pointerId);
+ if(last){stroke(last,p);pointers.set(e.pointerId,p);}
+ if(last||e.pointerType==="mouse")showRing(p.x,p.y,brushR());
+});
+function release(e){
+ pointers.delete(e.pointerId);
+ if(e.pointerType!=="mouse")ring.style.display="none";
+}
+sim.addEventListener("pointerup",release);
+sim.addEventListener("pointercancel",release);
+sim.addEventListener("pointerleave",()=>{if(!pointers.size)ring.style.display="none";});
+sim.addEventListener("contextmenu",e=>e.preventDefault());
+
+/* 介面 */
+function select(el){
+ selected=el;
+ for(const b of $("elements").children)b.classList.toggle("on",+b.dataset.el===el);
+}
+for(const [el,name] of PALETTE){
+ const b=document.createElement("button");
+ b.className="el";b.dataset.el=el;
+ const c=COLORS[el];
+ b.innerHTML=`<i style="background:${c?`rgb(${c})`:"linear-gradient(135deg,#f7a1b5 50%,#eee 50%)"}"></i>${name}`;
+ b.onclick=()=>select(el);
+ $("elements").appendChild(b);
+}
+select(SAND);
+
+function setPaused(v){paused=v;$("pause").textContent=v?"繼續":"暫停";}
+function clearAll(){type.fill(0);aux.fill(0);grow.fill(0);}
+function stopDemo(){demo=null;caption.style.display="none";ring.style.display="none";}
+$("pause").onclick=()=>setPaused(!paused);
+$("clear").onclick=()=>{stopDemo();clearAll();};
+$("scene").onclick=()=>{stopDemo();buildScene();setPaused(false);};
+$("save").onclick=()=>{
+ render();
+ const k=Math.max(3,Math.round(1200/Math.max(W,H))*1);
+ const c=document.createElement("canvas");
+ c.width=W*k;c.height=H*k;
+ const g=c.getContext("2d");
+ const bg=g.createLinearGradient(0,0,0,c.height);
+ bg.addColorStop(0,"#111a2c");bg.addColorStop(1,"#0a0f1b");
+ g.fillStyle=bg;g.fillRect(0,0,c.width,c.height);
+ g.imageSmoothingEnabled=false;
+ g.drawImage(sim,0,0,c.width,c.height);
+ g.imageSmoothingEnabled=true;
+ g.globalCompositeOperation="screen";
+ g.drawImage(glow,0,0,GW*4*k,GH*4*k);
+ c.toBlob(blob=>{
+  if(!blob)return;
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="元素沙盒.png";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+ });
+};
+
+/* 場景：座標用寬高比例表示 */
+const box=(a,b,c,d,el)=>rect(a*W,b*H,c*W,d*H,el);
+function ground(level,wave){
+ for(let x=0;x<W;x++){
+  const top=H*(level+wave*Math.sin(x/W*9));
+  rect(x,top,x+1,H,SAND);
+ }
+}
+function buildScene(){
+ clearAll();
+ box(0,.93,1,1,SAND);
+ // 左：池塘與種子
+ box(.30,.78,.33,.93,STONE);
+ box(0,.82,.30,.93,WATER);
+ for(let x=2;x<W*.29;x+=Math.max(6,W*.05|0))set((((H*.93)|0)-1)*W+x,SEED);
+ // 中：木屋
+ box(.42,.76,.44,.93,WOOD);box(.58,.76,.60,.93,WOOD);box(.42,.74,.60,.76,WOOD);
+ for(let k=0;k<.11*W;k++){
+  const h=k/W*.8;
+  rect(.40*W+k,(.74-h)*H,.40*W+k+2,(.74-h)*H+3,WOOD);
+  rect(.62*W-k-2,(.74-h)*H,.62*W-k,(.74-h)*H+3,WOOD);
+ }
+ // 上方：油槽與沙台
+ box(.34,.30,.36,.40,WOOD);box(.52,.30,.54,.40,WOOD);box(.34,.40,.54,.42,WOOD);
+ box(.36,.33,.52,.40,OIL);
+ box(.05,.45,.22,.47,WOOD);box(.09,.33,.18,.45,SAND);
+ // 右：冰塊懸在岩漿池上
+ box(.66,.77,.69,.93,STONE);box(.97,.77,1,.93,STONE);
+ box(.69,.83,.97,.93,LAVA);
+ box(.74,.48,.92,.60,ICE);
+}
+
+/* 自動示範：時間以模擬步數計（60 步＝1 秒） */
+let brushPos=null;
+function pour(fx,fy,el,r){
+ const x=fx*W,y=fy*H;
+ r=r||Math.max(3,Math.round(W/45));
+ paint(x,y,r,el);
+ brushPos={x,y,r};
+}
+const sway=(t,c,a)=>c+a*Math.sin(t/25);
+const DEMO=[
+ ["沙子：往下掉，堆成斜坡",360,clearAll,t=>{if(t<260)pour(.5,.15,SAND);}],
+ ["水：往低處流，慢慢流平",420,null,t=>{if(t<300)pour(sway(t,.2,.05),.2,WATER,Math.round(W/28));}],
+ ["沙子比水重，會沉到水底",360,null,t=>{if(t<220)pour(.18,.2,SAND);}],
+ ["石頭：直直落下，沉到底",300,null,t=>{if(t<80)pour(.82,.25,STONE);}],
+ ["種子：落在沙地上",200,()=>{clearAll();ground(.85,.02);},t=>{if(t<140)pour(sway(t,.5,.3),.55,SEED);}],
+ ["種子碰到水，長成植物",660,null,t=>{if(t<150)pour(sway(t,.5,.35),.45,WATER);}],
+ ["火會把植物燒掉",420,null,t=>{if(t<150)pour(.15+.7*t/150,.8,FIRE,Math.round(W/25));}],
+ ["木頭：碰到火就燒起來",360,()=>{
+   clearAll();box(0,.92,1,1,SAND);
+   box(.2,.72,.8,.76,WOOD);box(.25,.76,.30,.92,WOOD);box(.70,.76,.75,.92,WOOD);box(.44,.45,.56,.72,WOOD);
+  },t=>{if(t<130)pour(.23,.70,FIRE);}],
+ ["火碰到水就熄滅，冒出水蒸氣",420,null,t=>{if(t<300)pour(sway(t,.45,.28),.25,WATER,Math.round(W/28));}],
+ ["油：比水輕，浮在水面上",420,()=>{clearAll();box(0,.8,1,1,WATER);},t=>{if(t<220)pour(sway(t,.5,.25),.5,OIL,Math.round(W/28));}],
+ ["油一點火就迅速燒開",420,null,t=>{if(t<60)pour(.5,.76,FIRE,Math.round(W/22));}],
+ ["冰：放著會慢慢融化；靠近火，融得更快",660,()=>{
+   clearAll();box(0,.93,1,1,SAND);
+   box(.10,.60,.38,.75,ICE);box(.62,.60,.90,.75,ICE);
+  },t=>{if(t>100&&t<560)pour(sway(t,.76,.1),.82,FIRE,Math.round(W/30));}],
+ ["岩漿：濃稠緩慢，會點燃木頭",360,()=>{clearAll();box(0,.92,1,1,SAND);box(.55,.80,.75,.92,WOOD);},t=>{if(t<220)pour(.55,.4,LAVA);}],
+ ["岩漿碰到水，變成石頭",480,null,t=>{if(t<320)pour(sway(t,.45,.2),.2,WATER,Math.round(W/28));}],
+ ["橡皮擦：想擦哪裡就擦哪裡",240,null,t=>{if(t<200)pour(.1+.8*t/200,.88+.06*Math.sin(t/12),ERASER,Math.round(W/14));}],
+ ["全部放在一起：示範場景",720,buildScene,t=>{if(t>240&&t<300)pour(.42,.70,FIRE);}]
+];
+function demoTick(){
+ const s=DEMO[demo.n];
+ if(demo.t===0){
+  if(s[2])s[2]();
+  caption.textContent=s[0];
+  fitCaption();
+ }
+ brushPos=null;
+ s[3](demo.t);
+ if(brushPos)showRing(brushPos.x,brushPos.y,brushPos.r);
+ else if(!pointers.size)ring.style.display="none";
+ if(++demo.t>=s[1]){demo.t=0;demo.n=(demo.n+1)%DEMO.length;}
+}
+function fitCaption(){
+ caption.style.fontSize="";
+ const max=glass.clientWidth*.94;
+ if(caption.offsetWidth>max)caption.style.fontSize=parseFloat(getComputedStyle(caption).fontSize)*max/caption.offsetWidth+"px";
+}
+
+let last=performance.now(),acc=0;
+function frame(now){
+ acc+=Math.min(now-last,100);last=now;
+ const STEP=1000/60;
+ let n=0;
+ while(acc>=STEP-1&&n<2){
+  acc-=STEP;n++;
+  if(!paused){
+   for(const p of pointers.values())paint(p.x,p.y,brushR(),selected);
+   if(demo)demoTick();
+   step();
+  }
+ }
+ // 跑不動時丟掉欠下的時間，避免越積越多
+ if(acc>STEP)acc=0;
+ render();
+ requestAnimationFrame(frame);
+}
+
+new ResizeObserver(resize).observe(glass);
+resize();
+if(new URLSearchParams(location.search).get("demo")==="1"){
+ demo={n:0,t:0};
+ caption.style.display="block";
+}else buildScene();
+requestAnimationFrame(frame);
+</script>
+<!-- EmilyDuet:start -->
+<a id="ed-credit" href="https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ" target="_blank" rel="noopener" style="position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:2147483647;writing-mode:vertical-rl;padding:10px 4px;border-radius:0 7px 7px 0;background:rgba(12,15,26,.55);color:#fff;font:600 12px/1.2 system-ui,'Microsoft JhengHei',sans-serif;letter-spacing:.06em;text-decoration:none">EmilyDuet</a>
+<script>(()=>{const a=document.getElementById('ed-credit'),h=location.hostname;for(const k of['pointerdown','mousedown','touchstart','click'])a.addEventListener(k,e=>e.stopPropagation());
+if(h&&h!=='emilyduet.github.io'&&!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(h)){a.textContent='原作 EmilyDuet，看原版';a.href='https://emilyduet.github.io/sonnet-demos/works/sand/low/'}
+console.log('%cEmilyDuet','font:700 22px sans-serif;color:#ff8a5c','\n原版：https://emilyduet.github.io/sonnet-demos/works/sand/low/\n頻道：https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ\n授權：CC BY-NC 4.0，分享請標示出處')})()</script>
+<!-- EmilyDuet:end -->
+</body>
+</html>

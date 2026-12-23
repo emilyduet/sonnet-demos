@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<!-- EmilyDuet:start -->
+<!--
+  阿嬤的縫紉機（Claude Sonnet 5.6，強度 medium）
+  製作：EmilyDuet（YouTube）https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ
+  原版：https://emilyduet.github.io/sonnet-demos/works/granny/medium/
+  專案：https://github.com/emilyduet/sonnet-demos
+  授權：CC BY-NC 4.0。可以分享和修改，請保留這段、標示 EmilyDuet 並附上原版連結；不可以商業使用。
+-->
+<link rel="canonical" href="https://emilyduet.github.io/sonnet-demos/works/granny/medium/"><meta name="author" content="EmilyDuet"><meta name="copyright" content="EmilyDuet，CC BY-NC 4.0"><link rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "阿嬤的縫紉機（Claude Sonnet 5.6，強度 medium）", "url": "https://emilyduet.github.io/sonnet-demos/works/granny/medium/", "author": {"@type": "Organization", "name": "EmilyDuet", "url": "https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ"}, "license": "https://creativecommons.org/licenses/by-nc/4.0/", "isBasedOn": "https://github.com/emilyduet/sonnet-demos"}</script>
+<!-- EmilyDuet:end -->
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>阿嬤的縫紉機</title>
+<style>
+  html, body { margin:0; padding:0; width:100%; height:100%; overflow:hidden; background:#1d1410; }
+  canvas { position:fixed; left:0; top:0; width:100%; height:100%; display:block; }
+  #ui {
+    position:fixed; left:0; right:0; bottom:0; box-sizing:border-box;
+    padding:0 16px calc(env(safe-area-inset-bottom, 0px) + 3.5vh);
+    display:flex; flex-direction:column; align-items:center; gap:14px; pointer-events:none;
+    font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;
+  }
+  #sub {
+    color:#fff8ea; font-size:clamp(19px, 2.6vw, 38px); letter-spacing:.08em; line-height:1.6;
+    text-align:center; padding:6px 20px; border-radius:40px; background:rgba(30,18,12,.62);
+    opacity:0; min-height:1.6em;
+  }
+  #again {
+    pointer-events:auto; visibility:hidden; opacity:0; transition:opacity .8s;
+    font:inherit; font-size:20px; letter-spacing:.15em; min-height:52px; padding:0 34px;
+    border:2px solid #fff1d6; border-radius:30px; background:#a8432f; color:#fff8ea;
+    cursor:pointer; touch-action:manipulation;
+  }
+  #again.show { visibility:visible; opacity:1; }
+  #again:hover { background:#c0533b; }
+</style>
+</head>
+<body>
+<canvas id="c" role="img" aria-label="動畫短片：阿嬤的縫紉機"></canvas>
+<div id="ui">
+  <div id="sub" aria-live="polite"></div>
+  <button id="again" type="button">再看一次</button>
+</div>
+<script>
+"use strict";
+const main = document.getElementById('c');
+const mctx = main.getContext('2d');
+const buf = document.createElement('canvas');
+const bctx = buf.getContext('2d');
+const subEl = document.getElementById('sub');
+const againEl = document.getElementById('again');
+
+let g = mctx, W = 0, H = 0, DPR = 1, S = 1;
+
+function resize() {
+  DPR = Math.min(window.devicePixelRatio || 1, 2);
+  W = window.innerWidth; H = window.innerHeight;
+  main.width = buf.width = Math.round(W * DPR);
+  main.height = buf.height = Math.round(H * DPR);
+  S = Math.min(W / 800, H / 900);   // 800×900 的安全區一定看得到
+}
+window.addEventListener('resize', resize);
+resize();
+
+/* ---------- 基本工具 ---------- */
+const TAU = Math.PI * 2;
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, k) => a + (b - a) * k;
+const ease = k => k * k * (3 - 2 * k);
+const ramp = (t, a, b) => ease(clamp((t - a) / (b - a)));
+function mix(c1, c2, k) {
+  const p = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+  const a = p(c1), b = p(c2);
+  return '#' + a.map((v, i) => Math.round(lerp(v, b[i], clamp(k))).toString(16).padStart(2, '0')).join('');
+}
+function rect(x, y, w, h, c) { g.fillStyle = c; g.fillRect(x, y, w, h); }
+function circle(x, y, r, c) { g.fillStyle = c; g.beginPath(); g.arc(x, y, Math.max(0, r), 0, TAU); g.fill(); }
+function oval(x, y, rx, ry, c, rot = 0) { g.fillStyle = c; g.beginPath(); g.ellipse(x, y, rx, ry, rot, 0, TAU); g.fill(); }
+function rr(x, y, w, h, r, c) {
+  g.beginPath();
+  g.moveTo(x + r, y);
+  g.arcTo(x + w, y, x + w, y + h, r);
+  g.arcTo(x + w, y + h, x, y + h, r);
+  g.arcTo(x, y + h, x, y, r);
+  g.arcTo(x, y, x + w, y, r);
+  g.closePath();
+  if (c) { g.fillStyle = c; g.fill(); }
+}
+function poly(pts, c) {
+  g.fillStyle = c; g.beginPath();
+  pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]));
+  g.closePath(); g.fill();
+}
+function line(pts, c, w) {
+  g.strokeStyle = c; g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round';
+  g.beginPath();
+  pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1]));
+  g.stroke();
+}
+function vgrad(y0, y1, stops) {
+  const gr = g.createLinearGradient(0, y0, 0, y1);
+  stops.forEach((s, i) => gr.addColorStop(i / (stops.length - 1), s));
+  return gr;
+}
+function glow(x, y, r, rgb, a) {
+  const gr = g.createRadialGradient(x, y, 0, x, y, r);
+  gr.addColorStop(0, `rgba(${rgb},${a})`);
+  gr.addColorStop(1, `rgba(${rgb},0)`);
+  g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2);
+}
+function camera(cx, cy, z) { g.scale(z, z); g.translate(-cx, -cy); }
+
+/* ---------- 人物（有關節） ---------- */
+function joint(ax, ay, bx, by, l1, l2, bend) {
+  const dx = bx - ax, dy = by - ay;
+  const d = clamp(Math.hypot(dx, dy), Math.abs(l1 - l2) + .5, l1 + l2 - .5);
+  const a = Math.atan2(dy, dx);
+  const b = Math.acos(clamp((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1));
+  return [
+    [ax + Math.cos(a + bend * b) * l1, ay + Math.sin(a + bend * b) * l1],
+    [ax + Math.cos(a) * d, ay + Math.sin(a) * d]
+  ];
+}
+
+const CHILD = { r: 43, torso: 72, leg: 46, arm: 40, w: 30, limb: 17 };
+const ADULT = { r: 42, torso: 128, leg: 86, arm: 66, w: 38, limb: 21 };
+const GRAN  = { r: 45, torso: 108, leg: 68, arm: 60, w: 46, limb: 22 };
+
+const GIRL_LOOK = { hair: '#2b1a14', top: '#d8564a', skirt: 40, pants: '#f1c9a5', shoe: '#5a2e22', style: 'girl' };
+const GRAN_LOOK = { hair: '#c9c5c0', top: '#7a6a8c', skirt: 55, pants: '#4a3f55', shoe: '#3a2a22', style: 'gran', skin: '#e9bd98' };
+const MOM_LOOK  = { hair: '#2b1a14', top: '#5f7488', skirt: 70, pants: '#3b4658', shoe: '#2a2530', style: 'woman' };
+const KID_LOOK  = { hair: '#35211a', top: '#f0b33c', skirt: 40, pants: '#f1c9a5', shoe: '#8a3f2c', style: 'kid' };
+
+/* o: x,y=臀部；footL,footR,handL,handR=世界座標；lean, look(-1..1), eyes, mouth, later=手臂晚點畫 */
+function person(o) {
+  const p = o.p, c = o.c, skin = c.skin || '#f3c7a1';
+  const lean = o.lean || 0, look = o.look || 0;
+  const ux = Math.sin(lean), uy = -Math.cos(lean);
+  const nx = o.x + ux * p.torso, ny = o.y + uy * p.torso;
+  const sx = o.x + ux * (p.torso - 14), sy = o.y + uy * (p.torso - 14);
+  const hx = nx + ux * p.r * .85 + look * 4, hy = ny + uy * p.r * .85;
+
+  const leg = (ox, foot) => {
+    const [k, e] = joint(o.x + ox, o.y, foot[0], foot[1], p.leg, p.leg, o.kneeBend || -1);
+    line([[o.x + ox, o.y], k, e], c.pants, p.limb);
+    oval(e[0] + look * 7, e[1], p.limb * .85, p.limb * .5, c.shoe);
+  };
+
+  // 後面的頭髮
+  g.save(); g.translate(hx, hy);
+  if (c.style === 'woman') { rr(-p.r * 1.12, -p.r * .5, p.r * 2.24, p.r * 2.1, p.r * .8, c.hair); }
+  if (c.style === 'girl') {
+    const sw = o.swing || 0;
+    [-1, 1].forEach(s => {
+      oval(s * p.r * 1.12, p.r * .45 + s * sw * 5, p.r * .33, p.r * .62, c.hair, -s * (.45 + sw * .15));
+      circle(s * p.r * .95, -p.r * .02, p.r * .17, '#e8423f');
+    });
+  }
+  if (c.style === 'gran') circle(-look * p.r * .5, -p.r * .98, p.r * .46, c.hair);
+  if (c.style === 'kid') { oval(p.r * .15, -p.r * 1.18, p.r * .28, p.r * .46, c.hair, .5); }
+  g.restore();
+
+  leg(-p.w * .35, o.footL);
+  leg(p.w * .35, o.footR);
+
+  // 身體
+  const px = -uy, py = ux;
+  poly([
+    [sx - px * p.w * .75, sy - py * p.w * .75], [nx, ny - 2], [sx + px * p.w * .75, sy + py * p.w * .75],
+    [o.x + p.w * 1.05, o.y + c.skirt * (o.skirtK === undefined ? 1 : o.skirtK)],
+    [o.x - p.w * 1.05, o.y + c.skirt * (o.skirtK === undefined ? 1 : o.skirtK)]
+  ], c.top);
+  line([[nx, ny], [hx, hy]], skin, p.r * .45);
+
+  // 頭
+  g.save(); g.translate(hx, hy); g.rotate(o.tilt || 0);
+  const r = p.r, fx = look * r * .25;
+  circle(0, 0, r, skin);
+  circle(-r * .96 * (look > .5 ? .5 : 1), r * .1, r * .17, skin);
+  g.fillStyle = c.hair; g.beginPath();
+  g.arc(0, 0, r * 1.07, Math.PI * .97, Math.PI * 2.03);
+  g.quadraticCurveTo(r * .5 + fx, -r * .25, fx, -r * .55);
+  g.quadraticCurveTo(-r * .55 + fx, -r * .2, -r * 1.06, r * .1);
+  g.fill();
+  if (c.style === 'kid') rr(r * .35, -r * .72, r * .4, r * .15, r * .07, '#4aa6a0');
+  const ey = r * .08, eyes = o.eyes || 'open';
+  [-1, 1].forEach(s => {
+    const x = fx + s * r * .36;
+    if (eyes === 'happy') line([[x - 6, ey + 2], [x, ey - 4], [x + 6, ey + 2]], '#35201a', 3.5);
+    else if (eyes === 'closed') line([[x - 6, ey], [x, ey + 3], [x + 6, ey]], '#35201a', 3);
+    else oval(x, ey, r * .085, r * .115, '#35201a');
+    if (eyes === 'sad') line([[x - 7, ey - 11 - s * 3], [x + 7, ey - 11 + s * 3]], '#35201a', 2.5);
+    oval(fx + s * r * .58, r * .38, r * .16, r * .09, 'rgba(225,100,90,.35)');
+  });
+  const m = o.mouth || 'smile', my = r * .52;
+  g.strokeStyle = '#8a3b30'; g.lineWidth = 3; g.lineCap = 'round'; g.beginPath();
+  if (m === 'smile') g.arc(fx, my - 6, r * .18, .2 * Math.PI, .8 * Math.PI);
+  else if (m === 'sad') g.arc(fx, my + 8, r * .16, 1.25 * Math.PI, 1.75 * Math.PI);
+  else if (m === 'flat') { g.moveTo(fx - 7, my); g.lineTo(fx + 7, my); }
+  g.stroke();
+  if (m === 'open') { g.fillStyle = '#8a3b30'; g.beginPath(); g.arc(fx, my - 4, r * .2, 0, Math.PI); g.fill(); }
+  if (c.style === 'gran') {
+    g.strokeStyle = '#6b5236'; g.lineWidth = 2.5;
+    [-1, 1].forEach(s => { g.beginPath(); g.arc(fx + s * r * .36, ey, r * .25, 0, TAU); g.stroke(); });
+    line([[fx - r * .11, ey], [fx + r * .11, ey]], '#6b5236', 2.5);
+  }
+  g.restore();
+
+  const arms = () => {
+    [[-1, o.handL, o.bendL || 1], [1, o.handR, o.bendR || -1]].forEach(([s, hand, bend]) => {
+      const ax = sx + s * p.w * .6, ay = sy + 4;
+      const [e, h] = joint(ax, ay, hand[0], hand[1], p.arm, p.arm, bend);
+      line([[ax, ay], e], c.top, p.limb + 3);
+      line([e, h], skin, p.limb * .72);
+      circle(h[0], h[1], p.limb * .52, skin);
+    });
+  };
+  if (!o.later) arms();
+  return { arms, hx, hy };
+}
+
+/* ---------- 道具 ---------- */
+function petalPoint(i, t, R) {
+  const a = i * TAU / 5 - Math.PI / 2;
+  const u = R * Math.sin(Math.PI * t), v = R * .46 * Math.sin(TAU * t);
+  return [u * Math.cos(a) - v * Math.sin(a), u * Math.sin(a) + v * Math.cos(a)];
+}
+/* 全片同一朵花；k=縫好的比例 */
+function flower(x, y, R, k = 1, faded = 0, stitched = true) {
+  g.save(); g.translate(x, y);
+  const petal = mix('#f27d8c', '#b59a9c', faded), edge = mix('#fff0d8', '#d5cbbd', faded);
+  for (let i = 0; i < 5; i++) {
+    const q = clamp(k * 6 - i);
+    if (q <= 0) continue;
+    const pts = [];
+    for (let j = 0; j <= 24; j++) if (j / 24 <= q) pts.push(petalPoint(i, j / 24, R));
+    pts.push(petalPoint(i, q, R));
+    if (q >= 1) poly(pts, petal);
+    if (stitched) g.setLineDash([R * .09, R * .07]);
+    line(pts, edge, Math.max(1.5, R * .045));
+    g.setLineDash([]);
+  }
+  const c = clamp(k * 6 - 5);
+  if (c > 0) {
+    circle(0, 0, R * .27 * c, mix('#ffc93c', '#bfae7a', faded));
+    for (let i = 0; i < 6; i++) circle(Math.cos(i) * R * .13 * c, Math.sin(i) * R * .13 * c, R * .028 * c, '#a8612a');
+  }
+  g.restore();
+}
+function hole(x, y, r) {
+  const pts = [];
+  for (let i = 0; i < 14; i++) {
+    const a = i / 14 * TAU, q = r * (i % 2 ? .62 : 1) * (1 + .15 * Math.sin(i * 7));
+    pts.push([x + Math.cos(a) * q, y + Math.sin(a) * q * .8]);
+  }
+  poly(pts, '#2a1a18');
+  line(pts.concat([pts[0]]), '#e9ddc6', Math.max(1, r * .07));
+}
+/* mode: 'hole' | 'flower' */
+function bag(x, y, s, mode, color = '#3f7f8c', faded = 0, rot = 0) {
+  g.save(); g.translate(x, y); g.rotate(rot); g.scale(s, s);
+  const c = mix(color, '#8d8b84', faded), d = mix(c, '#1d1410', .3);
+  g.strokeStyle = d; g.lineWidth = 11;
+  g.beginPath(); g.arc(0, -52, 24, Math.PI, TAU); g.stroke();
+  rr(-60, -52, 120, 112, 24, c);
+  rr(-60, -52, 120, 44, 20, d);
+  rr(-7, -20, 14, 22, 4, '#d9a441');
+  if (mode === 'hole') hole(2, 25, 24);
+  else flower(2, 25, 31, 1, faded);
+  g.restore();
+}
+
+function machineBase(x, gy, pedal) {
+  const top = gy - 180, iron = '#2b2523';
+  [x - 125, x + 125].forEach(lx => {
+    line([[lx, top + 15], [lx - 12, gy - 90], [lx + 14, gy - 40], [lx - 22, gy]], iron, 10);
+    line([[lx + 14, gy - 40], [lx + 30, gy]], iron, 10);
+  });
+  line([[x - 125, gy - 55], [x + 125, gy - 55]], iron, 7);
+  g.save(); g.translate(x - 45, gy - 27); g.rotate(pedal * .2);
+  rr(-55, -7, 110, 14, 5, '#514540');
+  for (let i = -40; i <= 40; i += 16) line([[i, -4], [i, 4]], '#2b2523', 4);
+  g.restore();
+}
+function machineTop(x, gy, spin, cloth) {
+  const top = gy - 180;
+  line([[x + 118, top - 48], [x + 100, gy - 55]], '#6b4a30', 3);
+  rr(x - 155, top, 310, 22, 6, '#8a5232');
+  rr(x - 70, top + 22, 140, 30, 5, '#6e4028');
+  circle(x, top + 37, 5, '#d9a441');
+  if (cloth) { rr(x - 130, top - 8, 90, 10, 4, cloth); }
+  // 機頭
+  rr(x - 75, top - 16, 165, 16, 5, '#211c1c');
+  rr(x + 45, top - 95, 38, 85, 14, '#211c1c');
+  rr(x - 95, top - 100, 175, 36, 18, '#211c1c');
+  rr(x - 100, top - 94, 34, 56, 10, '#211c1c');
+  line([[x - 83, top - 38], [x - 83, top - 12 + Math.sin(spin * 2) * 6]], '#c9c9c9', 4);
+  line([[x - 60, top - 82], [x + 30, top - 82]], '#d9a441', 3);
+  for (let i = 0; i < 4; i++) circle(x - 48 + i * 22, top - 82, 5, '#d9a441');
+  rr(x - 20, top - 122, 18, 24, 3, '#e8596a');
+  g.save(); g.translate(x + 105, top - 55); g.rotate(spin);
+  g.strokeStyle = '#211c1c'; g.lineWidth = 9; g.beginPath(); g.arc(0, 0, 30, 0, TAU); g.stroke();
+  for (let i = 0; i < 3; i++) line([[0, 0], [Math.cos(i * TAU / 3) * 28, Math.sin(i * TAU / 3) * 28]], '#3c3433', 6);
+  circle(0, 0, 7, '#d9a441');
+  g.restore();
+}
+function stool(x, gy, h) {
+  line([[x - 28, gy - h], [x - 38, gy]], '#5d3a25', 10);
+  line([[x + 28, gy - h], [x + 38, gy]], '#5d3a25', 10);
+  rr(x - 42, gy - h - 4, 84, 16, 6, '#8a5a38');
+}
+function photo(x, y, s) {
+  g.save(); g.translate(x, y); g.scale(s, s);
+  rr(-52, -62, 104, 124, 6, '#7a4c2c');
+  rect(-42, -52, 84, 104, '#efe2c4');
+  g.save(); g.beginPath(); g.rect(-42, -52, 84, 104); g.clip();
+  person({ x: 0, y: 92, p: { r: 27, torso: 62, leg: 1, arm: 1, w: 28, limb: 1 }, c: GRAN_LOOK,
+    footL: [0, 93], footR: [0, 93], handL: [-10, 92], handR: [10, 92], eyes: 'happy' });
+  g.restore(); g.restore();
+}
+function room(wall, floor, gy, sky, lamp) {
+  rect(-2000, -2000, 4000, 2000 + gy, wall);
+  for (let x = -1960; x < 2000; x += 90) rect(x, -2000, 3, 2000 + gy, 'rgba(255,255,255,.07)');
+  rect(-2000, -640, 4000, 34, mix(floor, '#1d1410', .35));
+  rect(-2000, gy - 6, 4000, 2000, floor);
+  for (let y = gy + 45, i = 0; y < 1300; y += 55, i++) {
+    rect(-2000, y, 4000, 3, 'rgba(0,0,0,.15)');
+    for (let x = -1800 + (i % 3) * 110; x < 1800; x += 330) rect(x, y - 52, 3, 52, 'rgba(0,0,0,.13)');
+  }
+  // 窗
+  rr(-95, -385, 190, 190, 8, '#8a5a38');
+  rect(-82, -372, 164, 164, sky);
+  line([[0, -372], [0, -208]], '#8a5a38', 8);
+  line([[-82, -290], [82, -290]], '#8a5a38', 8);
+  line([[260, -610], [260, -470]], '#3a2a22', 3);
+  poly([[225, -440], [295, -440], [278, -474], [242, -474]], '#b0553d');
+  if (lamp > 0) { circle(260, -434, 11, '#ffe9a8'); glow(260, -420, 330, '255,210,120', .35 * lamp); }
+}
+
+/* ---------- 鏡頭 ---------- */
+function oldHouse(x, gy) {
+  rect(x - 130, gy - 190, 260, 190, '#d9a574');
+  poly([[x - 175, gy - 180], [x, gy - 300], [x + 175, gy - 180]], '#8c4232');
+  for (let i = -120; i <= 120; i += 40) line([[x + i * .3, gy - 280], [x + i * 1.2, gy - 188]], '#73362a', 4);
+  rect(x - 95, gy - 125, 76, 125, '#5d3524');
+  rr(x + 25, gy - 135, 76, 66, 5, '#ffdf8a');
+  line([[x + 63, gy - 135], [x + 63, gy - 69]], '#8c4232', 5);
+  glow(x + 63, gy - 100, 110, '255,215,120', .4);
+}
+function tree(x, gy, s, leaf, t) {
+  line([[x, gy], [x, gy - 120 * s]], '#6b442c', 22 * s);
+  const w = Math.sin(t * 1.6 + x) * 4;
+  circle(x + w, gy - 160 * s, 65 * s, leaf);
+  circle(x - 45 * s + w, gy - 125 * s, 45 * s, leaf);
+  circle(x + 45 * s + w, gy - 125 * s, 48 * s, leaf);
+}
+function hills(c1, c2, gy) {
+  oval(-420, gy + 30, 560, 230, c1);
+  oval(380, gy + 50, 620, 280, c2);
+  oval(1200, gy + 30, 600, 220, c1);
+  oval(-1200, gy + 50, 600, 260, c2);
+}
+
+// 1 遠景：放學回家，書包破了
+function shotHome(u) {
+  camera(lerp(0, 30, u / 4), lerp(-40, 10, ramp(u, 1, 4)), lerp(1, 1.13, ramp(u, 0, 4)));
+  const gy = 210;
+  rect(-2000, -2000, 4000, 4000, vgrad(-500, gy, ['#e9825a', '#f7b267', '#ffe2a8']));
+  glow(-230, -250, 260, '255,240,180', .9); circle(-230, -250, 55, '#fff1c4');
+  hills('#b9864a', '#a8793f', gy);
+  rect(-2000, gy, 4000, 2000, vgrad(gy, gy + 600, ['#9a8b45', '#5c5530']));
+  poly([[-2000, gy + 25], [2000, gy + 12], [2000, gy + 75], [-2000, gy + 105]], '#d8ad72');
+  oldHouse(215, gy);
+  tree(-340, gy, 1.2, '#7d8a3c', u);
+  person({ x: 160, y: gy - 66, p: { r: 24, torso: 56, leg: 34, arm: 30, w: 23, limb: 11 }, c: GRAN_LOOK,
+    footL: [150, gy], footR: [172, gy], handL: [130, gy - 70],
+    handR: [198 + Math.sin(u * 7) * 9, gy - 148], look: -.6, eyes: 'happy', bendR: 1 });
+
+  const run = clamp(u / 2.6), x = lerp(-390, -80, run), moving = u < 2.6;
+  const ph = u * 11, bob = moving ? Math.abs(Math.sin(ph)) * 8 : 0, y = gy + 50 - 68 - bob;
+  const foot = o => moving ? [x + Math.sin(ph + o) * 34, gy + 52 - Math.max(0, Math.cos(ph + o)) * 27] : [x + (o ? 14 : -14), gy + 52];
+  bag(x - 38, y - 48, .52, 'hole', '#3f7f8c', 0, moving ? Math.sin(ph) * .12 : .05);
+  // 從破洞掉出來的書和紙
+  [[.9, '#f4ead2'], [1.5, '#d95f4c'], [2.1, '#f4ead2']].forEach(([t0, col]) => {
+    if (u < t0) return;
+    const k = clamp((u - t0) / .7), bx = lerp(-390, -80, t0 / 2.6) - 45;
+    g.save(); g.translate(bx - k * 20, lerp(gy - 25, gy + 55, k * k)); g.rotate((1 - k) * 4 + .15);
+    rr(-17, -6, 34, 12, 2, col); g.restore();
+  });
+  const sad = u > 2.8;
+  person({ x, y, p: CHILD, c: GIRL_LOOK, footL: foot(0), footR: foot(Math.PI),
+    handL: [x - 45 - (moving ? Math.sin(ph) * 20 : 0), y - 18],
+    handR: sad ? [x + 18, y - 85] : [x + 45 + Math.sin(ph) * 22, y - 25],
+    look: sad ? -.9 : .8, lean: moving ? .12 : 0, swing: moving ? Math.sin(ph) : 0,
+    eyes: sad ? 'sad' : 'happy', mouth: sad ? 'sad' : 'open' });
+}
+
+// 2 近景：把破書包交給阿嬤
+function shotShow(u) {
+  camera(0, -5, lerp(1.08, 1.18, u / 3));
+  const gy = 220;
+  room('#c98d5e', '#8b5a38', gy, vgrad(-372, -208, ['#f09a62', '#ffd493']), 1);
+  const lift = ramp(u, .1, 1.1), pat = ramp(u, 1.4, 2);
+  const bx = -40, by = lerp(120, 40, lift) + Math.sin(u * 3) * 2;
+  stool(180, gy, 95);
+  const gr = { x: 170, y: gy - 105, p: GRAN, c: GRAN_LOOK, footL: [110, gy], footR: [155, gy],
+    lean: -.14 - pat * .08, look: -.8, later: true, eyes: u > 1.2 ? 'happy' : 'open', tilt: -.08 * pat,
+    handL: [lerp(105, -118, pat) + (u > 2 ? Math.sin(u * 9) * 7 : 0), lerp(95, -75, pat)],
+    handR: [lerp(150, bx + 55, lift), lerp(105, by + 25, lift)], bendL: 1, bendR: -1 };
+  const granny = person(gr);
+  const hop = u > 2.2 ? Math.abs(Math.sin((u - 2.2) * 6)) * 7 : 0;
+  const kid = person({ x: -150, y: gy - 90 - hop, p: CHILD, c: GIRL_LOOK,
+    footL: [-168, gy], footR: [-132, gy], look: .8, later: true,
+    handL: [bx - 52, by + 5], handR: [bx - 28, by + 38],
+    eyes: u < 2 ? 'sad' : 'open', mouth: u < 2 ? 'sad' : 'smile', tilt: u < 2 ? .12 : -.05 });
+  bag(bx, by, .8, 'hole');
+  kid.arms(); granny.arms();
+  if (u > .7 && u < 1.9) {
+    const k = (u - .7) / 1.2;
+    oval(kid.hx + 34, kid.hy + 12 + k * 40, 5, 8, '#bfe6ff');
+  }
+}
+
+function hand(x, y, flip, old, skin) {
+  g.save(); g.translate(x, y); g.scale(flip, 1);
+  line([[-330, 210], [-90, 50]], old ? '#7a6a8c' : '#5f7488', 110);
+  line([[-110, 62], [-40, 25]], skin, 72);
+  oval(-25, 15, 58, 44, skin, -.4);
+  [[55, -38], [72, -8], [68, 24], [48, 50]].forEach(([fx, fy], i) => {
+    line([[-15, -15 + i * 20], [fx, fy]], skin, 25);
+    oval(fx + 2, fy, 7, 6, mix(skin, '#ffffff', .3));
+  });
+  if (old) {
+    for (let i = 0; i < 4; i++) line([[-55 + i * 9, -5 + i * 9], [-30 + i * 9, -14 + i * 10]], '#b98565', 2.5);
+    g.strokeStyle = '#d9a441'; g.lineWidth = 7; g.beginPath(); g.arc(20, 22, 13, 0, TAU); g.stroke();
+  }
+  g.restore();
+}
+
+// 特寫：針腳縫出一朵花
+function needleShot(u, dur, cloth, old) {
+  camera(0, 0, lerp(1, 1.08, u / dur));
+  const k = clamp((u - .15) / (dur - .75)), R = 145;
+  const done = k >= 1, i = Math.min(4, Math.floor(k * 6)), q = clamp(k * 6 - i);
+  let pt = k * 6 < 5 ? petalPoint(i, q, R) : [Math.cos(q * TAU) * 30, Math.sin(q * TAU) * 30];
+  const settle = ramp(u, dur - .6, dur - .1);
+  const nx = 0, ny = 20;
+  const ox = lerp(nx - pt[0], 0, settle), oy = lerp(ny - pt[1], 40, settle);
+  rect(-2000, -2000, 4000, 4000, '#5c3823');
+  for (let y = -1400; y < 1400; y += 70) rect(-2000, y, 4000, 4, 'rgba(0,0,0,.16)');
+  g.save(); g.translate(ox, oy);
+  rr(-350, -310, 700, 640, 70, cloth);
+  for (let a = -320; a < 330; a += 16) {
+    line([[a, -295], [a, 315]], 'rgba(255,255,255,.07)', 3);
+    line([[-335, a], [335, a]], 'rgba(0,0,0,.07)', 3);
+  }
+  g.setLineDash([18, 12]);
+  g.strokeStyle = '#e9ddc6'; g.lineWidth = 4; rr(-325, -285, 650, 590, 52); g.stroke();
+  g.setLineDash([]);
+  if (old) hole(0, 0, 58);
+  flower(0, 0, R, k);
+  g.restore();
+  const skin = old ? '#e0ae88' : '#f3c7a1';
+  const jig = done ? 0 : Math.sin(u * 9) * 5;
+  const away = settle * 120;
+  hand(-220 - away, 135 + jig + away, 1, old, skin);
+  hand(230 + away, 135 - jig + away, -1, old, skin);
+  // 針與壓布腳
+  const lift = settle * 300;
+  const nd = done ? -55 : -28 + Math.abs(Math.sin(u * 17)) * 28;
+  g.save(); g.translate(0, -lift);
+  rr(-52, -600, 104, 410, 30, '#211c1c');
+  rr(-52, -235, 104, 24, 8, '#d9a441');
+  line([[34, -215], [34, ny - 30], [15, ny - 5]], '#9a9a9a', 12);
+  line([[34, ny - 8], [8, ny - 2]], '#9a9a9a', 10);
+  line([[0, -215], [0, ny + nd - 45]], '#c8c8c8', 16);
+  line([[0, ny + nd - 45], [0, ny + nd]], '#e6e6e6', 6);
+  line([[-20, -590], [-30, -205], [-2, ny + nd - 16]], '#f27d8c', 3);
+  g.restore();
+  glow(-200, -250, 500, '255,220,150', .2);
+}
+
+// 4 中景：書包上開了花
+function shotJoy(u) {
+  camera(0, -5, lerp(1.12, 1.02, u / 2.2));
+  const gy = 220;
+  room('#d29a68', '#8b5a38', gy, vgrad(-372, -208, ['#e9825a', '#ffd493']), 1);
+  const mx = 180;
+  stool(mx - 170, gy, 98);
+  machineBase(mx, gy, Math.sin(u * 3) * .4);
+  const gr = person({ x: mx - 170, y: gy - 108, p: GRAN, c: GRAN_LOOK,
+    footL: [mx - 80, gy - 34], footR: [mx - 45, gy - 30], lean: .12, look: -.7,
+    eyes: 'happy', later: true, skirtK: .3, tilt: -.1,
+    handL: [mx - 135, gy - 185], handR: [mx - 95, gy - 188], bendL: 1, bendR: 1 });
+  machineTop(mx, gy, u * 2, null);
+  gr.arms();
+  const jump = Math.abs(Math.sin(u * 4.2)) * 45;
+  const x = -190 + Math.sin(u * 2.1) * 25, y = gy - 90 - jump;
+  const kid = person({ x, y, p: CHILD, c: GIRL_LOOK,
+    footL: [x - 20, gy - jump], footR: [x + 24, gy - jump * 1.35],
+    look: Math.sin(u * 2.1) * .4, eyes: 'happy', mouth: 'open', swing: Math.sin(u * 8.4), later: true,
+    handL: [x - 40, y - 160], handR: [x + 40, y - 160] });
+  bag(x, y - 190, .72, 'flower', '#3f7f8c', 0, Math.sin(u * 4) * .1);
+  kid.arms();
+}
+
+// 5 遠景：長大、搬到城市
+function shotGrow(u) {
+  camera(0, -20, 1);
+  const k = clamp(u / 3.8), gy = 220, scroll = ramp(u, 0, 3.8) * 1100;
+  const city = ramp(k, .3, .85);
+  rect(-2000, -2000, 4000, 4000, vgrad(-500, gy, [mix('#e9825a', '#34496f', city), mix('#ffd493', '#9db3cc', city)]));
+  circle(lerp(-220, 230, k), -270 - Math.sin(k * Math.PI) * 80, 48, mix('#fff1c4', '#e8f0ff', city));
+  g.save(); g.globalAlpha *= 1 - city; hills('#b9864a', '#8f8a45', gy); g.restore();
+  // 城市樓房升起
+  for (let i = -13; i <= 13; i++) {
+    const n = Math.abs(i * 37 % 11), h = (150 + n * 27) * city, x = i * 135 - (scroll * .25) % 135;
+    rect(x, gy - h, 108, h, i % 2 ? '#4a5a7c' : '#3b4a6a');
+    for (let wy = gy - h + 18; wy < gy - 30; wy += 38)
+      for (let j = 0; j < 3; j++) rect(x + 16 + j * 31, wy, 15, 20, (i + j + Math.round((wy - gy) / 38)) % 3 ? '#ffe3a0' : '#66769a');
+  }
+  rect(-2000, gy, 4000, 2000, mix('#9a8b45', '#4d5264', city));
+  rect(-2000, gy + 20, 4000, 70, mix('#d8ad72', '#7a7f8f', city));
+  // 老家和揮手的阿嬤漸漸遠去
+  const hx = -200 - scroll * .5;
+  oldHouse(hx, gy);
+  person({ x: hx + 130, y: gy - 66, p: { r: 26, torso: 58, leg: 34, arm: 34, w: 25, limb: 12 }, c: GRAN_LOOK,
+    footL: [hx + 120, gy + 2], footR: [hx + 142, gy + 2], handL: [hx + 108, gy - 70],
+    handR: [hx + 170 + Math.sin(u * 5) * 14, gy - 152], look: .8, bendR: 1 });
+  [[120, 1, '#7d8a3c'], [520, 1.3, '#d9913c'], [880, .9, '#c9693c']].forEach(([x, s, c]) => tree(x - scroll, gy, s, c, u));
+
+  const a = ramp(k, .12, .78), p = {};
+  for (const key in CHILD) p[key] = lerp(CHILD[key], ADULT[key], a);
+  const look = Object.assign({}, a < .55 ? GIRL_LOOK : MOM_LOOK, {
+    top: mix(GIRL_LOOK.top, MOM_LOOK.top, a), pants: mix(GIRL_LOOK.pants, MOM_LOOK.pants, a), skirt: lerp(40, 70, a) });
+  const ph = u * 7, x = 30, y = gy + 55 - p.leg * 1.9 - Math.abs(Math.sin(ph)) * 6;
+  const foot = o => [x + Math.sin(ph + o) * p.leg * .65, gy + 55 - Math.max(0, Math.cos(ph + o)) * p.leg * .35];
+  const hr = [x + 30 - Math.sin(ph) * p.arm * .7, y - p.torso + p.arm * 1.75];
+  if (k > .68) {
+    g.save(); g.globalAlpha *= ramp(k, .68, .8);
+    line([[x - 55, y - 5], [x - 80, gy + 5]], '#3a2a22', 6);
+    rr(x - 125, gy - 15, 76, 66, 10, '#a86a3c');
+    circle(x - 110, gy + 55, 8, '#222'); circle(x - 65, gy + 55, 8, '#222');
+    g.restore();
+  }
+  person({ x, y, p, c: look, footL: foot(0), footR: foot(Math.PI), look: .8, lean: .06,
+    handL: k > .68 ? [x - 55, y - 5] : [x - 25 + Math.sin(ph) * p.arm * .7, y - p.torso + p.arm * 1.75],
+    handR: hr, swing: Math.sin(ph) });
+  // 落葉變成細雪
+  for (let i = 0; i < 45; i++) {
+    const fx = ((i * 197 - u * 60) % 1400 + 1400) % 1400 - 700, fy = ((i * 131 + u * (90 + i % 5 * 18)) % 1100) - 700;
+    if (k < .55) oval(fx, fy, 8, 4, '#e0883c', u * 3 + i);
+    else circle(fx, fy, 3.5, 'rgba(255,255,255,.8)');
+  }
+}
+
+// 6 中景：打開衣櫃
+function shotCloset(u) {
+  camera(lerp(-20, 30, ramp(u, 2.3, 3.8)), -15, lerp(1.02, 1.12, u / 3.8));
+  const gy = 220;
+  room('#8c929a', '#655f5c', gy, vgrad(-372, -208, ['#aab6c4', '#d5dbe0']), 0);
+  poly([[-82, -372], [82, -372], [300, gy + 120], [60, gy + 120]], 'rgba(210,225,245,.12)');
+  photo(150, -130, .75);
+  // 沒有人踩的縫紉機
+  const mx = 240;
+  stool(mx - 135, gy, 90);
+  machineBase(mx, gy, 0);
+  machineTop(mx, gy, .4, null);
+  poly([[mx - 20, gy - 305], [mx + 75, gy - 290], [mx + 150, gy - 178], [mx + 135, gy - 80], [mx + 100, gy - 110], [mx + 70, gy - 200]], 'rgba(225,222,212,.75)');
+  g.strokeStyle = 'rgba(255,255,255,.45)'; g.lineWidth = 1.5;
+  for (let r = 15; r < 60; r += 14) { g.beginPath(); g.arc(mx - 140, gy - 155, r, 0, Math.PI / 2); g.stroke(); }
+  // 衣櫃
+  const open = ramp(u, .8, 1.7), cx = -240;
+  rr(cx - 130, -250, 260, gy + 250, 12, '#6b4a36');
+  rect(cx - 112, -230, 224, gy + 200, '#2e2019');
+  rect(cx - 112, -20, 224, 14, '#7a5640');
+  line([[cx - 100, -205], [cx + 100, -205]], '#8a7a66', 5);
+  [[-70, '#8a6a78'], [-20, '#6a7a70']].forEach(([dx, c]) => poly([[cx + dx, -200], [cx + dx + 25, -175], [cx + dx + 30, -70], [cx + dx - 30, -70], [cx + dx - 25, -175]], c));
+  const take = ramp(u, 2, 2.8);
+  const bx = lerp(cx + 40, -92, take), by = lerp(-68, 30, take);
+  if (take === 0) bag(bx, by, .72, 'flower', '#3f7f8c', .55);
+  const w = 112 * lerp(1, .18, open);
+  [[cx - 112, 1], [cx + 112, -1]].forEach(([ex, d]) => {
+    poly([[ex, -230], [ex + d * w, -230 + open * 22], [ex + d * w, gy - 30 - open * 22], [ex, gy - 30]], '#8a6248');
+    circle(ex + d * (w - 10), -30, 6, '#d9a441');
+  });
+
+  const walk = clamp(u / .8), x = lerp(60, -55, walk), ph = u * 9;
+  const foot = o => walk < 1 ? [x + Math.sin(ph + o) * 40, gy + 35 - Math.max(0, Math.cos(ph + o)) * 20] : [x + (o ? 20 : -20), gy + 35];
+  const reach = ramp(u, .6, 1), turn = u > 3;
+  const handTarget = u < 2 ? [lerp(x - 40, cx + 100, reach) + ramp(u, 1.7, 2) * (bx - cx - 100), lerp(60, -40, reach)] : [bx - 30, by + 30];
+  const mom = person({ x, y: gy + 35 - 165, p: ADULT, c: MOM_LOOK, footL: foot(0), footR: foot(Math.PI),
+    look: turn ? .9 : -.8, later: true, tilt: u > 2.6 ? (turn ? .06 : -.12) : 0,
+    handL: handTarget, handR: take > 0 ? [bx + 35, by + 40] : [x + 45, 70], bendL: -1, bendR: -1,
+    eyes: 'open', mouth: 'flat' });
+  if (take > 0) bag(bx, by, .72, 'flower', '#3f7f8c', .55);
+  mom.arms();
+  for (let i = 0; i < 30; i++) circle(((i * 173) % 700) - 350 + Math.sin(u + i) * 12, ((i * 97 + u * 14) % 600) - 350, 2.2, 'rgba(255,250,235,.5)');
+}
+
+// 7 特寫：摸著那朵花，想起阿嬤
+function shotTouch(u) {
+  camera(0, 0, lerp(1, 1.1, u / 2));
+  const warm = ramp(u, .5, 1.9);
+  rect(-2000, -2000, 4000, 4000, mix('#6f7580', '#b47c52', warm));
+  // 回憶中的阿嬤
+  g.save(); g.globalAlpha *= warm * .8;
+  glow(0, -270, 330, '255,225,160', .9);
+  person({ x: 0, y: -70, p: { r: 82, torso: 130, leg: 1, arm: 90, w: 85, limb: 34 }, c: GRAN_LOOK,
+    footL: [0, -69], footR: [0, -69], handL: [-80, -60], handR: [80, -60], eyes: 'happy', tilt: Math.sin(u) * .05 });
+  g.restore();
+  bag(0, 170, 3.6, 'flower', '#3f7f8c', .55 * (1 - warm));
+  const sx = Math.sin(u * 2.6) * 42, sy = Math.cos(u * 2.6) * 16;
+  hand(-95 + sx, 325 + sy, 1, false, '#f3c7a1');
+  if (u > 1) {
+    const d = clamp((u - 1) / .45);
+    if (d < 1) oval(105, lerp(-20, 215, d * d), 9, 14, '#d4efff');
+    else oval(105, 218, 12 + ramp(u, 1.45, 2) * 16, 9 + ramp(u, 1.45, 2) * 10, 'rgba(30,50,70,.3)');
+  }
+}
+
+// 8 特寫：學著踩縫紉機
+function shotPedal(u) {
+  camera(20, 80, lerp(1.2, 1.3, u / 1.6));
+  const warm = ramp(u, 0, 1.6), gy = 260, mx = 60;
+  room(mix('#8c929a', '#cf9a68', warm), mix('#655f5c', '#8b5a38', warm), gy, '#c9d6e0', warm);
+  // 先卡卡的，再越踩越順
+  const phase = u < .8 ? Math.floor(u * 5) * .9 + Math.sin(u * 30) * .15 : 3.6 + (u - .8) * 11;
+  const pedal = Math.sin(phase);
+  machineBase(mx, gy, pedal);
+  machineTop(mx, gy, phase, '#e9c46a');
+  const f = dx => [mx - 45 + dx, gy - 44 + pedal * dx * .2];
+  [[-20, '#3b4658'], [30, '#465268']].forEach(([dx, c]) => {
+    const e = f(dx);
+    line([[mx - 235 + dx, gy - 135], [mx - 105 + dx, gy - 145 + pedal * dx * .25], e], c, 34);
+    oval(e[0] + 10, e[1] + 5, 32, 15, '#c96a5a', pedal * .2);
+  });
+  line([[mx - 220, gy - 150], [mx - 185, gy - 250]], '#5f7488', 75);
+  for (let i = 0; i < 3 && u > .8; i++) {
+    const q = (u * 1.4 + i / 3) % 1;
+    g.strokeStyle = `rgba(255,230,170,${1 - q})`; g.lineWidth = 4;
+    g.beginPath(); g.arc(mx + 105, gy - 235, 40 + q * 40, -.9, .5); g.stroke();
+  }
+}
+
+// 10 中景：一樣的花，給下一個女孩
+function shotEnd(u) {
+  camera(0, lerp(-10, -35, ramp(u, 0, 3)), lerp(1.16, 1.04, ramp(u, 0, 3)));
+  const gy = 225;
+  room('#e8c49a', '#9c6a42', gy, vgrad(-372, -208, ['#9fd3ee', '#e6f6ff']), .4);
+  [[-55, -250], [40, -320], [55, -235]].forEach(([x, y], i) => flower(x, y + Math.sin(u + i) * 3, 14, 1, 0, false));
+  photo(-240, -215, .9);
+  line([[-140, -255], [-140, -200]], '#5d3a25', 4);
+  bag(-140, -150, .65, 'flower', '#3f7f8c', .45);
+  const mx = 225;
+  machineBase(mx, gy, 0);
+  machineTop(mx, gy, .4 + ramp(u, 0, 1) * 4, null);
+
+  const give = ramp(u, .2, 1.2), joy = ramp(u, 1.2, 1.8);
+  const hop = u > 1.3 && u < 2.9 ? Math.abs(Math.sin((u - 1.3) * Math.PI / .8)) * 26 : 0;
+  const kx = 45, ky = gy + 25 - 90 - hop;
+  const bx = lerp(-60, kx - 5, give), by = lerp(60, ky - 40, give);
+  const mom = person({ x: -150, y: gy - 60, p: ADULT, c: MOM_LOOK,
+    footL: [-225, gy + 15], footR: [-200, gy + 30], look: .8, skirtK: .75, later: true,
+    handL: [lerp(bx - 45, -45, joy), lerp(by + 10, ky - 62, joy)],
+    handR: [lerp(bx - 25, -40, joy), lerp(by + 40, ky - 10, joy)], bendL: 1, bendR: 1,
+    eyes: joy > .5 ? 'happy' : 'open', tilt: .08 * joy });
+  const kid = person({ x: kx, y: ky, p: CHILD, c: KID_LOOK,
+    footL: [kx - 18, gy + 25 - hop], footR: [kx + 20, gy + 25 - hop], look: -.6, later: true,
+    handL: [bx - 30, by + 28], handR: [bx + 34, by + 28],
+    eyes: u > 1 ? 'happy' : 'open', mouth: u > 1 ? 'open' : 'smile' });
+  bag(bx, by, .78, 'flower', '#e9c46a');
+  mom.arms(); kid.arms();
+  glow(0, -290, 560, '255,240,200', .25);
+  for (let i = 0; i < 18; i++) {
+    const x = ((i * 211) % 760) - 380, y = ((i * 149 + u * 45) % 720) - 500;
+    oval(x + Math.sin(u * 2 + i) * 20, y, 8, 5, 'rgba(242,125,140,.75)', i + u);
+  }
+}
+
+/* ---------- 時間軸與轉場 ---------- */
+const END = 30;
+const SHOTS = [
+  { at: 0,    draw: shotHome,   in: 'black' },
+  { at: 4,    draw: shotShow,   in: 'iris' },
+  { at: 7,    draw: u => needleShot(u, 4, '#3f7f8c', true), in: 'flower' },
+  { at: 11,   draw: shotJoy,    in: 'fade' },
+  { at: 13.2, draw: shotGrow,   in: 'stitch' },
+  { at: 17,   draw: shotCloset, in: 'black' },
+  { at: 20.8, draw: shotTouch,  in: 'iris' },
+  { at: 22.8, draw: shotPedal,  in: 'fade' },
+  { at: 24.4, draw: u => needleShot(u, 2, '#e9c46a', false), in: 'stitch' },
+  { at: 26.4, draw: shotEnd,    in: 'flower' }
+];
+const SUBS = [
+  [7.6, 11.6, '破掉的地方，阿嬤讓它開出一朵花。'],
+  [18.4, 21.4, '後來，縫紉機很久沒有人踩了。'],
+  [27.4, 99, '這一朵，換媽媽縫給妳。']
+];
+const TR = .7;
+
+function render(ctx, shot, u) {
+  g = ctx;
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.globalAlpha = 1;
+  g.clearRect(0, 0, main.width, main.height);
+  g.save();
+  g.setTransform(S * DPR, 0, 0, S * DPR, main.width / 2, main.height / 2);
+  shot.draw(u);
+  g.restore();
+}
+
+function frame(t) {
+  let i = SHOTS.length - 1;
+  while (i > 0 && t < SHOTS[i].at) i--;
+  const shot = SHOTS[i], u = t - shot.at, k = u / TR;
+  const w = main.width, h = main.height;
+  if (i === 0 || k >= 1) {
+    render(mctx, shot, u);
+    if (i === 0 && k < 1) { mctx.fillStyle = `rgba(29,20,16,${1 - ease(clamp(k))})`; mctx.fillRect(0, 0, w, h); }
+  } else {
+    const prev = SHOTS[i - 1], pu = t - prev.at, e = ease(clamp(k));
+    if (shot.in === 'black') {
+      if (k < .5) render(mctx, prev, pu); else render(mctx, shot, u);
+      mctx.fillStyle = `rgba(29,20,16,${1 - Math.abs(k * 2 - 1)})`;
+      mctx.fillRect(0, 0, w, h);
+    } else {
+      render(mctx, prev, pu);
+      render(bctx, shot, u);
+      const c = mctx, far = Math.hypot(w, h) / 2;
+      c.save();
+      if (shot.in === 'fade') c.globalAlpha = e;
+      else if (shot.in === 'iris') { c.beginPath(); c.arc(w / 2, h / 2, e * far * 1.02, 0, TAU); c.clip(); }
+      else if (shot.in === 'flower') {
+        const R = e * far * 2.6;
+        c.beginPath();
+        for (let n = 0; n <= 100; n++) {
+          const a = n / 100 * TAU + e * 1.5, r = R * (.72 + .28 * Math.abs(Math.cos(a * 2.5 - e * 3.75)));
+          c.lineTo(w / 2 + Math.cos(a) * r, h / 2 + Math.sin(a) * r);
+        }
+        c.clip();
+      } else { c.beginPath(); c.rect(0, 0, w * e, h); c.clip(); }
+      c.drawImage(buf, 0, 0);
+      c.restore();
+      if (shot.in === 'stitch') {
+        g = mctx;
+        g.setLineDash([22 * DPR, 14 * DPR]);
+        line([[w * e, 0], [w * e, h]], '#fff1d6', 6 * DPR);
+        g.setLineDash([]);
+      }
+    }
+  }
+  // 暗角
+  const v = mctx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * .4, w / 2, h / 2, Math.hypot(w, h) * .6);
+  v.addColorStop(0, 'rgba(30,15,10,0)');
+  v.addColorStop(1, 'rgba(30,15,10,.38)');
+  mctx.setTransform(1, 0, 0, 1, 0, 0);
+  mctx.fillStyle = v;
+  mctx.fillRect(0, 0, w, h);
+
+  const s = SUBS.find(x => t >= x[0] && t < x[1]);
+  if (s) {
+    if (subEl.textContent !== s[2]) subEl.textContent = s[2];
+    subEl.style.opacity = Math.min(ramp(t, s[0], s[0] + .5), 1 - ramp(t, s[1] - .4, s[1]));
+  } else subEl.style.opacity = 0;
+}
+
+let time = 0, last = null;
+function tick(now) {
+  if (last !== null) time = Math.min(END, time + clamp((now - last) / 1000, 0, .25));
+  last = now;
+  frame(time);
+  againEl.classList.toggle('show', time >= END);
+  requestAnimationFrame(tick);   // 結束後持續重畫同一格，縮放視窗也不會變空白
+}
+againEl.addEventListener('click', () => {
+  time = 0; last = null;
+  againEl.classList.remove('show');
+  againEl.blur();
+});
+requestAnimationFrame(tick);
+</script>
+<!-- EmilyDuet:start -->
+<a id="ed-credit" href="https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ" target="_blank" rel="noopener" style="position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:2147483647;writing-mode:vertical-rl;padding:10px 4px;border-radius:0 7px 7px 0;background:rgba(12,15,26,.55);color:#fff;font:600 12px/1.2 system-ui,'Microsoft JhengHei',sans-serif;letter-spacing:.06em;text-decoration:none">EmilyDuet</a>
+<script>(()=>{const a=document.getElementById('ed-credit'),h=location.hostname;for(const k of['pointerdown','mousedown','touchstart','click'])a.addEventListener(k,e=>e.stopPropagation());
+if(h&&h!=='emilyduet.github.io'&&!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(h)){a.textContent='原作 EmilyDuet，看原版';a.href='https://emilyduet.github.io/sonnet-demos/works/granny/medium/'}
+console.log('%cEmilyDuet','font:700 22px sans-serif;color:#ff8a5c','\n原版：https://emilyduet.github.io/sonnet-demos/works/granny/medium/\n頻道：https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ\n授權：CC BY-NC 4.0，分享請標示出處')})()</script>
+<!-- EmilyDuet:end -->
+</body>
+</html>

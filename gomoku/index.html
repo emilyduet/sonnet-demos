@@ -1,0 +1,47 @@
+<!doctype html><html lang="zh-Hant"><head>
+<!-- EmilyDuet:start -->
+<!--
+  跟 Sonnet 5.6 寫的程式下五子棋
+  製作：EmilyDuet（YouTube）https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ
+  原版：https://emilyduet.github.io/sonnet-demos/gomoku/
+  專案：https://github.com/emilyduet/sonnet-demos
+  授權：CC BY-NC 4.0。可以分享和修改，請保留這段、標示 EmilyDuet 並附上原版連結；不可以商業使用。
+-->
+<link rel="canonical" href="https://emilyduet.github.io/sonnet-demos/gomoku/"><meta name="author" content="EmilyDuet"><meta name="copyright" content="EmilyDuet，CC BY-NC 4.0"><link rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "跟 Sonnet 5.6 寫的程式下五子棋", "url": "https://emilyduet.github.io/sonnet-demos/gomoku/", "author": {"@type": "Organization", "name": "EmilyDuet", "url": "https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ"}, "license": "https://creativecommons.org/licenses/by-nc/4.0/", "isBasedOn": "https://github.com/emilyduet/sonnet-demos"}</script>
+<!-- EmilyDuet:end -->
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>跟 Sonnet 5.6 寫的程式下五子棋｜EmilyDuet</title><meta name="description" content="三支五子棋程式都是 Claude Sonnet 5.6 寫的，強度分別是低、中、高。選一支，看你贏不贏得了。"><meta property="og:title" content="跟 Sonnet 5.6 寫的程式下五子棋"><meta property="og:image" content="https://emilyduet.github.io/sonnet-demos/thumbs/OG.jpg">
+<style>
+:root{--bg:#10131f;--c:#191e2f;--i:#f1f3f9;--d:#a3adc4;--y:#ffe25c;--low:#48d6b2;--medium:#78beff;--high:#ffb052}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--i);font:17px/1.6 "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif}
+main{max-width:660px;margin:auto;padding:18px 14px 40px}h1{font-size:clamp(23px,6vw,34px);line-height:1.25;margin:0 0 8px;text-wrap:balance}p{margin:0 0 10px;color:var(--d)}a{color:var(--y);text-underline-offset:4px}
+.r{display:flex;gap:8px;margin:10px 0}.r button{flex:1;min-height:46px;border:2px solid transparent;border-radius:10px;background:var(--c);color:var(--i);font:600 16px/1.2 inherit;font-family:inherit;cursor:pointer}.r button[aria-pressed=true]{border-color:var(--k,var(--y))}.r button:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+canvas{display:block;width:100%;aspect-ratio:1;border-radius:12px;touch-action:manipulation;cursor:pointer;background:#d6a868}#s{min-height:56px;font-size:20px;font-weight:700;color:var(--i);margin:12px 0 2px}
+</style></head><body><main><h1>跟 Sonnet 5.6 寫的程式下五子棋</h1><p>先連成 5 顆就贏。三支程式的提示詞一樣，只有強度不同。</p>
+<div class="r" id="lv"><button data-e="low" style="--k:var(--low)">低 low</button><button data-e="medium" style="--k:var(--medium)">中 medium</button><button data-e="high" style="--k:var(--high)">高 high</button></div>
+<p id="s" role="status"></p><canvas id="b" width="1200" height="1200" aria-label="五子棋棋盤，點一下放棋子"></canvas>
+<div class="r"><button id="n1">我先下</button><button id="n2">電腦先下</button><button id="u">悔棋</button></div>
+<p><a href="../">回到全部作品</a></p></main>
+<script>
+const $=q=>document.querySelector(q),cv=$('#b'),g=cv.getContext('2d'),N=15,M=62,C=(1200-M*2)/14;let e='medium',B,hist,me=1,turn,over,five,w,job=0,score={};
+const line=(r,c)=>{const p=B[r][c];for(const[y,x]of[[0,1],[1,0],[1,1],[1,-1]]){const s=[[r,c]];for(const d of[1,-1])for(let i=1;B[r+y*i*d]?.[c+x*i*d]===p;i++)s.push([r+y*i*d,c+x*i*d]);if(s.length>=5)return s}return null};
+const draw=()=>{g.fillStyle='#d6a868';g.fillRect(0,0,1200,1200);g.strokeStyle='#78542c';g.lineWidth=3;for(let i=0;i<N;i++){g.beginPath();g.moveTo(M,M+i*C);g.lineTo(1200-M,M+i*C);g.moveTo(M+i*C,M);g.lineTo(M+i*C,1200-M);g.stroke()}
+ for(const[r,c]of[[3,3],[3,11],[7,7],[11,3],[11,11]]){g.fillStyle='#78542c';g.beginPath();g.arc(M+c*C,M+r*C,8,0,7);g.fill()}
+ hist.forEach(([r,c,p],i)=>{const x=M+c*C,y=M+r*C,a=g.createRadialGradient(x-10,y-12,4,x,y,34);a.addColorStop(0,p===1?'#5b6070':'#fff');a.addColorStop(1,p===1?'#14161e':'#d9d9d2');g.fillStyle=a;g.beginPath();g.arc(x,y,33,0,7);g.fill();if(i===hist.length-1){g.fillStyle='#e8463a';g.beginPath();g.arc(x,y,9,0,7);g.fill()}});
+ if(five)for(const[r,c]of five){g.strokeStyle='#e8463a';g.lineWidth=9;g.beginPath();g.arc(M+c*C,M+r*C,36,0,7);g.stroke()}};
+const say=t=>$('#s').textContent=t,NM={low:'低',medium:'中',high:'高'};
+const boot=()=>{w?.terminate();const src=`const module={exports:{}};let exports=module.exports;importScripts('${new URL('bots/'+e+'.js',location.href)}');onmessage=q=>{let v,x;try{v=module.exports.move(q.data.b,q.data.p)}catch(z){x=String(z)}postMessage({v,x,j:q.data.j})}`;w=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})));w.onmessage=q=>{if(q.data.j!==job||over)return;const v=q.data.v;if(!v||B[v[0]]?.[v[1]]!==0){over=1;say('程式下錯位置，你贏了！');return}put(v[0],v[1],3-me)};w.onerror=()=>say('程式載入失敗，請重新整理')};
+const put=(r,c,p)=>{B[r][c]=p;hist.push([r,c,p]);five=line(r,c);draw();if(five){over=1;say(p===me?`你贏了！「${NM[e]}」輸給你了`:`「${NM[e]}」贏了，再來一盤？`);return}if(hist.length===225){over=1;say('下滿了，平手');return}turn=3-p;if(turn===me)say('換你下');else{say(`「${NM[e]}」正在想…`);setTimeout(()=>w.postMessage({b:B.map(a=>[...a]),p:3-me,j:job}),60)}};
+const start=m=>{job++;me=m;B=Array.from({length:N},()=>Array(N).fill(0));hist=[];over=0;five=null;turn=1;boot();draw();if(me===1)say('你是黑棋，先下');else put(7,7,1)};
+cv.addEventListener('click',q=>{if(over||turn!==me)return;const b=cv.getBoundingClientRect(),k=1200/b.width,c=Math.round(((q.clientX-b.left)*k-M)/C),r=Math.round(((q.clientY-b.top)*k-M)/C);if(B[r]?.[c]===0)put(r,c,me)});
+const pick=x=>{e=x;document.querySelectorAll('#lv button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.e===e))};
+$('#lv').addEventListener('click',q=>{const x=q.target.dataset.e;if(x){pick(x);start(me)}});$('#n1').onclick=()=>start(1);$('#n2').onclick=()=>start(2);
+$('#u').onclick=()=>{if(turn!==me&&!over)return;const k=hist.at(-1)?.[2]===me?1:2;if(hist.length<k+(me===2?1:0))return;for(let i=0;i<k;i++){const[r,c]=hist.pop();B[r][c]=0}over=0;five=null;turn=me;job++;draw();say('換你下')};
+pick(e);start(1);
+</script><!-- EmilyDuet:start -->
+<a id="ed-credit" href="https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ" target="_blank" rel="noopener" style="position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:2147483647;writing-mode:vertical-rl;padding:10px 4px;border-radius:0 7px 7px 0;background:rgba(12,15,26,.55);color:#fff;font:600 12px/1.2 system-ui,'Microsoft JhengHei',sans-serif;letter-spacing:.06em;text-decoration:none">EmilyDuet</a>
+<script>(()=>{const a=document.getElementById('ed-credit'),h=location.hostname;for(const k of['pointerdown','mousedown','touchstart','click'])a.addEventListener(k,e=>e.stopPropagation());
+if(h&&h!=='emilyduet.github.io'&&!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(h)){a.textContent='原作 EmilyDuet，看原版';a.href='https://emilyduet.github.io/sonnet-demos/gomoku/'}
+console.log('%cEmilyDuet','font:700 22px sans-serif;color:#ff8a5c','\n原版：https://emilyduet.github.io/sonnet-demos/gomoku/\n頻道：https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ\n授權：CC BY-NC 4.0，分享請標示出處')})()</script>
+<!-- EmilyDuet:end -->
+</body></html>

@@ -1,0 +1,981 @@
+{
+ "sale": {
+  "low": [
+   {
+    "ok": true,
+    "got": "924元",
+    "tok": 54,
+    "s": 2.7,
+    "first": 1.493,
+    "first_out": 1.493,
+    "api": 0.949
+   },
+   {
+    "ok": true,
+    "got": "924元",
+    "tok": 51,
+    "s": 3.1,
+    "first": 1.919,
+    "first_out": 1.919,
+    "api": 0.997
+   },
+   {
+    "ok": true,
+    "got": "924元",
+    "tok": 51,
+    "s": 3.4,
+    "first": 2.232,
+    "first_out": 2.232,
+    "api": 1.048
+   }
+  ],
+  "medium": [
+   {
+    "ok": true,
+    "got": "924元",
+    "tok": 51,
+    "s": 2.6,
+    "first": 1.467,
+    "first_out": 1.467,
+    "api": 0.983
+   },
+   {
+    "ok": true,
+    "got": "924元",
+    "tok": 56,
+    "s": 3.1,
+    "first": 1.861,
+    "first_out": 1.861,
+    "api": 0.994
+   },
+   {
+    "ok": true,
+    "got": "924元",
+    "tok": 52,
+    "s": 3.2,
+    "first": 2.046,
+    "first_out": 2.046,
+    "api": 0.933
+   }
+  ],
+  "high": [
+   {
+    "ok": true,
+    "got": "924元",
+    "tok": 54,
+    "s": 2.7,
+    "first": 1.523,
+    "first_out": 1.523,
+    "api": 1.062
+   },
+   {
+    "ok": true,
+    "got": "924元",
+    "tok": 53,
+    "s": 3.3,
+    "first": 1.998,
+    "first_out": 1.998,
+    "api": 1.06
+   },
+   {
+    "ok": true,
+    "got": "924元",
+    "tok": 83,
+    "s": 3.4,
+    "first": 2.266,
+    "first_out": 2.268,
+    "api": 1.242
+   }
+  ]
+ },
+ "day": {
+  "low": [
+   {
+    "ok": true,
+    "got": "星期日",
+    "tok": 91,
+    "s": 2.7,
+    "first": 1.419,
+    "first_out": 1.419,
+    "api": 1.093
+   },
+   {
+    "ok": true,
+    "got": "星期日",
+    "tok": 82,
+    "s": 4.3,
+    "first": 2.949,
+    "first_out": 2.949,
+    "api": 3.902
+   },
+   {
+    "ok": true,
+    "got": "星期日",
+    "tok": 126,
+    "s": 3.3,
+    "first": 1.845,
+    "first_out": 1.845,
+    "api": 2.137
+   }
+  ],
+  "medium": [
+   {
+    "ok": true,
+    "got": "星期日",
+    "tok": 135,
+    "s": 3.0,
+    "first": 1.449,
+    "first_out": 1.449,
+    "api": 1.345
+   },
+   {
+    "ok": true,
+    "got": "星期日",
+    "tok": 111,
+    "s": 3.4,
+    "first": 1.977,
+    "first_out": 1.977,
+    "api": 1.362
+   },
+   {
+    "ok": true,
+    "got": "星期日",
+    "tok": 87,
+    "s": 3.2,
+    "first": 1.892,
+    "first_out": 1.892,
+    "api": 1.129
+   }
+  ],
+  "high": [
+   {
+    "ok": true,
+    "got": "星期日",
+    "tok": 251,
+    "s": 4.1,
+    "first": 2.195,
+    "first_out": 2.778,
+    "api": 4.888
+   },
+   {
+    "ok": true,
+    "got": "星期日",
+    "tok": 206,
+    "s": 3.9,
+    "first": 2.269,
+    "first_out": 2.639,
+    "api": 1.857
+   },
+   {
+    "ok": true,
+    "got": "星期日",
+    "tok": 186,
+    "s": 3.8,
+    "first": 2.217,
+    "first_out": 2.471,
+    "api": 1.758
+   }
+  ]
+ },
+ "fly": {
+  "low": [
+   {
+    "ok": true,
+    "got": "03:40",
+    "tok": 80,
+    "s": 2.6,
+    "first": 1.348,
+    "first_out": 1.348,
+    "api": 1.069
+   },
+   {
+    "ok": true,
+    "got": "03:40",
+    "tok": 67,
+    "s": 3.4,
+    "first": 1.879,
+    "first_out": 1.879,
+    "api": 1.314
+   },
+   {
+    "ok": true,
+    "got": "03:40",
+    "tok": 69,
+    "s": 2.8,
+    "first": 1.481,
+    "first_out": 1.481,
+    "api": 1.08
+   }
+  ],
+  "medium": [
+   {
+    "ok": true,
+    "got": "03:40",
+    "tok": 73,
+    "s": 2.7,
+    "first": 1.402,
+    "first_out": 1.402,
+    "api": 1.199
+   },
+   {
+    "ok": true,
+    "got": "03:40",
+    "tok": 63,
+    "s": 3.3,
+    "first": 1.927,
+    "first_out": 1.927,
+    "api": 1.231
+   },
+   {
+    "ok": true,
+    "got": "03:40",
+    "tok": 72,
+    "s": 2.9,
+    "first": 1.632,
+    "first_out": 1.632,
+    "api": 1.069
+   }
+  ],
+  "high": [
+   {
+    "ok": true,
+    "got": "03:40",
+    "tok": 64,
+    "s": 2.8,
+    "first": 1.465,
+    "first_out": 1.465,
+    "api": 1.07
+   },
+   {
+    "ok": true,
+    "got": "03:40",
+    "tok": 71,
+    "s": 3.1,
+    "first": 1.832,
+    "first_out": 1.832,
+    "api": 1.062
+   },
+   {
+    "ok": true,
+    "got": "03:40",
+    "tok": 63,
+    "s": 2.8,
+    "first": 1.604,
+    "first_out": 1.604,
+    "api": 1.074
+   }
+  ]
+ },
+ "count": {
+  "low": [
+   {
+    "ok": true,
+    "got": "8",
+    "tok": 148,
+    "s": 3.3,
+    "first": 1.84,
+    "first_out": 2.438,
+    "api": 1.596
+   },
+   {
+    "ok": true,
+    "got": "8",
+    "tok": 109,
+    "s": 4.1,
+    "first": 2.99,
+    "first_out": 3.286,
+    "api": 1.291
+   },
+   {
+    "ok": true,
+    "got": "8",
+    "tok": 120,
+    "s": 3.0,
+    "first": 1.788,
+    "first_out": 2.152,
+    "api": 1.415
+   }
+  ],
+  "medium": [
+   {
+    "ok": true,
+    "got": "8",
+    "tok": 163,
+    "s": 3.2,
+    "first": 1.79,
+    "first_out": 2.078,
+    "api": 1.649
+   },
+   {
+    "ok": true,
+    "got": "8",
+    "tok": 181,
+    "s": 4.4,
+    "first": 2.824,
+    "first_out": 3.013,
+    "api": 1.61
+   },
+   {
+    "ok": true,
+    "got": "8",
+    "tok": 168,
+    "s": 3.2,
+    "first": 1.81,
+    "first_out": 2.064,
+    "api": 1.579
+   }
+  ],
+  "high": [
+   {
+    "ok": true,
+    "got": "8",
+    "tok": 223,
+    "s": 3.7,
+    "first": 1.764,
+    "first_out": 2.599,
+    "api": 3.848
+   },
+   {
+    "ok": true,
+    "got": "8",
+    "tok": 221,
+    "s": 5.1,
+    "first": 3.31,
+    "first_out": 3.874,
+    "api": 4.044
+   },
+   {
+    "ok": true,
+    "got": "8",
+    "tok": 270,
+    "s": 4.0,
+    "first": 1.886,
+    "first_out": 2.772,
+    "api": 4.551
+   }
+  ]
+ },
+ "split": {
+  "low": [
+   {
+    "ok": true,
+    "got": "880元",
+    "tok": 92,
+    "s": 2.9,
+    "first": 1.544,
+    "first_out": 1.544,
+    "api": 1.118
+   },
+   {
+    "ok": true,
+    "got": "880元",
+    "tok": 75,
+    "s": 3.8,
+    "first": 2.446,
+    "first_out": 2.446,
+    "api": 1.151
+   },
+   {
+    "ok": true,
+    "got": "880元",
+    "tok": 97,
+    "s": 2.7,
+    "first": 1.195,
+    "first_out": 1.195,
+    "api": 1.215
+   }
+  ],
+  "medium": [
+   {
+    "ok": true,
+    "got": "880元",
+    "tok": 83,
+    "s": 3.0,
+    "first": 1.589,
+    "first_out": 1.589,
+    "api": 1.103
+   },
+   {
+    "ok": true,
+    "got": "880元",
+    "tok": 77,
+    "s": 3.9,
+    "first": 2.457,
+    "first_out": 2.457,
+    "api": 1.167
+   },
+   {
+    "ok": true,
+    "got": "880元",
+    "tok": 84,
+    "s": 2.6,
+    "first": 1.228,
+    "first_out": 1.228,
+    "api": 1.155
+   }
+  ],
+  "high": [
+   {
+    "ok": true,
+    "got": "880元",
+    "tok": 174,
+    "s": 3.5,
+    "first": 1.95,
+    "first_out": 2.072,
+    "api": 3.383
+   },
+   {
+    "ok": true,
+    "got": "880元",
+    "tok": 121,
+    "s": 4.3,
+    "first": 2.78,
+    "first_out": 2.808,
+    "api": 1.46
+   },
+   {
+    "ok": true,
+    "got": "880元",
+    "tok": 131,
+    "s": 3.1,
+    "first": 1.627,
+    "first_out": 1.631,
+    "api": 1.602
+   }
+  ]
+ },
+ "line": {
+  "low": [
+   {
+    "ok": true,
+    "got": "丙戊甲丁乙",
+    "tok": 457,
+    "s": 5.8,
+    "first": 2.214,
+    "first_out": 3.596,
+    "api": 5.557
+   },
+   {
+    "ok": true,
+    "got": "丙戊甲丁乙",
+    "tok": 603,
+    "s": 6.2,
+    "first": 2.35,
+    "first_out": 3.872,
+    "api": 5.876
+   },
+   {
+    "ok": true,
+    "got": "丙戊甲丁乙",
+    "tok": 583,
+    "s": 6.0,
+    "first": 1.942,
+    "first_out": 3.975,
+    "api": 5.478
+   }
+  ],
+  "medium": [
+   {
+    "ok": true,
+    "got": "丙戊甲丁乙",
+    "tok": 493,
+    "s": 5.9,
+    "first": 2.166,
+    "first_out": 4.043,
+    "api": 5.837
+   },
+   {
+    "ok": true,
+    "got": "丙戊甲丁乙",
+    "tok": 523,
+    "s": 6.0,
+    "first": 2.276,
+    "first_out": 3.865,
+    "api": 5.835
+   },
+   {
+    "ok": true,
+    "got": "丙戊甲丁乙",
+    "tok": 632,
+    "s": 6.1,
+    "first": 1.741,
+    "first_out": 3.554,
+    "api": 5.8
+   }
+  ],
+  "high": [
+   {
+    "ok": true,
+    "got": "丙戊甲丁乙",
+    "tok": 628,
+    "s": 6.4,
+    "first": 2.351,
+    "first_out": 4.13,
+    "api": 6.176
+   },
+   {
+    "ok": true,
+    "got": "丙戊甲丁乙",
+    "tok": 681,
+    "s": 6.7,
+    "first": 2.342,
+    "first_out": 4.287,
+    "api": 6.337
+   },
+   {
+    "ok": true,
+    "got": "丙戊甲丁乙",
+    "tok": 723,
+    "s": 6.8,
+    "first": 1.811,
+    "first_out": 4.574,
+    "api": 6.935
+   }
+  ]
+ },
+ "seven": {
+  "low": [
+   {
+    "ok": true,
+    "got": "271",
+    "tok": 138,
+    "s": 3.7,
+    "first": 1.82,
+    "first_out": 1.82,
+    "api": 2.772
+   },
+   {
+    "ok": true,
+    "got": "271",
+    "tok": 131,
+    "s": 3.2,
+    "first": 1.483,
+    "first_out": 1.483,
+    "api": 2.355
+   },
+   {
+    "ok": true,
+    "got": "271",
+    "tok": 150,
+    "s": 3.5,
+    "first": 1.79,
+    "first_out": 1.79,
+    "api": 2.486
+   }
+  ],
+  "medium": [
+   {
+    "ok": true,
+    "got": "271",
+    "tok": 135,
+    "s": 3.6,
+    "first": 1.814,
+    "first_out": 1.814,
+    "api": 3.061
+   },
+   {
+    "ok": true,
+    "got": "271",
+    "tok": 123,
+    "s": 3.3,
+    "first": 1.461,
+    "first_out": 1.461,
+    "api": 2.124
+   },
+   {
+    "ok": true,
+    "got": "271",
+    "tok": 170,
+    "s": 3.5,
+    "first": 1.637,
+    "first_out": 1.637,
+    "api": 2.557
+   }
+  ],
+  "high": [
+   {
+    "ok": true,
+    "got": "271",
+    "tok": 122,
+    "s": 4.1,
+    "first": 2.622,
+    "first_out": 2.622,
+    "api": 2.775
+   },
+   {
+    "ok": true,
+    "got": "271",
+    "tok": 141,
+    "s": 3.3,
+    "first": 1.888,
+    "first_out": 1.888,
+    "api": 2.367
+   },
+   {
+    "ok": true,
+    "got": "271",
+    "tok": 212,
+    "s": 3.9,
+    "first": 2.187,
+    "first_out": 2.365,
+    "api": 3.644
+   }
+  ]
+ },
+ "wash": {
+  "low": [
+   {
+    "ok": true,
+    "got": "開車",
+    "tok": 99,
+    "s": 3.3,
+    "first": 1.834,
+    "first_out": 1.834,
+    "api": 2.303
+   },
+   {
+    "ok": true,
+    "got": "開車",
+    "tok": 93,
+    "s": 3.2,
+    "first": 1.42,
+    "first_out": 1.42,
+    "api": 2.426
+   },
+   {
+    "ok": true,
+    "got": "開車",
+    "tok": 99,
+    "s": 3.6,
+    "first": 2.056,
+    "first_out": 2.056,
+    "api": 3.259
+   }
+  ],
+  "medium": [
+   {
+    "ok": true,
+    "got": "開車",
+    "tok": 105,
+    "s": 3.4,
+    "first": 1.893,
+    "first_out": 1.893,
+    "api": 2.348
+   },
+   {
+    "ok": true,
+    "got": "開車",
+    "tok": 76,
+    "s": 2.8,
+    "first": 1.461,
+    "first_out": 1.461,
+    "api": 2.144
+   },
+   {
+    "ok": true,
+    "got": "開車",
+    "tok": 74,
+    "s": 2.7,
+    "first": 1.43,
+    "first_out": 1.43,
+    "api": 1.863
+   }
+  ],
+  "high": [
+   {
+    "ok": true,
+    "got": "開車",
+    "tok": 176,
+    "s": 3.9,
+    "first": 2.2,
+    "first_out": 2.527,
+    "api": 2.85
+   },
+   {
+    "ok": true,
+    "got": "開車",
+    "tok": 86,
+    "s": 3.0,
+    "first": 1.531,
+    "first_out": 1.531,
+    "api": 2.31
+   },
+   {
+    "ok": true,
+    "got": "開車",
+    "tok": 101,
+    "s": 4.3,
+    "first": 2.716,
+    "first_out": 2.716,
+    "api": 3.365
+   }
+  ]
+ },
+ "prob": {
+  "low": [
+   {
+    "ok": true,
+    "got": "7/10",
+    "tok": 97,
+    "s": 3.1,
+    "first": 1.687,
+    "first_out": 1.687,
+    "api": 1.198
+   },
+   {
+    "ok": true,
+    "got": "7/10",
+    "tok": 100,
+    "s": 4.9,
+    "first": 3.442,
+    "first_out": 3.442,
+    "api": 3.024
+   },
+   {
+    "ok": true,
+    "got": "7/10",
+    "tok": 97,
+    "s": 3.1,
+    "first": 1.6,
+    "first_out": 1.6,
+    "api": 1.172
+   }
+  ],
+  "medium": [
+   {
+    "ok": true,
+    "got": "7/10",
+    "tok": 110,
+    "s": 3.9,
+    "first": 2.427,
+    "first_out": 2.427,
+    "api": 1.248
+   },
+   {
+    "ok": true,
+    "got": "7/10",
+    "tok": 98,
+    "s": 5.3,
+    "first": 3.87,
+    "first_out": 3.87,
+    "api": 3.658
+   },
+   {
+    "ok": true,
+    "got": "7/10",
+    "tok": 83,
+    "s": 3.5,
+    "first": 2.057,
+    "first_out": 2.057,
+    "api": 1.282
+   }
+  ],
+  "high": [
+   {
+    "ok": true,
+    "got": "7/10",
+    "tok": 107,
+    "s": 3.1,
+    "first": 1.597,
+    "first_out": 1.597,
+    "api": 1.329
+   },
+   {
+    "ok": true,
+    "got": "7/10",
+    "tok": 75,
+    "s": 4.4,
+    "first": 3.06,
+    "first_out": 3.06,
+    "api": 1.199
+   },
+   {
+    "ok": true,
+    "got": "7/10",
+    "tok": 78,
+    "s": 2.8,
+    "first": 1.574,
+    "first_out": 1.574,
+    "api": 1.154
+   }
+  ]
+ },
+ "clock": {
+  "low": [
+   {
+    "ok": true,
+    "got": "130",
+    "tok": 62,
+    "s": 2.6,
+    "first": 1.422,
+    "first_out": 1.422,
+    "api": 0.984
+   },
+   {
+    "ok": true,
+    "got": "130",
+    "tok": 3,
+    "s": 4.8,
+    "first": 3.95,
+    "first_out": 3.95,
+    "api": 0.646
+   },
+   {
+    "ok": true,
+    "got": "130",
+    "tok": 62,
+    "s": 4.1,
+    "first": 2.727,
+    "first_out": 2.727,
+    "api": 1.076
+   }
+  ],
+  "medium": [
+   {
+    "ok": true,
+    "got": "130",
+    "tok": 64,
+    "s": 3.5,
+    "first": 2.345,
+    "first_out": 2.345,
+    "api": 0.957
+   },
+   {
+    "ok": true,
+    "got": "130",
+    "tok": 77,
+    "s": 3.5,
+    "first": 2.214,
+    "first_out": 2.214,
+    "api": 2.591
+   },
+   {
+    "ok": true,
+    "got": "130",
+    "tok": 62,
+    "s": 2.8,
+    "first": 1.603,
+    "first_out": 1.603,
+    "api": 2.009
+   }
+  ],
+  "high": [
+   {
+    "ok": true,
+    "got": "130",
+    "tok": 49,
+    "s": 2.8,
+    "first": 1.551,
+    "first_out": 1.551,
+    "api": 1.052
+   },
+   {
+    "ok": true,
+    "got": "130",
+    "tok": 82,
+    "s": 4.5,
+    "first": 3.368,
+    "first_out": 3.372,
+    "api": 3.962
+   },
+   {
+    "ok": true,
+    "got": "130",
+    "tok": 62,
+    "s": 4.5,
+    "first": 3.045,
+    "first_out": 3.045,
+    "api": 1.22
+   }
+  ]
+ },
+ "fifty": {
+  "low": [
+   {
+    "ok": true,
+    "got": "50",
+    "tok": 75,
+    "s": 3.3,
+    "first": 1.944,
+    "first_out": 1.944,
+    "api": 1.224
+   },
+   {
+    "ok": false,
+    "got": "53",
+    "tok": 77,
+    "s": 3.0,
+    "first": 1.883,
+    "first_out": 1.883,
+    "api": 2.213
+   },
+   {
+    "ok": false,
+    "got": "53",
+    "tok": 78,
+    "s": 2.7,
+    "first": 1.177,
+    "first_out": 1.177,
+    "api": 1.114
+   }
+  ],
+  "medium": [
+   {
+    "ok": true,
+    "got": "50",
+    "tok": 330,
+    "s": 4.7,
+    "first": 2.216,
+    "first_out": 3.507,
+    "api": 3.472
+   },
+   {
+    "ok": true,
+    "got": "50",
+    "tok": 383,
+    "s": 4.8,
+    "first": 1.927,
+    "first_out": 3.636,
+    "api": 4.703
+   },
+   {
+    "ok": true,
+    "got": "50",
+    "tok": 357,
+    "s": 4.3,
+    "first": 1.69,
+    "first_out": 3.146,
+    "api": 4.011
+   }
+  ],
+  "high": [
+   {
+    "ok": true,
+    "got": "50",
+    "tok": 548,
+    "s": 6.1,
+    "first": 2.316,
+    "first_out": 4.915,
+    "api": 5.455
+   },
+   {
+    "ok": true,
+    "got": "50",
+    "tok": 620,
+    "s": 6.3,
+    "first": 1.79,
+    "first_out": 5.093,
+    "api": 5.639
+   },
+   {
+    "ok": true,
+    "got": "50",
+    "tok": 952,
+    "s": 7.5,
+    "first": 1.629,
+    "first_out": 6.526,
+    "api": 7.563
+   }
+  ]
+ }
+}

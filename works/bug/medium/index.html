@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<!-- EmilyDuet:start -->
+<!--
+  抓蟲考試（Claude Sonnet 5.6，強度 medium）
+  製作：EmilyDuet（YouTube）https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ
+  原版：https://emilyduet.github.io/sonnet-demos/works/bug/medium/
+  專案：https://github.com/emilyduet/sonnet-demos
+  授權：CC BY-NC 4.0。可以分享和修改，請保留這段、標示 EmilyDuet 並附上原版連結；不可以商業使用。
+-->
+<link rel="canonical" href="https://emilyduet.github.io/sonnet-demos/works/bug/medium/"><meta name="author" content="EmilyDuet"><meta name="copyright" content="EmilyDuet，CC BY-NC 4.0"><link rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "抓蟲考試（Claude Sonnet 5.6，強度 medium）", "url": "https://emilyduet.github.io/sonnet-demos/works/bug/medium/", "author": {"@type": "Organization", "name": "EmilyDuet", "url": "https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ"}, "license": "https://creativecommons.org/licenses/by-nc/4.0/", "isBasedOn": "https://github.com/emilyduet/sonnet-demos"}</script>
+<!-- EmilyDuet:end -->
+
+<meta charset="utf-8">
+<title>接湯圓</title>
+<style>
+  body { margin: 0; background: #1b2340; color: #fff; font-family: "Microsoft JhengHei", sans-serif; display: flex; flex-direction: column; align-items: center; }
+  #bar { display: flex; gap: 32px; font-size: 26px; margin: 18px; }
+  canvas { background: #2a3560; border-radius: 12px; }
+  #status { font-size: 24px; margin: 14px; height: 32px; }
+  button { font-size: 20px; padding: 8px 22px; margin: 0 6px; }
+</style>
+</head>
+<body>
+<div id="bar">
+  <span>分數 <b id="score">0</b></span><span>生命 <b id="lives">3</b></span>
+  <span>時間 <b id="time">60</b></span><span>等級 <b id="level">1</b></span><span>最高 <b id="best">0</b></span>
+</div>
+<canvas id="cv" width="800" height="560"></canvas>
+<div id="status">按「開始」</div>
+<div><button id="start">開始</button><button id="pause">暫停</button></div>
+<script>
+const $ = id => document.getElementById(id);
+const cv = $('cv'), ctx = cv.getContext('2d');
+const W = 800, H = 560, BOWL_W = 120, BOWL_H = 40, R = 18;
+const keys = {};
+let loopId = 0, last = 0, spawnTimer = 0;
+
+const game = window.game = {
+  score: 0, lives: 3, timeLeft: 60, level: 1, best: 0,
+  running: false, paused: false, over: false,
+  x: (W - BOWL_W) / 2, balls: []
+};
+
+game.best = Number(localStorage.getItem('best')) || 0;
+
+function start() {
+  cancelAnimationFrame(loopId);
+  game.score = 0; game.lives = 3; game.timeLeft = 60; game.level = 1;
+  game.running = true; game.paused = false; game.over = false;
+  game.x = (W - BOWL_W) / 2; game.balls = [];
+  spawnTimer = 0; last = performance.now();
+  $('status').textContent = '遊戲中';
+  loopId = requestAnimationFrame(loop);
+}
+
+function spawn() {
+  game.balls.push({ x: R + Math.random() * (W - 2 * R), y: -R, points: 10 });
+}
+
+function update(dt) {
+  // 移動：每秒 480 像素
+  if (keys.ArrowLeft) game.x -= 480 * dt;
+  if (keys.ArrowRight) game.x += 480 * dt;
+  game.x = Math.max(0, Math.min(W - BOWL_W, game.x));
+
+  // 倒數
+  game.timeLeft = Math.max(0, game.timeLeft - dt);
+
+  spawnTimer += dt;
+  if (spawnTimer >= 0.8) { spawnTimer -= 0.8; spawn(); }
+
+  const top = H - BOWL_H - 10;
+  for (let i = game.balls.length - 1; i >= 0; i--) {
+    const b = game.balls[i];
+    // 速度在開始掉落時固定，升級不影響已在空中的湯圓
+    b.speed ??= 160 + (game.level - 1) * 40;
+    b.y += b.speed * dt;
+    if (b.y + R >= top && b.y - R <= top + BOWL_H && b.x >= game.x && b.x <= game.x + BOWL_W) {
+      game.score += b.points;
+      game.balls.splice(i, 1);
+    } else if (b.y - R > H) {
+      game.lives = Math.max(0, game.lives - 1);
+      game.balls.splice(i, 1);
+    }
+  }
+
+  // 每 100 分升一級
+  game.level = Math.floor(game.score / 100) + 1;
+
+  if (game.lives <= 0 || game.timeLeft <= 0) end();
+}
+
+function end() {
+  game.over = true; game.running = false;
+  if (game.score > game.best) { game.best = game.score; localStorage.setItem('best', game.best); }
+  $('status').textContent = '遊戲結束，得到 ' + game.score + ' 分';
+}
+
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = '#fff';
+  for (const b of game.balls) { ctx.beginPath(); ctx.arc(b.x, b.y, R, 0, 7); ctx.fill(); }
+  ctx.fillStyle = '#ffb45c';
+  ctx.fillRect(game.x, H - BOWL_H - 10, BOWL_W, BOWL_H);
+  $('score').textContent = game.score; $('lives').textContent = game.lives;
+  $('time').textContent = Math.ceil(game.timeLeft); $('level').textContent = game.level; $('best').textContent = game.best;
+}
+
+function loop(now) {
+  const dt = Math.max(0, Math.min(0.1, (now - last) / 1000));
+  last = now;
+  if (!game.paused) update(dt);
+  draw();
+  if (game.running) loopId = requestAnimationFrame(loop);
+}
+
+$('start').onclick = start;
+$('pause').onclick = () => {
+  if (!game.running) return;
+  game.paused = !game.paused;
+  $('status').textContent = game.paused ? '暫停中' : '遊戲中';
+};
+addEventListener('keydown', e => { keys[e.key] = true; });
+addEventListener('keyup', e => { keys[e.key] = false; });
+addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
+draw();
+</script>
+<!-- EmilyDuet:start -->
+<a id="ed-credit" href="https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ" target="_blank" rel="noopener" style="position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:2147483647;writing-mode:vertical-rl;padding:10px 4px;border-radius:0 7px 7px 0;background:rgba(12,15,26,.55);color:#fff;font:600 12px/1.2 system-ui,'Microsoft JhengHei',sans-serif;letter-spacing:.06em;text-decoration:none">EmilyDuet</a>
+<script>(()=>{const a=document.getElementById('ed-credit'),h=location.hostname;for(const k of['pointerdown','mousedown','touchstart','click'])a.addEventListener(k,e=>e.stopPropagation());
+if(h&&h!=='emilyduet.github.io'&&!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(h)){a.textContent='原作 EmilyDuet，看原版';a.href='https://emilyduet.github.io/sonnet-demos/works/bug/medium/'}
+console.log('%cEmilyDuet','font:700 22px sans-serif;color:#ff8a5c','\n原版：https://emilyduet.github.io/sonnet-demos/works/bug/medium/\n頻道：https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ\n授權：CC BY-NC 4.0，分享請標示出處')})()</script>
+<!-- EmilyDuet:end -->
+</body>
+</html>

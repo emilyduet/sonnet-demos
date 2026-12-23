@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<!-- EmilyDuet:start -->
+<!--
+  夜市保衛戰（Claude Sonnet 5.6，強度 medium）
+  製作：EmilyDuet（YouTube）https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ
+  原版：https://emilyduet.github.io/sonnet-demos/works/tower/medium/
+  專案：https://github.com/emilyduet/sonnet-demos
+  授權：CC BY-NC 4.0。可以分享和修改，請保留這段、標示 EmilyDuet 並附上原版連結；不可以商業使用。
+-->
+<link rel="canonical" href="https://emilyduet.github.io/sonnet-demos/works/tower/medium/"><meta name="author" content="EmilyDuet"><meta name="copyright" content="EmilyDuet，CC BY-NC 4.0"><link rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "夜市保衛戰（Claude Sonnet 5.6，強度 medium）", "url": "https://emilyduet.github.io/sonnet-demos/works/tower/medium/", "author": {"@type": "Organization", "name": "EmilyDuet", "url": "https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ"}, "license": "https://creativecommons.org/licenses/by-nc/4.0/", "isBasedOn": "https://github.com/emilyduet/sonnet-demos"}</script>
+<!-- EmilyDuet:end -->
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>夜市保衛戰</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{width:100%;height:100%;overflow:hidden;background:#171130;color:#fff4dc;
+  font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;user-select:none;-webkit-user-select:none}
+#app{display:flex;flex-direction:column;height:100vh;height:100dvh;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+header,footer{display:flex;align-items:center;justify-content:center;gap:clamp(6px,1.5vw,20px);padding:8px;flex:none}
+h1{font-size:clamp(22px,2.2vw,38px);color:#ffcf4a;text-shadow:0 3px 0 #a3312c;letter-spacing:4px;margin-right:24px}
+.pill{display:flex;align-items:center;gap:6px;background:#2b2154;border:2px solid #52418f;border-radius:99px;
+  padding:6px 14px;font-weight:bold;font-size:clamp(15px,1.4vw,24px);white-space:nowrap}
+.pill b{color:#ffd95e;min-width:1.6em}
+.coin{width:1em;height:1em;border-radius:50%;background:#ffc93c;border:3px solid #d98e16}
+.heart{width:1.1em;height:1em;fill:#ff5d73}
+#stage{flex:1;min-height:0;min-width:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+canvas#game{display:block;touch-action:manipulation;cursor:pointer;border-radius:10px}
+button{font:inherit;font-weight:bold;color:#fff4dc;border:0;border-radius:14px;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.45;cursor:default}
+.big{min-height:52px;font-size:clamp(17px,1.5vw,24px);padding:10px 30px;background:#e0483e;box-shadow:0 4px 0 #8e251f}
+.alt{background:#3d6fd1;box-shadow:0 4px 0 #24458a;min-width:130px}
+#pop{position:fixed;z-index:5;display:none;gap:8px;padding:8px;background:#2b2154;border:3px solid #ffcf4a;
+  border-radius:18px;box-shadow:0 8px 24px #0009;max-width:calc(100vw - 16px)}
+#pop button{width:104px;min-height:56px;background:#43347d;padding:6px 4px;display:flex;flex-direction:column;align-items:center;font-size:15px;line-height:1.35}
+#pop button:hover:not(:disabled),#pop button.press{background:#6a54bd}
+#pop button canvas{width:56px;height:56px}
+#pop small{font-size:12px;font-weight:normal;color:#cfc4f5}
+#pop .price{color:#ffd95e}
+#pop .info{width:120px;font-size:15px;text-align:center;align-self:center;line-height:1.5}
+.screen{position:fixed;inset:0;z-index:10;display:none;align-items:center;justify-content:center;background:#0d0920cc;padding:20px}
+.card{background:#2b2154;border:4px solid #ffcf4a;border-radius:24px;padding:28px 24px;text-align:center;max-width:460px;width:100%}
+.card h2{font-size:34px;color:#ffcf4a;margin-bottom:12px;letter-spacing:3px}
+.card p{font-size:17px;line-height:1.8;margin-bottom:18px}
+#finger{position:fixed;z-index:8;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:#ffffff66;
+  border:4px solid #fff;pointer-events:none;display:none;left:50%;top:50%;transition:left .4s,top .4s,transform .15s}
+#finger.press{transform:scale(.65);background:#ffcf4a}
+@media (max-width:700px){h1{display:none}footer button{flex:1;max-width:200px}}
+@media (max-height:500px){header,footer{padding:3px}.big{min-height:44px;padding:6px 20px}.card{padding:14px}}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>夜市保衛戰</h1>
+    <div class="pill"><span class="coin"></span>金幣 <b id="gold">0</b></div>
+    <div class="pill"><svg class="heart" viewBox="0 0 22 20"><path d="M11 20C4 14 0 10.500 0 6a5.500 5.500 0 0 1 11-2 5.500 5.500 0 0 1 11 2c0 4.500-4 8-11 14z"/></svg>命 <b id="lives">0</b></div>
+    <div class="pill">第 <b id="wave" style="min-width:0">0</b> / 8 波</div>
+  </header>
+  <main id="stage"><canvas id="game"></canvas></main>
+  <footer>
+    <button class="big" id="next">下一波</button>
+    <button class="big alt" id="speed">速度 1 倍</button>
+  </footer>
+</div>
+<div id="pop"></div>
+<div id="finger"></div>
+<div class="screen" id="intro"><div class="card">
+  <h2>夜市保衛戰</h2>
+  <p>貪吃的小怪獸要衝進夜市了！<br>點路邊空地蓋攤位，把牠們餵飽，<br>牠們就會開心回家。<br>點攤位可以升級或賣掉。</p>
+  <button class="big" id="begin">開始營業</button>
+</div></div>
+<div class="screen" id="end"><div class="card">
+  <h2 id="endTitle"></h2>
+  <p id="endText"></p>
+  <button class="big" id="again">再玩一次</button>
+</div></div>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const canvas = $("game"), ctx = canvas.getContext("2d");
+const DEMO = new URLSearchParams(location.search).get("demo") === "1";
+const TAU = Math.PI * 2;
+const COLS = 14, ROWS = 8;
+
+const TYPES = {
+  chicken: {name:"雞排攤", tag:"單發・傷害高", cost:100, dmg:34, rate:1.0, range:2.1, color:"#e0483e"},
+  boba:    {name:"珍奶攤", tag:"讓怪獸變慢",   cost:80,  dmg:9,  rate:0.9, range:2.0, color:"#3d9bd1"},
+  tofu:    {name:"臭豆腐攤", tag:"範圍攻擊",   cost:130, dmg:18, rate:1.3, range:1.9, color:"#4fa35a"}
+};
+const DMG_MULT = [1, 1.75, 2.8];
+const WAVES = [
+  {n:8,  hp:70,  spd:0.90, gap:1.05},
+  {n:11, hp:90,  spd:0.96, gap:0.95},
+  {n:14, hp:115, spd:1.02, gap:0.85},
+  {n:16, hp:145, spd:1.08, gap:0.78, boss:1400},
+  {n:19, hp:200, spd:1.14, gap:0.70},
+  {n:22, hp:260, spd:1.20, gap:0.63},
+  {n:26, hp:330, spd:1.26, gap:0.56},
+  {n:30, hp:410, spd:1.32, gap:0.50, boss:5500}
+];
+
+/* ---------- 路線（以橫向地圖的格子為單位） ---------- */
+const WAY = [[-0.5,1.5],[3.5,1.5],[3.5,6.5],[6.5,6.5],[6.5,1.5],[9.5,1.5],[9.5,5.5],[12.5,5.5],[12.5,3.5],[13.5,3.5]];
+const PATH = [];
+(function buildPath(){
+  const add = (x,y) => {
+    const last = PATH[PATH.length-1];
+    const d = last ? last.d + Math.hypot(x-last.x, y-last.y) : 0;
+    PATH.push({x,y,d});
+  };
+  const toward = (a,b,r) => {
+    const l = Math.hypot(b[0]-a[0], b[1]-a[1]);
+    return [a[0]+(b[0]-a[0])/l*r, a[1]+(b[1]-a[1])/l*r];
+  };
+  add(...WAY[0]);
+  for (let i=1;i<WAY.length-1;i++){
+    const c = WAY[i], p = toward(c,WAY[i-1],0.5), q = toward(c,WAY[i+1],0.5);
+    for (let k=0;k<=8;k++){
+      const t = k/8, u = 1-t;
+      add(u*u*p[0]+2*u*t*c[0]+t*t*q[0], u*u*p[1]+2*u*t*c[1]+t*t*q[1]);
+    }
+  }
+  add(...WAY[WAY.length-1]);
+})();
+const PATH_LEN = PATH[PATH.length-1].d;
+const ROAD = new Set();
+for (let i=0;i<WAY.length-1;i++){
+  const [ax,ay] = WAY[i], [bx,by] = WAY[i+1];
+  const steps = Math.round(Math.hypot(bx-ax,by-ay));
+  for (let k=0;k<=steps;k++){
+    const x = Math.floor(ax+(bx-ax)*k/steps), y = Math.floor(ay+(by-ay)*k/steps);
+    ROAD.add(x+","+y);
+  }
+}
+function pointAt(d){
+  if (d <= 0) return PATH[0];
+  for (let i=1;i<PATH.length;i++){
+    const b = PATH[i];
+    if (b.d >= d){
+      const a = PATH[i-1], t = (d-a.d)/((b.d-a.d)||1);
+      return {x:a.x+(b.x-a.x)*t, y:a.y+(b.y-a.y)*t};
+    }
+  }
+  return PATH[PATH.length-1];
+}
+
+/* ---------- 遊戲狀態 ---------- */
+let S, speed = 1, started = false, selected = null, preview = null;
+let cell = 48, portrait = false, dpr = 1, clock = 0;
+const bg = document.createElement("canvas");
+
+function reset(){
+  S = {gold:260, lives:15, wave:0, active:false, queue:[], spawnT:0,
+       towers:[], mons:[], shots:[], fx:[], over:null, banner:null};
+  speed = 1;
+  closePop();
+  $("end").style.display = "none";
+  $("speed").textContent = "速度 1 倍";
+  resetDemo();
+  hud();
+}
+function hud(){
+  $("gold").textContent = S.gold;
+  $("lives").textContent = S.lives;
+  $("wave").textContent = S.wave;
+  $("next").disabled = S.active || !!S.over || S.wave >= WAVES.length;
+  $("next").textContent = S.active ? "營業中…" : (S.wave === 0 ? "開始第一波" : "下一波");
+}
+function say(text){ S.banner = {text, t:2}; }
+
+function startWave(){
+  if (S.active || S.over || S.wave >= WAVES.length) return;
+  const w = WAVES[S.wave++];
+  S.queue = [];
+  for (let i=0;i<w.n;i++) S.queue.push({hp:w.hp, spd:w.spd, boss:false});
+  if (w.boss) S.queue.splice(Math.floor(w.n/2), 0, {hp:w.boss, spd:w.spd*0.62, boss:true});
+  S.active = true;
+  S.spawnT = 0;
+  say(w.boss ? "第 "+S.wave+" 波：大胃王魔王來了！" : "第 "+S.wave+" 波");
+  hud();
+}
+
+/* ---------- 攤位 ---------- */
+const towerAt = (c,r) => S.towers.find(t => t.c===c && t.r===r);
+const upCost = t => Math.round(TYPES[t.type].cost * (t.lv===1 ? 0.8 : 1.2));
+const rangeOf = (type,lv) => TYPES[type].range + (lv-1)*0.2;
+const sellValue = t => Math.floor(t.spent*0.7);
+
+function build(c,r,type){
+  const cost = TYPES[type].cost;
+  if (S.over || S.gold < cost || towerAt(c,r) || ROAD.has(c+","+r)) return false;
+  S.gold -= cost;
+  S.towers.push({c,r,type,lv:1,spent:cost,cd:0.2,kick:0});
+  ring(c+0.5, r+0.5, 0.8, "#ffd95e");
+  hud();
+  return true;
+}
+function upgrade(t){
+  if (S.over || t.lv >= 3) return false;
+  const cost = upCost(t);
+  if (S.gold < cost) return false;
+  S.gold -= cost; t.spent += cost; t.lv++;
+  ring(t.c+0.5, t.r+0.5, 1, "#8ff0ff");
+  hud();
+  return true;
+}
+function sell(t){
+  if (S.over) return;
+  S.gold += sellValue(t);
+  S.towers.splice(S.towers.indexOf(t),1);
+  floatText(t.c+0.5, t.r+0.5, "+"+sellValue(t), "#ffd95e");
+  hud();
+}
+function ring(x,y,r,color){ S.fx.push({kind:"ring",x,y,r,color,t:0,life:0.45}); }
+function floatText(x,y,text,color){ S.fx.push({kind:"text",x,y,text,color,t:0,life:0.9}); }
+
+/* ---------- 更新 ---------- */
+function feed(m, dmg){
+  if (m.done) return;
+  m.food += dmg;
+  if (m.food >= m.hp){
+    m.done = true; m.happy = 1.1;
+    const reward = m.boss ? 150 : 8 + Math.floor(S.wave/2);
+    S.gold += reward;
+    floatText(m.x, m.y-0.3, "+"+reward, "#ffd95e");
+    hud();
+  }
+}
+function hit(s){
+  const def = TYPES[s.type];
+  const dmg = def.dmg * DMG_MULT[s.lv-1];
+  if (s.type === "tofu"){
+    const radius = 0.9 + s.lv*0.15;
+    S.fx.push({kind:"cloud",x:s.tx,y:s.ty,r:radius,t:0,life:0.5});
+    for (const m of S.mons) if (!m.done && Math.hypot(m.x-s.tx,m.y-s.ty) <= radius) feed(m,dmg);
+  } else if (!s.target.done && !s.target.gone){
+    if (s.type === "boba"){
+      s.target.slow = 1.8;
+      s.target.slowAmt = (0.35 + s.lv*0.1) * (s.target.boss ? 0.5 : 1);
+    }
+    feed(s.target, dmg);
+  }
+}
+function update(dt){
+  if (S.over) return;
+  if (S.active && S.queue.length){
+    S.spawnT -= dt;
+    if (S.spawnT <= 0){
+      const q = S.queue.shift();
+      S.mons.push({...q, d:0, x:PATH[0].x, y:PATH[0].y, food:0, slow:0, slowAmt:0,
+                   done:false, happy:0, gone:false, hue:Math.floor(Math.random()*4), phase:Math.random()*TAU});
+      S.spawnT = WAVES[S.wave-1].gap;
+    }
+  }
+  for (const m of S.mons){
+    if (m.done){
+      m.happy -= dt; m.y -= dt*0.5;
+      if (m.happy <= 0) m.gone = true;
+      continue;
+    }
+    let v = m.spd;
+    if (m.slow > 0){ m.slow -= dt; v *= 1 - m.slowAmt; }
+    m.d += v*dt;
+    const p = pointAt(m.d);
+    m.x = p.x; m.y = p.y;
+    if (m.d >= PATH_LEN){
+      m.gone = true; m.done = true;
+      S.lives = Math.max(0, S.lives - (m.boss ? 5 : 1));
+      floatText(13.2, 3.2, m.boss ? "-5 命" : "-1 命", "#ff7a8a");
+      hud();
+    }
+  }
+  for (const t of S.towers){
+    t.cd -= dt; t.kick = Math.max(0, t.kick - dt*5);
+    if (t.cd > 0) continue;
+    const x = t.c+0.5, y = t.r+0.5, range = rangeOf(t.type,t.lv);
+    let best = null, bestScore = -Infinity;
+    for (const m of S.mons){
+      if (m.done || m.x < 0 || Math.hypot(m.x-x,m.y-y) > range) continue;
+      // 珍奶攤優先照顧還沒變慢的怪獸
+      const score = m.d + (t.type==="boba" && m.slow<=0 ? 100 : 0);
+      if (score > bestScore){ best = m; bestScore = score; }
+    }
+    if (!best) continue;
+    t.cd = TYPES[t.type].rate;
+    t.kick = 1;
+    S.shots.push({type:t.type, lv:t.lv, x, y:y-0.2, target:best, tx:best.x, ty:best.y, spin:0});
+  }
+  for (const s of S.shots){
+    if (!s.target.done){ s.tx = s.target.x; s.ty = s.target.y; }
+    const dx = s.tx-s.x, dy = s.ty-s.y, l = Math.hypot(dx,dy), step = 7*dt;
+    s.spin += dt*10;
+    if (l <= step){ hit(s); s.gone = true; }
+    else { s.x += dx/l*step; s.y += dy/l*step; }
+  }
+  S.mons = S.mons.filter(m => !m.gone);
+  S.shots = S.shots.filter(s => !s.gone);
+
+  if (S.lives <= 0){ finish(false); return; }
+  if (S.active && !S.queue.length && !S.mons.length){
+    S.active = false;
+    if (S.wave >= WAVES.length){ finish(true); return; }
+    const bonus = 30 + S.wave*5;
+    S.gold += bonus;
+    say("本波收攤獎金 +"+bonus);
+    hud();
+  }
+}
+function finish(win){
+  S.over = win ? "win" : "lose";
+  S.active = false;
+  closePop();
+  $("endTitle").textContent = win ? "過關！夜市大豐收" : "夜市被吃垮了";
+  $("endText").textContent = win
+    ? "怪獸們都吃得飽飽的回家了。還剩 "+S.lives+" 條命、"+S.gold+" 金幣。"
+    : "撐到第 "+S.wave+" 波。多蓋幾個攤位、記得升級，再試一次！";
+  $("end").style.display = "flex";
+  hud();
+}
+
+/* ---------- 畫圖工具 ---------- */
+const sx = (x,y) => (portrait ? y : x)*cell;
+const sy = (x,y) => (portrait ? x : y)*cell;
+function disc(g,x,y,r,color){ g.fillStyle=color; g.beginPath(); g.arc(x,y,r,0,TAU); g.fill(); }
+function oval(g,x,y,rx,ry,color,rot){ g.fillStyle=color; g.beginPath(); g.ellipse(x,y,rx,ry,rot||0,0,TAU); g.fill(); }
+function box(g,x,y,w,h,r,color){
+  g.fillStyle=color; g.beginPath();
+  g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r);
+  g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath(); g.fill();
+}
+
+/* 食物圖示，s 為大小 */
+function food(g,type,x,y,s,rot){
+  g.save(); g.translate(x,y); g.rotate(rot||0);
+  if (type === "chicken"){
+    oval(g,0,0,s*0.5,s*0.38,"#c9731f");
+    oval(g,-s*0.03,-s*0.03,s*0.41,s*0.3,"#eda23c");
+    for (const [a,b] of [[-.2,-.08],[.12,-.14],[.2,.08],[-.05,.1]]) disc(g,a*s,b*s,s*0.055,"#ffd27a");
+  } else if (type === "boba"){
+    g.fillStyle="#e9b987"; g.beginPath();
+    g.moveTo(-s*0.32,-s*0.3); g.lineTo(s*0.32,-s*0.3); g.lineTo(s*0.23,s*0.45); g.lineTo(-s*0.23,s*0.45); g.fill();
+    box(g,-s*0.37,-s*0.38,s*0.74,s*0.12,s*0.05,"#fff");
+    g.strokeStyle="#ff6f91"; g.lineWidth=s*0.11; g.beginPath(); g.moveTo(0,-s*0.3); g.lineTo(s*0.18,-s*0.6); g.stroke();
+    for (const [a,b] of [[-.12,.34],[.1,.33],[-.02,.2],[.15,.18],[-.16,.17]]) disc(g,a*s,b*s,s*0.075,"#3b2116");
+  } else {
+    box(g,-s*0.45,-s*0.12,s*0.42,s*0.42,s*0.08,"#b98526");
+    box(g,-s*0.42,-s*0.15,s*0.36,s*0.36,s*0.08,"#f0c04d");
+    box(g,s*0.02,-s*0.22,s*0.42,s*0.42,s*0.08,"#b98526");
+    box(g,s*0.05,-s*0.25,s*0.36,s*0.36,s*0.08,"#f7cf62");
+    disc(g,s*0.22,-s*0.1,s*0.07,"#4fa35a");
+  }
+  g.restore();
+}
+
+function stall(g,type,x,y,s,lv,kick){
+  const def = TYPES[type];
+  oval(g,x,y+s*0.38,s*0.45,s*0.1,"#0005");
+  g.fillStyle="#6b4128";
+  g.fillRect(x-s*0.36,y-s*0.22,s*0.06,s*0.45); g.fillRect(x+s*0.3,y-s*0.22,s*0.06,s*0.45);
+  box(g,x-s*0.4,y+s*0.06,s*0.8,s*0.33,s*0.06,"#a8693d");
+  box(g,x-s*0.43,y+s*0.04,s*0.86,s*0.09,s*0.04,"#d99a5b");
+  food(g,type,x,y-s*0.05-kick*s*0.08,s*(0.4+kick*0.06));
+  const top = y-s*0.45, w = s*0.9/5;
+  for (let i=0;i<5;i++){
+    const color = i%2 ? "#fff1d6" : def.color;
+    g.fillStyle=color; g.fillRect(x-s*0.45+i*w, top, w+0.5, s*0.17);
+    disc(g,x-s*0.45+i*w+w/2, top+s*0.17, w/2, color);
+  }
+  for (let i=0;i<lv;i++) disc(g,x+(i-(lv-1)/2)*s*0.18, y+s*0.26, s*0.065, "#ffe14d");
+}
+
+function monster(m){
+  const s = cell * (m.boss ? 1.35 : 0.7);
+  const bob = Math.sin(clock*9 + m.phase) * cell*0.04;
+  const x = sx(m.x,m.y), y = sy(m.x,m.y) + (m.done ? 0 : bob);
+  const color = m.boss ? "#9b4fd6" : ["#ff8a5c","#6fd08c","#65b8ff","#ff7fb6"][m.hue];
+  ctx.save();
+  if (m.done) ctx.globalAlpha = Math.max(0, Math.min(1, m.happy*1.5));
+  oval(ctx,x,y+s*0.45,s*0.38,s*0.1,"#0005");
+  ctx.fillStyle = "#fff1c9";
+  for (const k of [-1,1]){
+    ctx.beginPath(); ctx.moveTo(x+k*s*0.12,y-s*0.35); ctx.lineTo(x+k*s*0.38,y-s*0.55); ctx.lineTo(x+k*s*0.36,y-s*0.2); ctx.fill();
+  }
+  disc(ctx,x,y,s*0.43,color);
+  oval(ctx,x-s*0.2,y+s*0.43,s*0.13,s*0.08,color);
+  oval(ctx,x+s*0.2,y+s*0.43,s*0.13,s*0.08,color);
+  ctx.strokeStyle="#2a1630"; ctx.lineWidth=Math.max(1.5,s*0.05); ctx.lineCap="round";
+  if (m.done){
+    for (const k of [-1,1]){ ctx.beginPath(); ctx.arc(x+k*s*0.16,y-s*0.06,s*0.09,Math.PI*1.1,Math.PI*1.9); ctx.stroke(); }
+    ctx.beginPath(); ctx.arc(x,y+s*0.08,s*0.14,0.15*Math.PI,0.85*Math.PI); ctx.stroke();
+    disc(ctx,x-s*0.29,y+s*0.08,s*0.07,"#ff4f7a88"); disc(ctx,x+s*0.29,y+s*0.08,s*0.07,"#ff4f7a88");
+    const hy = y-s*0.7, r = s*0.09;
+    disc(ctx,x-r*0.8,hy,r,"#ff5d73"); disc(ctx,x+r*0.8,hy,r,"#ff5d73");
+    ctx.fillStyle="#ff5d73"; ctx.beginPath(); ctx.moveTo(x-r*1.72,hy+r*0.4); ctx.lineTo(x,hy+r*2.1); ctx.lineTo(x+r*1.72,hy+r*0.4); ctx.fill();
+  } else {
+    for (const k of [-1,1]){
+      disc(ctx,x+k*s*0.16,y-s*0.1,s*0.12,"#fff");
+      disc(ctx,x+k*s*0.15,y-s*0.08,s*0.06,"#2a1630");
+    }
+    oval(ctx,x,y+s*0.18,s*0.2,s*(0.1+0.04*Math.sin(clock*12+m.phase)),"#4a1830");
+    ctx.fillStyle="#fff";
+    ctx.beginPath(); ctx.moveTo(x-s*0.12,y+s*0.1); ctx.lineTo(x-s*0.07,y+s*0.19); ctx.lineTo(x-s*0.02,y+s*0.09); ctx.fill();
+    if (m.slow > 0) disc(ctx,x+s*0.38,y-s*0.1,s*0.09,"#8fe3ff");
+  }
+  if (m.boss){
+    ctx.fillStyle="#ffd23f"; ctx.beginPath();
+    [[-.24,-.38],[-.27,-.68],[-.11,-.52],[0,-.73],[.11,-.52],[.27,-.68],[.24,-.38]]
+      .forEach(([a,b],i)=> i ? ctx.lineTo(x+a*s,y+b*s) : ctx.moveTo(x+a*s,y+b*s));
+    ctx.fill();
+  }
+  if (!m.done){
+    const w = s*0.8, by = y - s*(m.boss ? 0.88 : 0.68), h = Math.max(4,cell*0.08);
+    box(ctx,x-w/2,by,w,h,h/2,"#1a102e");
+    const f = Math.min(1,m.food/m.hp);
+    if (f > 0.02) box(ctx,x-w/2,by,Math.max(h,w*f),h,h/2,"#ffb629");
+  }
+  ctx.restore();
+}
+
+/* ---------- 版面與背景 ---------- */
+function resize(){
+  const st = $("stage");
+  const W = st.clientWidth - 4, H = st.clientHeight - 4;
+  if (W <= 0 || H <= 0) return;
+  portrait = H > W;
+  const cols = portrait ? ROWS : COLS, rows = portrait ? COLS : ROWS;
+  cell = Math.min(W/cols, H/rows);
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.style.width = cols*cell+"px";
+  canvas.style.height = rows*cell+"px";
+  canvas.width = bg.width = Math.round(cols*cell*dpr);
+  canvas.height = bg.height = Math.round(rows*cell*dpr);
+  paintBackground(cols,rows);
+  closePop();
+}
+function paintBackground(cols,rows){
+  const g = bg.getContext("2d");
+  g.setTransform(dpr,0,0,dpr,0,0);
+  g.fillStyle="#2f2a55"; g.fillRect(0,0,cols*cell,rows*cell);
+  for (let c=0;c<COLS;c++) for (let r=0;r<ROWS;r++){
+    if (ROAD.has(c+","+r)) continue;
+    const x = sx(c,r), y = sy(c,r);
+    box(g,x+cell*0.05,y+cell*0.05,cell*0.9,cell*0.9,cell*0.16,(c+r)%2 ? "#3d376b" : "#433d74");
+    g.fillStyle="#ffffff1c";
+    g.fillRect(x+cell*0.4,y+cell*0.485,cell*0.2,cell*0.03);
+    g.fillRect(x+cell*0.485,y+cell*0.4,cell*0.03,cell*0.2);
+  }
+  g.lineCap = g.lineJoin = "round";
+  for (const [w,color,dash] of [[0.92,"#8a5a3c",[]],[0.76,"#d9ab72",[]],[0.06,"#f4d3a0",[cell*0.15,cell*0.25]]]){
+    g.strokeStyle=color; g.lineWidth=cell*w; g.setLineDash(dash); g.beginPath();
+    PATH.forEach((p,i)=> i ? g.lineTo(sx(p.x,p.y),sy(p.x,p.y)) : g.moveTo(sx(p.x,p.y),sy(p.x,p.y)));
+    g.stroke();
+  }
+  g.setLineDash([]);
+}
+function marketGate(){
+  const x = sx(13.5,3.5), y = sy(13.5,3.5), s = cell;
+  const glow = ctx.createRadialGradient(x,y,0,x,y,s*1.2);
+  glow.addColorStop(0,"#ffd35a88"); glow.addColorStop(1,"#ffd35a00");
+  disc(ctx,x,y,s*1.2,glow);
+  ctx.fillStyle="#b8322c";
+  ctx.fillRect(x-s*0.44,y-s*0.3,s*0.1,s*0.75); ctx.fillRect(x+s*0.34,y-s*0.3,s*0.1,s*0.75);
+  box(ctx,x-s*0.49,y-s*0.48,s*0.98,s*0.34,s*0.08,"#e0483e");
+  ctx.fillStyle="#fff1c9"; ctx.textAlign="center"; ctx.textBaseline="middle";
+  ctx.font="bold "+s*0.25+"px 'Microsoft JhengHei','PingFang TC',sans-serif";
+  ctx.fillText("夜市",x,y-s*0.3);
+  for (const k of [-1,1]){
+    const ly = y + Math.sin(clock*2+k)*s*0.03;
+    oval(ctx,x+k*s*0.2,ly,s*0.11,s*0.14,"#ff6a3d");
+    ctx.fillStyle="#ffd23f"; ctx.fillRect(x+k*s*0.2-s*0.05,ly-s*0.16,s*0.1,s*0.04);
+  }
+}
+function rangeCircle(c,r,range){
+  ctx.beginPath(); ctx.arc(sx(c+0.5,r+0.5),sy(c+0.5,r+0.5),range*cell,0,TAU);
+  ctx.fillStyle="#ffffff1a"; ctx.fill();
+  ctx.strokeStyle="#ffffffaa"; ctx.lineWidth=2; ctx.stroke();
+}
+function draw(){
+  ctx.setTransform(1,0,0,1,0,0);
+  ctx.drawImage(bg,0,0);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  if (selected){
+    const {c,r} = selected, t = towerAt(c,r);
+    ctx.strokeStyle="#ffcf4a"; ctx.lineWidth=3;
+    ctx.strokeRect(sx(c,r)+3,sy(c,r)+3,cell-6,cell-6);
+    if (t) rangeCircle(c,r,rangeOf(t.type,t.lv));
+    else if (preview) rangeCircle(c,r,rangeOf(preview,1));
+  }
+  for (const t of S.towers) stall(ctx,t.type,sx(t.c+0.5,t.r+0.5),sy(t.c+0.5,t.r+0.5),cell,t.lv,t.kick);
+  for (const m of [...S.mons].sort((a,b)=>sy(a.x,a.y)-sy(b.x,b.y))) monster(m);
+  marketGate();
+  for (const s of S.shots) food(ctx,s.type,sx(s.x,s.y),sy(s.x,s.y),cell*0.32,s.type==="boba"?0:s.spin);
+  for (const f of S.fx){
+    const p = f.t/f.life, x = sx(f.x,f.y), y = sy(f.x,f.y);
+    ctx.globalAlpha = Math.max(0,1-p);
+    if (f.kind === "ring"){
+      ctx.strokeStyle=f.color; ctx.lineWidth=4; ctx.beginPath(); ctx.arc(x,y,f.r*cell*(0.3+p*0.7),0,TAU); ctx.stroke();
+    } else if (f.kind === "cloud"){
+      for (let i=0;i<7;i++){
+        const a = i/7*TAU, d = f.r*cell*0.6*(0.4+p*0.6);
+        disc(ctx,x+Math.cos(a)*d,y+Math.sin(a)*d,f.r*cell*0.35,"#a8d85a99");
+      }
+    } else {
+      ctx.font="bold "+Math.max(14,cell*0.3)+"px sans-serif";
+      ctx.textAlign="center"; ctx.textBaseline="middle";
+      ctx.lineWidth=3; ctx.strokeStyle="#1a102e";
+      ctx.strokeText(f.text,x,y-p*cell*0.6);
+      ctx.fillStyle=f.color; ctx.fillText(f.text,x,y-p*cell*0.6);
+    }
+    ctx.globalAlpha = 1;
+  }
+  if (S.banner){
+    const w = canvas.width/dpr;
+    const size = Math.max(16,Math.min(34,w/18));
+    ctx.globalAlpha = Math.min(1,S.banner.t*2);
+    ctx.font="bold "+size+"px 'Microsoft JhengHei','PingFang TC',sans-serif";
+    const tw = ctx.measureText(S.banner.text).width + size*1.6;
+    box(ctx,(w-tw)/2,10,tw,size*2,size,"#1a102edd");
+    ctx.fillStyle="#ffd95e"; ctx.textAlign="center"; ctx.textBaseline="middle";
+    ctx.fillText(S.banner.text,w/2,10+size);
+    ctx.globalAlpha = 1;
+  }
+}
+
+/* ---------- 選單 ---------- */
+const pop = $("pop");
+function makeButton(html, onClick){
+  const b = document.createElement("button");
+  b.innerHTML = html;
+  b.addEventListener("click", () => { if (!DEMO) onClick(); });
+  pop.appendChild(b);
+  return b;
+}
+function openPop(c,r){
+  selected = {c,r}; preview = null;
+  pop.innerHTML = "";
+  const t = towerAt(c,r);
+  if (!t){
+    for (const [key,def] of Object.entries(TYPES)){
+      const b = makeButton("", () => { if (build(c,r,key)) closePop(); });
+      const icon = document.createElement("canvas");
+      icon.width = icon.height = 112;
+      stall(icon.getContext("2d"),key,56,58,104,0,0);
+      b.appendChild(icon);
+      b.insertAdjacentHTML("beforeend", `<span>${def.name}</span><small>${def.tag}</small><span class="price">${def.cost} 金幣</span>`);
+      b.dataset.cost = def.cost;
+      b.dataset.key = key;
+      b.addEventListener("pointerenter", () => preview = key);
+    }
+  } else {
+    pop.insertAdjacentHTML("beforeend", `<div class="info">${TYPES[t.type].name}<br>${t.lv} 級<br><small>${TYPES[t.type].tag}</small></div>`);
+    const up = makeButton(t.lv<3 ? `<span>升級</span><span class="price">${upCost(t)} 金幣</span>` : "<span>已滿級</span>",
+      () => { if (upgrade(t)) openPop(c,r); });
+    up.dataset.cost = t.lv<3 ? upCost(t) : Infinity;
+    up.dataset.key = "up";
+    makeButton(`<span>賣掉</span><span class="price">+${sellValue(t)} 金幣</span>`, () => { sell(t); closePop(); });
+  }
+  pop.style.display = "flex";
+  refreshPop();
+  const rect = canvas.getBoundingClientRect();
+  const x = rect.left + sx(c+0.5,r+0.5), y = rect.top + sy(c+0.5,r+0.5);
+  const w = pop.offsetWidth, h = pop.offsetHeight;
+  let top = y - cell/2 - h - 8;
+  if (top < 8) top = y + cell/2 + 8;
+  pop.style.left = Math.max(8, Math.min(innerWidth-w-8, x-w/2))+"px";
+  pop.style.top = Math.max(8, Math.min(innerHeight-h-8, top))+"px";
+}
+function refreshPop(){
+  for (const b of pop.querySelectorAll("button[data-cost]")) b.disabled = S.gold < Number(b.dataset.cost);
+}
+function closePop(){ selected = null; preview = null; pop.style.display = "none"; }
+
+canvas.addEventListener("click", e => {
+  if (DEMO || S.over) return;
+  const rect = canvas.getBoundingClientRect();
+  const a = Math.floor((e.clientX-rect.left)/cell), b = Math.floor((e.clientY-rect.top)/cell);
+  const c = portrait ? b : a, r = portrait ? a : b;
+  if (c<0 || r<0 || c>=COLS || r>=ROWS || ROAD.has(c+","+r) || (selected && selected.c===c && selected.r===r)) closePop();
+  else openPop(c,r);
+});
+document.addEventListener("pointerdown", e => {
+  if (!DEMO && e.target !== canvas && !pop.contains(e.target)) closePop();
+});
+$("next").addEventListener("click", () => { if (!DEMO) startWave(); });
+function toggleSpeed(){
+  speed = speed === 1 ? 2 : 1;
+  $("speed").textContent = "速度 "+speed+" 倍";
+}
+$("speed").addEventListener("click", () => { if (!DEMO) toggleSpeed(); });
+$("again").addEventListener("click", () => { if (!DEMO) reset(); });
+$("begin").addEventListener("click", () => { started = true; $("intro").style.display = "none"; });
+
+/* ---------- 自動示範 ---------- */
+let demo;
+const finger = $("finger");
+// 依照攤位範圍能蓋到多少路，挑出最好的空地
+const SPOTS = (() => {
+  const list = [];
+  for (let c=0;c<COLS;c++) for (let r=0;r<ROWS;r++){
+    if (ROAD.has(c+","+r)) continue;
+    let score = 0;
+    for (let d=0; d<PATH_LEN; d+=0.25){
+      const p = pointAt(d);
+      if (Math.hypot(p.x-c-0.5,p.y-r-0.5) <= 1.9) score++;
+    }
+    list.push({c,r,score});
+  }
+  return list.sort((a,b)=>b.score-a.score);
+})();
+const PLAN = ["chicken","chicken","boba","tofu",0,"chicken",1,3,"chicken",0,1,"tofu",4,5,3,"chicken"];
+
+function resetDemo(){
+  demo = {i:0, wait:1, job:null, endT:0};
+  finger.style.display = DEMO ? "block" : "none";
+  finger.classList.remove("press");
+}
+function pointFinger(x,y){ finger.style.left = x+"px"; finger.style.top = y+"px"; }
+function pointAtElement(el){
+  const r = el.getBoundingClientRect();
+  pointFinger(r.left+r.width/2, r.top+r.height/2);
+}
+function nextJob(){
+  const spot = SPOTS.find(p => !towerAt(p.c,p.r));
+  const step = PLAN[demo.i];
+  if (typeof step === "string") return {key:step, c:spot.c, r:spot.r, cost:TYPES[step].cost, plan:true};
+  if (typeof step === "number"){
+    const t = S.towers[step];
+    return {key:"up", c:t.c, r:t.r, cost:upCost(t), plan:true};
+  }
+  const t = S.towers.filter(t=>t.lv<3).sort((a,b)=>(a.type==="boba")-(b.type==="boba"))[0];
+  if (t && (S.towers.length >= 9 || t.type !== "boba")) return {key:"up", c:t.c, r:t.r, cost:upCost(t)};
+  const key = S.towers.length % 3 === 0 ? "tofu" : "chicken";
+  return {key, c:spot.c, r:spot.r, cost:TYPES[key].cost};
+}
+function runDemo(dt){
+  if (S.over){
+    finger.style.display = "none";
+    demo.endT += dt;
+    if (demo.endT > 6) reset();
+    return;
+  }
+  finger.classList.toggle("press", demo.job !== null && demo.job.phase === 2);
+  demo.wait -= dt;
+  if (demo.wait > 0) return;
+  const job = demo.job;
+  if (job){
+    if (job.phase === 0){
+      openPop(job.c,job.r);
+      preview = job.key in TYPES ? job.key : null;
+      pointAtElement(pop.querySelector(`[data-key="${job.key}"]`));
+      job.phase = 1; demo.wait = 0.6;
+    } else if (job.phase === 1){
+      pop.querySelector(`[data-key="${job.key}"]`)?.classList.add("press");
+      job.phase = 2; demo.wait = 0.25;
+    } else {
+      const ok = job.key === "up" ? upgrade(towerAt(job.c,job.r)) : build(job.c,job.r,job.key);
+      if (ok && job.plan) demo.i++;
+      closePop();
+      demo.job = null; demo.wait = 0.5;
+    }
+    return;
+  }
+  const next = nextJob();
+  if (S.gold >= next.cost){
+    const rect = canvas.getBoundingClientRect();
+    pointFinger(rect.left+sx(next.c+0.5,next.r+0.5), rect.top+sy(next.c+0.5,next.r+0.5));
+    demo.job = {...next, phase:0};
+    demo.wait = 0.5;
+  } else if (!S.active){
+    pointAtElement($("next"));
+    finger.classList.add("press");
+    startWave();
+    if (S.wave === 3 && speed === 1) toggleSpeed();
+    demo.wait = 0.8;
+  }
+}
+
+/* ---------- 主迴圈 ---------- */
+let last = null;
+function frame(now){
+  const real = last === null ? 0 : Math.min(0.05,(now-last)/1000);
+  last = now;
+  if (started){
+    const dt = real*speed;
+    clock += dt;
+    update(dt);
+    for (const f of S.fx) f.t += dt;
+    S.fx = S.fx.filter(f => f.t < f.life);
+    if (S.banner && (S.banner.t -= real) <= 0) S.banner = null;
+    if (DEMO) runDemo(real);
+    if (selected) refreshPop();
+  }
+  draw();
+  requestAnimationFrame(frame);
+}
+
+reset();
+resize();
+new ResizeObserver(resize).observe($("stage"));
+if (DEMO) started = true;
+else $("intro").style.display = "flex";
+requestAnimationFrame(frame);
+</script>
+<!-- EmilyDuet:start -->
+<a id="ed-credit" href="https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ" target="_blank" rel="noopener" style="position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:2147483647;writing-mode:vertical-rl;padding:10px 4px;border-radius:0 7px 7px 0;background:rgba(12,15,26,.55);color:#fff;font:600 12px/1.2 system-ui,'Microsoft JhengHei',sans-serif;letter-spacing:.06em;text-decoration:none">EmilyDuet</a>
+<script>(()=>{const a=document.getElementById('ed-credit'),h=location.hostname;for(const k of['pointerdown','mousedown','touchstart','click'])a.addEventListener(k,e=>e.stopPropagation());
+if(h&&h!=='emilyduet.github.io'&&!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(h)){a.textContent='原作 EmilyDuet，看原版';a.href='https://emilyduet.github.io/sonnet-demos/works/tower/medium/'}
+console.log('%cEmilyDuet','font:700 22px sans-serif;color:#ff8a5c','\n原版：https://emilyduet.github.io/sonnet-demos/works/tower/medium/\n頻道：https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ\n授權：CC BY-NC 4.0，分享請標示出處')})()</script>
+<!-- EmilyDuet:end -->
+</body>
+</html>

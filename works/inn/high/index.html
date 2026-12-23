@@ -1,0 +1,1398 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<!-- EmilyDuet:start -->
+<!--
+  聽浪小屋（Claude Sonnet 5.6，強度 high）
+  製作：EmilyDuet（YouTube）https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ
+  原版：https://emilyduet.github.io/sonnet-demos/works/inn/high/
+  專案：https://github.com/emilyduet/sonnet-demos
+  授權：CC BY-NC 4.0。可以分享和修改，請保留這段、標示 EmilyDuet 並附上原版連結；不可以商業使用。
+-->
+<link rel="canonical" href="https://emilyduet.github.io/sonnet-demos/works/inn/high/"><meta name="author" content="EmilyDuet"><meta name="copyright" content="EmilyDuet，CC BY-NC 4.0"><link rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "聽浪小屋（Claude Sonnet 5.6，強度 high）", "url": "https://emilyduet.github.io/sonnet-demos/works/inn/high/", "author": {"@type": "Organization", "name": "EmilyDuet", "url": "https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ"}, "license": "https://creativecommons.org/licenses/by-nc/4.0/", "isBasedOn": "https://github.com/emilyduet/sonnet-demos"}</script>
+<!-- EmilyDuet:end -->
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4efe4">
+<title>聽浪小屋｜台灣東部海邊，四間房的民宿</title>
+<meta name="description" content="兩位退休老師在台灣東部海邊開的小民宿。四間房，早餐是自己種的菜。">
+<link rel="icon" href="data:,">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{
+  --ink:#163240; --ink2:#4a626b; --paper:#f4efe4; --paper2:#fbf8f0;
+  --sea:#1d5a6a; --deep:#0d2031; --coral:#b4502e; --moss:#4f6b3a; --line:rgba(22,50,64,.18);
+  --serif:"Noto Serif TC","Source Han Serif TC","Songti TC","PMingLiU",serif;
+  --sans:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
+  --kai:"Kaiti TC","BiauKai","DFKai-SB","標楷體",var(--serif);
+  --pad:clamp(20px,6vw,96px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{margin:0;overflow-x:hidden;overflow-x:clip;background:var(--paper);color:var(--ink);font:17px/1.85 var(--sans)}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background-image:var(--grain);z-index:40}
+h1,h2,h3{font-family:var(--serif);font-weight:700;margin:0;line-height:1.35}
+p{margin:0}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #e8895c;outline-offset:2px}
+svg{display:block}
+
+/* 導覽列 */
+header{position:fixed;inset:0 0 auto 0;z-index:30;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(14px,3vw,44px);transition:background .4s,box-shadow .4s}
+header.solid,header.open{background:rgba(244,239,228,.96);box-shadow:0 1px 0 var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 20px/1 var(--serif);letter-spacing:.14em;min-height:44px;white-space:nowrap}
+.brand svg{width:34px;height:34px;flex:none}
+.clock{margin-left:14px;margin-right:auto;font:14px/1 var(--serif);letter-spacing:.08em;color:var(--ink2);border-left:1px solid var(--line);padding-left:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+nav{display:flex;align-items:center;gap:4px}
+nav a{text-decoration:none;padding:0 14px;min-height:44px;display:flex;align-items:center;font-size:15px;letter-spacing:.12em}
+nav a:not(.cta):hover{color:var(--coral)}
+nav a.cta,.menu-cta{background:var(--ink);color:var(--paper2);border-radius:40px;padding:0 22px}
+.menu-btn,.menu-cta{display:none}
+@media (max-width:880px){
+  .menu-btn{display:flex;align-items:center;justify-content:center;min-width:52px;height:44px;background:none;border:1px solid var(--line);border-radius:40px;font-size:14px;margin-left:8px}
+  .menu-cta{display:flex;align-items:center;min-height:44px;text-decoration:none;font-size:14px;padding:0 16px;white-space:nowrap}
+  nav{position:absolute;top:64px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--paper);padding:6px 20px 18px;box-shadow:0 18px 30px rgba(13,32,49,.18);display:none}
+  header.open nav{display:flex}
+  nav a{min-height:50px;border-bottom:1px solid var(--line);padding:0 4px}
+  nav a.cta{display:none}
+  .clock{margin-left:8px;padding-left:8px;font-size:13px}
+}
+@media (max-width:370px){.clock{display:none}.clock+.menu-cta{margin-left:auto}}
+
+/* 首屏 */
+.hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#9fbcc6}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero-title{position:absolute;top:clamp(92px,13vh,160px);right:clamp(26px,10vw,200px);display:flex;flex-direction:row-reverse;gap:clamp(12px,1.6vw,28px);align-items:flex-start}
+.hero h1{writing-mode:vertical-rl;font-size:clamp(64px,min(7.5vw,10vh),116px);letter-spacing:.1em;line-height:1.1;white-space:nowrap}
+.hero-title p{writing-mode:vertical-rl;font:clamp(14px,1.1vw,19px)/1.9 var(--serif);letter-spacing:.34em;padding-top:10px;border-left:1px solid var(--line);padding-left:6px;white-space:nowrap}
+.seal{position:absolute;top:100%;right:8px;margin-top:6px;width:46px;height:46px;background:var(--coral);color:#fbf0e2;font:700 15px/1.15 var(--kai);display:flex;align-items:center;justify-content:center;text-align:center;border-radius:6px;transform:rotate(-3deg)}
+.hero-foot{position:absolute;left:var(--pad);bottom:clamp(26px,6vh,70px);right:20px;color:#fbf6ea;text-shadow:0 1px 14px rgba(8,28,40,.7)}
+.hero-foot p{font:clamp(20px,2vw,30px)/1.7 var(--serif);letter-spacing:.1em;margin-bottom:18px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;border-radius:50px;border:1px solid transparent;background:var(--coral);color:#fff8ee;text-decoration:none;letter-spacing:.14em;font-size:15px;text-shadow:none;transition:transform .25s,background .25s}
+.btn:hover{transform:translateY(-2px);background:#9c4022}
+.btn.ghost{background:rgba(13,32,49,.25);border-color:rgba(255,248,235,.65)}
+.btn.ghost:hover{background:rgba(13,32,49,.55)}
+.cue{position:absolute;right:clamp(26px,4vw,70px);bottom:0;color:#f4efe4;font-size:13px;letter-spacing:.3em;writing-mode:vertical-rl;display:flex;align-items:center;gap:12px}
+.cue::after{content:"";width:1px;height:70px;background:linear-gradient(#f4efe4,transparent);animation:drip 2.6s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media (max-width:700px){.cue{display:none}.hero h1{font-size:66px}.hero-title{right:24px;top:92px}}
+
+/* 共用段落 */
+section.sec{position:relative;padding:clamp(72px,11vh,140px) var(--pad) clamp(90px,13vh,160px);scroll-margin-top:30px}
+.wrap{max-width:1240px;margin:0 auto;position:relative}
+.tide{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:36px;overflow:hidden;line-height:0;pointer-events:none}
+.tide svg{width:200%;height:100%}
+.head{margin-bottom:clamp(40px,7vh,80px);max-width:640px}
+.when{display:flex;align-items:center;gap:14px;font:15px/1 var(--serif);letter-spacing:.2em;color:var(--coral);margin-bottom:18px}
+.when::after{content:"";width:64px;height:1px;background:currentColor;opacity:.6}
+h2{font-size:clamp(30px,4vw,52px);letter-spacing:.08em;margin-bottom:18px}
+.head p{color:var(--ink2)}
+.nb{display:inline-block}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease var(--d,0s),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+
+/* 主人 */
+#story{background:var(--paper)}
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:clamp(40px,7vw,110px);align-items:center}
+.letter{font:clamp(19px,1.55vw,23px)/2.15 var(--kai)}
+.letter p+p{margin-top:1.1em}
+.sign{text-align:right;color:var(--ink2)}
+.board{background:#2c4a40;color:#eef0e4;border:12px solid #a57a52;border-radius:6px;box-shadow:0 26px 44px -22px rgba(30,30,20,.55),inset 0 0 40px rgba(0,0,0,.35);padding:clamp(22px,3vw,40px);font:clamp(17px,1.4vw,21px)/1.8 var(--kai);transform:rotate(1.2deg);position:relative}
+.board h3{font-family:var(--kai);font-size:1.35em;border-bottom:2px dashed rgba(238,240,228,.45);padding-bottom:10px;margin-bottom:14px}
+.board dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;margin:0}
+.board dt{color:#f2d58a}
+.board dd{margin:0}
+.board::after{content:"";position:absolute;right:28px;bottom:-12px;width:54px;height:9px;border-radius:3px;background:#f6f1e3;box-shadow:-66px 0 0 -1px #f2b9a0}
+
+/* 房間 */
+#rooms{background:var(--paper2)}
+.room{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(32px,6vw,100px);align-items:center}
+.room+.room{margin-top:clamp(80px,14vh,150px)}
+.room:nth-child(even) .art{order:2}
+.art{position:relative;max-width:620px;width:100%;justify-self:center}
+.art svg{width:100%;height:auto;aspect-ratio:1;border-radius:3px;box-shadow:0 34px 50px -34px rgba(13,32,49,.55)}
+.art .tag{position:absolute;top:-18px;left:-14px;writing-mode:vertical-rl;background:var(--paper2);padding:14px 8px;font:14px/1.4 var(--serif);letter-spacing:.3em;border:1px solid var(--line)}
+.room h3{font-size:clamp(34px,3.6vw,50px);letter-spacing:.14em}
+.meta{color:var(--moss);font-size:14px;letter-spacing:.14em;margin:8px 0 20px}
+.room ul{list-style:none;padding:0;margin:22px 0 26px;border-top:1px solid var(--line)}
+.room li{padding:11px 0;border-bottom:1px solid var(--line);font-size:15px;display:flex;gap:16px}
+.room li b{font-family:var(--serif);color:var(--coral);flex:none;letter-spacing:.1em}
+.price{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.price strong{font:700 34px/1.1 var(--serif);letter-spacing:.02em}
+.price small{display:block;color:var(--ink2);font-size:13px;margin-top:6px}
+.price .btn{background:var(--ink)}
+.price .btn:hover{background:var(--sea)}
+.note{margin-top:70px;text-align:center;color:var(--ink2);font-size:14px;letter-spacing:.1em}
+@keyframes roll{to{transform:translateX(var(--p))}}
+.roll{animation:roll var(--s) linear infinite}
+.twinkle{animation:twinkle var(--s) ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.2}to{opacity:1}}
+.sway{animation:sway 6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0}
+@keyframes sway{from{transform:rotate(-1.6deg) skewX(-1deg)}to{transform:rotate(1.8deg) skewX(2deg)}}
+.shimmer{animation:shimmer var(--s) ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes shimmer{from{transform:scaleX(.45);opacity:.35}to{transform:scaleX(1.1);opacity:.95}}
+
+/* 早餐 */
+#breakfast{background:#ece2c6}
+.meal{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,90px);align-items:center}
+.table-art{max-width:660px;width:100%;justify-self:center}
+.table-art svg{width:100%;height:auto}
+.dish{opacity:1}
+.js .dish{opacity:0;transform:translateY(-24px);transition:opacity .7s var(--d),transform .9s cubic-bezier(.2,.8,.2,1.2) var(--d)}
+.js .in .dish{opacity:1;transform:none}
+.steam{animation:steam 3.6s ease-in-out infinite;opacity:0}
+@keyframes steam{0%{opacity:0;transform:translateY(12px)}45%{opacity:.9}100%{opacity:0;transform:translateY(-26px)}}
+.menu{list-style:none;margin:0;padding:0;counter-reset:m}
+.menu li{counter-increment:m;display:grid;grid-template-columns:38px 1fr;padding:14px 0;border-bottom:1px solid var(--line)}
+.menu li::before{content:counter(m);width:28px;height:28px;border:1px solid var(--ink);border-radius:50%;display:flex;align-items:center;justify-content:center;font:14px var(--serif);margin-top:2px}
+.menu strong{font:700 19px/1.6 var(--serif);letter-spacing:.08em}
+.menu span{display:block;font-size:14px;color:var(--ink2)}
+.veg{margin-top:clamp(56px,9vh,100px);background:var(--paper2);padding:clamp(18px,3vw,40px);border:1px solid var(--line)}
+.veg h3{font-size:24px;letter-spacing:.1em;margin-bottom:4px}
+.veg>p{font-size:14px;color:var(--ink2);margin-bottom:18px}
+.vrow{display:grid;grid-template-columns:4.8em repeat(12,minmax(0,1fr));align-items:center;min-height:32px;font-size:14px}
+.vrow i{height:14px;font-style:normal}
+.vrow i.on{background:var(--moss);transform-origin:left;transition:transform .7s var(--d)}
+.js .veg:not(.in) .vrow i.on{transform:scaleX(0)}
+.vrow i.now{box-shadow:inset 0 0 0 20px rgba(180,80,46,.16)}
+.vrow i.on.now{background:var(--coral);box-shadow:none}
+.vrow span{font-size:11px;text-align:center;color:var(--ink2);font-variant-numeric:tabular-nums}
+.vrow span.now{color:#fff;background:var(--coral);border-radius:20px}
+
+/* 附近 */
+#nearby{background:#d6e5e1}
+.near{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,80px);align-items:start}
+.map{position:sticky;top:88px}
+.map svg{width:100%;height:auto;max-height:calc(100vh - 110px);margin:0 auto}
+.pin{transition:transform .35s cubic-bezier(.3,1.6,.5,1);transform-box:fill-box;transform-origin:center;cursor:pointer}
+.pin circle{fill:var(--paper2);stroke:var(--ink);stroke-width:2.5;transition:fill .3s}
+.pin text{font:700 24px var(--serif);fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+.pin.on{transform:scale(1.35)}
+.pin.on circle{fill:var(--coral)}
+.pin.on text{fill:#fff}
+#walkMask{stroke-dasharray:1;stroke-dashoffset:0}
+.js #walkMask{stroke-dashoffset:1;transition:stroke-dashoffset 3.4s ease-in-out}
+.js .map.in #walkMask{stroke-dashoffset:0}
+.spots{list-style:none;margin:0;padding:0}
+.spots button{width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:20px 8px;display:grid;grid-template-columns:44px 1fr;gap:4px;transition:background .3s}
+.spots button.on{background:rgba(251,248,240,.75)}
+.spots em{font:700 22px var(--serif);font-style:normal;color:var(--coral)}
+.spots strong{font:700 20px/1.6 var(--serif);letter-spacing:.08em;display:block}
+.spots small{display:inline-block;font-size:12px;letter-spacing:.1em;color:var(--moss);border:1px solid currentColor;border-radius:20px;padding:0 10px;margin:2px 0 6px}
+.spots span span{display:block;font-size:15px;color:var(--ink2);line-height:1.8}
+
+/* 交通 */
+#access{background:#f1dfc4}
+.route{list-style:none;margin:0 0 56px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
+.route::before{content:"";position:absolute;left:36px;right:calc(25% - 36px);top:35px;border-top:2px dashed var(--ink);opacity:.5}
+.route li{position:relative;padding-right:18px}
+.route .ico{width:72px;height:72px;border-radius:50%;background:var(--paper2);border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;margin-bottom:16px;position:relative}
+.route .ico svg{width:40px;height:40px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.route li:last-child .ico{background:var(--coral);border-color:var(--coral)}
+.route li:last-child svg{stroke:#fff}
+.route strong{display:block;font:700 20px/1.5 var(--serif);letter-spacing:.06em}
+.route span{font-size:14px;color:var(--ink2);display:block;line-height:1.7}
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.ways>div{padding:26px 24px 0 0}
+.ways h3{font-size:19px;letter-spacing:.1em;margin-bottom:8px}
+.ways p{font-size:15px;color:var(--ink2)}
+
+/* 常見問題 */
+#faq{background:#34465f;color:#f4efe4}
+#faq .head p{color:#c4cedb}
+#faq .when,#book .when{color:#f2b185}
+.faq-grid{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(20px,5vw,80px);align-items:start}
+.qa{border-bottom:1px solid rgba(244,239,228,.24)}
+.qa:first-child{border-top:1px solid rgba(244,239,228,.24)}
+.qa button{width:100%;min-height:68px;background:none;border:0;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 4px;font:700 18px/1.6 var(--serif);letter-spacing:.06em}
+.qa button i{flex:none;width:18px;height:18px;position:relative}
+.qa button i::before,.qa button i::after{content:"";position:absolute;left:0;top:8px;width:18px;height:2px;background:#f2b185;transition:transform .35s}
+.qa button i::after{transform:rotate(90deg)}
+.qa.open button i::after{transform:rotate(0)}
+.ans{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s ease}
+.ans>div{overflow:hidden;visibility:hidden;transition:visibility .45s}
+.ans p{padding:0 40px 22px 4px;color:#d5dde8;font-size:15.5px}
+.qa.open .ans{grid-template-rows:1fr}
+.qa.open .ans>div{visibility:visible}
+
+/* 訂房 */
+#book{background:var(--deep);color:#f4efe4;overflow:hidden}
+.night{position:absolute;left:0;right:0;top:0;height:520px;pointer-events:none}
+.night svg{width:100%;height:100%}
+#book .head p{color:#b9c8d4}
+.booking{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:24px;align-items:start;color:var(--ink)}
+.panel{background:var(--paper2);border-radius:6px;padding:clamp(14px,3vw,36px)}
+.step{font:700 18px/1.4 var(--serif);letter-spacing:.14em;margin:0 0 14px;padding:0;border:0}
+fieldset{border:0;margin:34px 0 0;padding:0;min-width:0}
+.dates{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.dates button{text-align:left;background:none;border:1px solid var(--line);border-radius:5px;padding:10px 14px;min-height:66px;line-height:1.5}
+.dates button small{display:block;font-size:12px;color:var(--ink2);letter-spacing:.2em}
+.dates button b{font:700 16px var(--serif);white-space:nowrap}
+.dates button.active{border-color:var(--coral);box-shadow:inset 0 0 0 1px var(--coral);background:#fdf0e6}
+.cal-head{display:flex;align-items:center;justify-content:space-between;margin:6px 0}
+.cal-head b{font:700 18px var(--serif);letter-spacing:.1em}
+.round{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:none;font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;flex:none;padding:0}
+.round:disabled{opacity:.28;cursor:default}
+.grid7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:3px;text-align:center}
+.dow{font-size:12px;color:var(--ink2);padding:6px 0}
+.day{height:50px;border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;font-variant-numeric:tabular-nums;border-radius:4px}
+.day small{font-size:10px;color:var(--coral);height:12px}
+.day:hover:not(:disabled){background:#eadfcb}
+.day:disabled{opacity:.3;cursor:default}
+.day.mid{background:#dcebe8;border-radius:0}
+.day.start,.day.end{background:var(--ink);color:#fff;opacity:1}
+.day.start small,.day.end small{color:#ffd2ba}
+.day.start:hover:not(:disabled),.day.end:hover:not(:disabled){background:var(--sea)}
+.hint{font-size:13px;color:var(--ink2);min-height:2em;margin-top:8px}
+.hint.warn{color:var(--coral);font-weight:700}
+.picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pick{position:relative;display:block}
+.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick span{display:block;border:1px solid var(--line);border-radius:5px;padding:10px 14px;line-height:1.6;pointer-events:none}
+.pick b{font:700 18px var(--serif);letter-spacing:.1em;display:block}
+.pick small{font-size:12.5px;color:var(--ink2)}
+.pick input:checked+span{border-color:var(--ink);background:var(--ink);color:#fff}
+.pick input:checked+span small{color:#cddbe0}
+.pick input:focus-visible+span{outline:3px solid #e8895c;outline-offset:2px}
+.guests{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.guests output{font:700 26px var(--serif);min-width:3em;text-align:center}
+.guests small{color:var(--ink2);font-size:13px}
+.name{width:100%;min-height:50px;border:1px solid var(--line);border-radius:5px;background:transparent;padding:0 14px;font-size:16px}
+.bill{position:sticky;top:84px;background:var(--paper2);border-radius:6px;padding:28px clamp(18px,2.4vw,32px)}
+.bill h3{letter-spacing:.2em;font-size:19px;padding-bottom:14px;border-bottom:2px dashed var(--line)}
+.lines{margin:14px 0;font-size:15px;min-height:150px}
+.lines div{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
+.lines span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.lines .off{color:var(--moss);font-weight:700}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:2px dashed var(--line);padding-top:16px;margin-bottom:18px}
+.total strong{font:700 clamp(32px,3.2vw,42px)/1.1 var(--serif);color:var(--coral);font-variant-numeric:tabular-nums}
+.bill .btn{width:100%;min-height:56px;font-size:17px}
+.fine{font-size:12.5px;color:var(--ink2);margin-top:12px;line-height:1.7}
+
+/* 確認視窗 */
+.overlay{position:fixed;inset:0;z-index:50;background:rgba(8,22,34,.72);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.overlay.show{opacity:1;visibility:visible}
+.card{width:100%;max-width:460px;max-height:100%;overflow:auto;background:var(--paper2);border-radius:8px;padding:30px clamp(20px,5vw,38px);transform:translateY(20px);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.show .card{transform:none}
+.card h3{font-size:28px;letter-spacing:.12em}
+.stamp{float:right;width:74px;height:74px;border:3px double var(--coral);color:var(--coral);border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 17px/1.2 var(--kai);text-align:center;transform:rotate(-12deg)}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;margin:24px 0;border-block:2px dashed var(--line);padding:18px 0;clear:both}
+.card dt{color:var(--ink2)}
+.card dd{margin:0;text-align:right;font-weight:700;overflow-wrap:anywhere}
+.card .btn{width:100%;background:var(--ink)}
+
+footer{background:var(--deep);color:#b9c8d4;padding:50px var(--pad) 60px;text-align:center;font-size:14px;border-top:1px solid rgba(244,239,228,.14)}
+footer b{display:block;font:700 24px var(--serif);letter-spacing:.3em;color:#f4efe4;margin-bottom:8px}
+footer a{display:inline-flex;align-items:center;min-height:44px;margin-top:14px}
+
+#finger{position:fixed;z-index:60;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(232,137,92,.45);border:2px solid #fff;box-shadow:0 2px 12px rgba(0,0,0,.35);pointer-events:none;opacity:0;transition:transform .65s cubic-bezier(.4,0,.2,1),opacity .3s,scale .18s}
+#finger.show{opacity:1}
+#finger.down{scale:.65}
+
+@media (max-width:980px){
+  .story,.meal,.near,.faq-grid,.booking,.room{grid-template-columns:minmax(0,1fr)}
+  .room:nth-child(even) .art{order:0}
+  .room{gap:28px}
+  .map,.bill{position:static}
+  .map svg{max-height:none;max-width:560px}
+  .ways{grid-template-columns:minmax(0,1fr)}
+  .route{grid-template-columns:minmax(0,1fr);gap:26px}
+  .route::before{left:35px;right:auto;top:36px;bottom:36px;border-top:0;border-left:2px dashed var(--ink)}
+  .route li{display:grid;grid-template-columns:72px 1fr;column-gap:18px;align-content:center;padding:0}
+  .route .ico{grid-row:span 2;margin:0}
+  .route strong{align-self:end}
+}
+@media (max-width:420px){
+  #book{padding-left:12px;padding-right:12px}
+  .dates button{padding:8px 10px}
+  .dates button b{font-size:14px}
+  .vrow{grid-template-columns:4.4em repeat(12,minmax(0,1fr));font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .roll,.twinkle,.sway,.shimmer,.steam,.cue::after{animation:none}
+  .steam{opacity:.6}
+}
+</style>
+</head>
+<body>
+
+<header id="bar">
+  <a class="brand" href="#top">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#163240"/><circle cx="20" cy="19" r="8" fill="#f3b07c"/><path d="M2 23q4.5-4 9 0t9 0 9 0 9 0V30Q32 39 20 39T2 29Z" fill="#2f7a86"/><path d="M5 29q4-3 8 0t8 0 8 0 7 0" stroke="#f4efe4" stroke-width="1.6" fill="none"/></svg>
+    聽浪小屋
+  </a>
+  <span class="clock" id="clock" aria-hidden="true"></span>
+  <a class="menu-cta" href="#book">訂房</a>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">選單</button>
+  <nav id="nav" aria-label="主選單">
+    <a href="#rooms">房間</a><a href="#breakfast">早餐</a><a href="#nearby">附近走走</a><a href="#access">怎麼來</a><a href="#faq">常見問題</a><a class="cta" href="#book">訂房</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <canvas id="seaCanvas" role="img" aria-label="插圖：清晨的太平洋，太陽從海面升起，岬角上有一間亮著燈的小屋"></canvas>
+  <div class="hero-title">
+    <h1>聽浪小屋</h1>
+    <p>台灣東部海邊・只有四間房</p>
+    <span class="seal" aria-hidden="true">聽<br>浪</span>
+  </div>
+  <div class="hero-foot">
+    <p>清晨被浪叫醒，<br>早餐是屋後現摘的菜。</p>
+    <div class="btns"><a class="btn" href="#book">挑日子、算房價</a><a class="btn ghost" href="#rooms">看四間房</a></div>
+  </div>
+  <div class="cue" aria-hidden="true">往下捲，過一天</div>
+</section>
+
+<section class="sec" id="story">
+  <div class="tide"></div>
+  <div class="wrap story">
+    <div>
+      <div class="when rv">寫給要來的人</div>
+      <h2 class="rv"><span class="nb">我們是兩個</span><span class="nb">退休的老師</span></h2>
+      <div class="letter rv">
+        <p>周老師教了三十一年國文，林老師教了二十八年自然。退休那年，我們把存款換成海邊的一棟老房子，修了兩年，留下四個房間。</p>
+        <p>房間不多，是因為早餐想自己煮、被單想自己曬，也想記得住每一位客人的名字。</p>
+        <p>這裡沒有什麼行程表。浪大的時候聽浪，浪小的時候，聽林老師講螃蟹。</p>
+        <p class="sign">周老師、林老師　敬上</p>
+      </div>
+    </div>
+    <div class="board rv" style="--d:.2s">
+      <h3 id="boardDate">今天的黑板</h3>
+      <dl>
+        <dt>值日生</dt><dd id="boardDuty">周老師</dd>
+        <dt>日出</dt><dd id="boardSun">約 06:00</dd>
+        <dt>早餐</dt><dd>07:30 到 09:30</dd>
+        <dt>菜園</dt><dd id="boardVeg">地瓜葉</dd>
+        <dt>叮嚀</dt><dd>浪大的日子，只在岸上看海。</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="rooms">
+  <div class="tide"></div>
+  <div class="wrap">
+    <div class="head">
+      <div class="when rv">四間房</div>
+      <h2 class="rv">每一扇窗，看的海不一樣</h2>
+      <p class="rv">房價以「整間、每晚」計算，含自家早餐。週五、週六晚上每晚加 NT$800，連住三晚以上全部打九折。</p>
+    </div>
+    <div id="roomList"></div>
+    <p class="note rv">四間房都沒有電視。有書架、熱水瓶、除濕機，還有一把手電筒。</p>
+  </div>
+</section>
+
+<section class="sec" id="breakfast">
+  <div class="tide"></div>
+  <div class="wrap">
+    <div class="head">
+      <div class="when rv">07:30　早餐</div>
+      <h2 class="rv"><span class="nb">菜園走到餐桌，</span><span class="nb">三十步</span></h2>
+      <p class="rv">林老師天亮就下田，周老師掌廚。菜單寫不準，因為要看今天什麼長得好。大致是這樣：</p>
+    </div>
+    <div class="meal">
+      <div class="table-art rv" id="tableArt"></div>
+      <ol class="menu rv" style="--d:.15s">
+        <li><div><strong>地瓜稀飯</strong><span>自己種的黃肉地瓜，米是隔壁阿伯的。</span></div></li>
+        <li><div><strong>清炒當季青菜</strong><span>早上六點還長在土裡。</span></div></li>
+        <li><div><strong>菜脯蛋</strong><span>蘿蔔冬天收、屋頂曬，一曬就是一整週。</span></div></li>
+        <li><div><strong>醃小黃瓜</strong><span>周老師的祖傳比例，問了也只說「差不多」。</span></div></li>
+        <li><div><strong>現磨豆漿</strong><span>無糖，糖罐自己來。</span></div></li>
+        <li><div><strong>一碟小番茄或水果</strong><span>有什麼切什麼。吃素請前一天說。</span></div></li>
+      </ol>
+    </div>
+    <div class="veg rv" id="veg">
+      <h3>菜園年曆</h3>
+      <p>綠色是採收的月份，紅色是這個月。颱風過後請多包涵。</p>
+      <div id="vegRows"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="nearby">
+  <div class="tide"></div>
+  <div class="wrap">
+    <div class="head">
+      <div class="when rv">10:00　出門走走</div>
+      <h2 class="rv"><span class="nb">走得到的地方，</span><span class="nb">就夠玩一天</span></h2>
+      <p class="rv">點右邊或下方的地點，地圖上會指給你看。時間都從小屋門口算起。</p>
+    </div>
+    <div class="near">
+      <div class="map rv" id="map"></div>
+      <ul class="spots" id="spots"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="access">
+  <div class="tide"></div>
+  <div class="wrap">
+    <div class="head">
+      <div class="when rv">15:00　入住</div>
+      <h2 class="rv">怎麼來</h2>
+      <p class="rv">在台灣東部的海岸公路旁，左邊是山，右邊是太平洋。從台北出發，大約半天。</p>
+    </div>
+    <ol class="route">
+      <li class="rv">
+        <div class="ico"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34V10h12v24M20 34V18h12v16M4 34h32M12 15h4M12 21h4M12 27h4M25 23h3M25 28h3"/></svg></div>
+        <strong>台北出發</strong><span>搭東部幹線火車，約 3 小時</span>
+      </li>
+      <li class="rv" style="--d:.15s">
+        <div class="ico"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="10" y="5" width="20" height="26" rx="5"/><path d="M10 19h20M15 25h.1M25 25h.1M15 31l-4 6M25 31l4 6M13 35h14"/></svg></div>
+        <strong>東部大站下車</strong><span>站前轉海線公車，約 40 分鐘</span>
+      </li>
+      <li class="rv" style="--d:.3s">
+        <div class="ico"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="9" width="30" height="21" rx="4"/><path d="M5 20h30M15 9v11M25 9v11"/><circle cx="12" cy="31" r="3"/><circle cx="28" cy="31" r="3"/></svg></div>
+        <strong>「聽浪口」站</strong><span>沿著藍色欄杆往海邊走 6 分鐘</span>
+      </li>
+      <li class="rv" style="--d:.45s">
+        <div class="ico"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 20 20 7l15 13M9 18v16h22V18M17 34v-9h6v9"/></svg></div>
+        <strong>聽浪小屋</strong><span>白牆紅瓦，門口有一塊黑板</span>
+      </li>
+    </ol>
+    <div class="ways">
+      <div class="rv"><h3>自己開車</h3><p>走台 11 線海岸公路，看到藍色欄杆轉向海側。屋前可停 4 台車，一房一位。</p></div>
+      <div class="rv" style="--d:.1s"><h3>老師去接</h3><p>前一天先說，周老師開小貨車到大站接人。單趟 NT$300，最多 4 人。</p></div>
+      <div class="rv" style="--d:.2s"><h3>最後一班車</h3><p>海線公車班次少，傍晚 6 點後就很難搭到。趕不上請直接聯絡我們。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="tide"></div>
+  <div class="wrap faq-grid">
+    <div class="head">
+      <div class="when rv">18:30　天黑以前</div>
+      <h2 class="rv">常見問題</h2>
+      <p class="rv">大家最常問的幾件事。其他的，吃早餐時慢慢聊。</p>
+    </div>
+    <div class="rv" id="faqList"></div>
+  </div>
+</section>
+
+<section class="sec" id="book">
+  <div class="tide"></div>
+  <div class="night" id="night" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="head">
+      <div class="when rv">21:00　訂房</div>
+      <h2 class="rv">挑一個看得到海的晚上</h2>
+      <p class="rv">選好日期、房間和人數，總價馬上算給你看。</p>
+    </div>
+    <form class="booking" id="form" novalidate>
+      <div class="panel">
+        <div class="step">一、哪幾天</div>
+        <div class="dates">
+          <button type="button" id="fIn"><small>入住</small><b id="tIn">請選日期</b></button>
+          <button type="button" id="fOut"><small>退房</small><b id="tOut">請選日期</b></button>
+        </div>
+        <div id="calendar">
+          <div class="cal-head">
+            <button type="button" class="round" id="prev" aria-label="上個月">‹</button>
+            <b id="monthTitle" aria-live="polite"></b>
+            <button type="button" class="round" id="next" aria-label="下個月">›</button>
+          </div>
+          <div class="grid7" id="days"></div>
+        </div>
+        <p class="hint" id="hint" aria-live="polite"></p>
+
+        <fieldset>
+          <legend class="step">二、哪一間</legend>
+          <div class="picks" id="picks"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend class="step">三、幾個人</legend>
+          <div class="guests">
+            <button type="button" class="round" id="minus" aria-label="減少一人">−</button>
+            <output id="guests" aria-live="polite">2 人</output>
+            <button type="button" class="round" id="plus" aria-label="增加一人">＋</button>
+            <small id="capNote"></small>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend class="step">四、怎麼稱呼（可不填）</legend>
+          <input class="name" id="guestName" type="text" maxlength="20" autocomplete="off" placeholder="例如：王小姐" aria-label="您的稱呼">
+        </fieldset>
+      </div>
+
+      <div class="bill">
+        <h3>住宿試算</h3>
+        <div class="lines" id="lines" aria-live="polite"></div>
+        <div class="total"><span>總價</span><strong id="total">—</strong></div>
+        <button class="btn" type="submit" id="submit">送出</button>
+        <p class="fine">週五、週六晚上每晚加 NT$800；住 3 晚以上，房價合計打九折。本站為示範網站，送出只顯示確認內容，不會傳送任何資料。</p>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer id="foot">
+  <b>聽浪小屋</b>
+  台灣東部海邊・四間房・兩位老師<br>
+  本網站為虛構民宿的示範作品，房況、價格與地點皆非真實。<br>
+  <a href="#top">回到最上面</a>
+</footer>
+
+<div class="overlay" id="overlay">
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="cardTitle">
+    <span class="stamp" aria-hidden="true">示範<br>確認</span>
+    <h3 id="cardTitle">訂房內容確認</h3>
+    <p id="cardHello"></p>
+    <dl id="cardList"></dl>
+    <p class="fine">這是示範畫面，資料沒有送出，也沒有保留房間。</p>
+    <p style="margin-top:16px"><button type="button" class="btn" id="close">好，我知道了</button></p>
+  </div>
+</div>
+<div id="finger" aria-hidden="true"></div>
+
+<script>
+(() => {
+'use strict';
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const root = document.documentElement;
+const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const money = n => 'NT$' + n.toLocaleString('en-US');
+const WEEK = '日一二三四五六';
+const today = new Date(); today.setHours(0,0,0,0);
+const month = today.getMonth() + 1;
+
+/* 紙張顆粒 */
+(() => {
+  const c = document.createElement('canvas'); c.width = c.height = 180;
+  const g = c.getContext('2d');
+  for (let i = 0; i < 5200; i++) {
+    g.fillStyle = i % 2 ? 'rgba(60,45,30,.07)' : 'rgba(255,255,255,.09)';
+    g.fillRect(Math.random()*180, Math.random()*180, 1, 1);
+  }
+  root.style.setProperty('--grain', `url(${c.toDataURL()})`);
+})();
+
+/* ───── 菜園與黑板 ───── */
+const VEG = [
+  ['地瓜葉',[1,2,3,4,5,6,7,8,9,10,11,12]],
+  ['高麗菜',[12,1,2,3]],
+  ['小番茄',[12,1,2,3,4]],
+  ['小白菜',[10,11,12,1,2,3,4]],
+  ['秋葵',[5,6,7,8,9]],
+  ['絲瓜',[5,6,7,8,9,10]],
+  ['地瓜',[7,8,9,10,11,12]]
+];
+const SUNRISE = [395,380,355,325,305,300,310,325,340,350,365,385];
+const hhmm = m => String(Math.floor(m/60)).padStart(2,'0') + ':' + String(Math.floor(m%60)).padStart(2,'0');
+$('#boardDate').textContent = `${month} 月 ${today.getDate()} 日　星期${WEEK[today.getDay()]}`;
+$('#boardDuty').textContent = today.getDate() % 2 ? '周老師' : '林老師';
+$('#boardSun').textContent = '約 ' + hhmm(SUNRISE[month-1]);
+$('#boardVeg').textContent = VEG.filter(v => v[1].includes(month)).slice(0,3).map(v => v[0]).join('、');
+const months12 = Array.from({length:12}, (_,i) => i+1);
+$('#vegRows').innerHTML =
+  '<div class="vrow"><b></b>' + months12.map(m => `<span class="${m===month?'now':''}">${m}</span>`).join('') + '</div>' +
+  VEG.map((v,r) => `<div class="vrow"><b>${v[0]}</b>` + months12.map(m =>
+    `<i class="${v[1].includes(m)?'on':''} ${m===month?'now':''}" style="--d:${(r*.06+m*.04).toFixed(2)}s" ${v[1].includes(m)?`title="${m} 月採收"`:''}></i>`).join('') + '</div>').join('');
+
+/* ───── 房間插圖 ───── */
+function wavePath(y, amp, period, bottom) {
+  let d = `M${-period*2} ${y}`;
+  for (let x = -period*2; x < 720 + period; x += period) d += `q${period/4} ${-amp} ${period/2} 0t${period/2} 0`;
+  return d + `V${bottom}H${-period*2}Z`;
+}
+const wave = (y,amp,per,fill,sec,bottom=640,extra='') =>
+  `<path class="roll" style="--p:${-per}px;--s:${sec}s" d="${wavePath(y,amp,per,bottom)}" fill="${fill}" ${extra}/>`;
+const grad = (id, stops) => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">${stops.map((s,i)=>`<stop offset="${s[0]}" stop-color="${s[1]}"/>`).join('')}</linearGradient>`;
+function glints(cx, y0, rows, color, gap) {
+  let s = '';
+  for (let i = 0; i < rows; i++) {
+    const w = 26 + i*11, x = cx - w/2 + Math.sin(i*2.3)*(6+i*3);
+    s += `<rect class="shimmer" style="--s:${(1.4+(i%4)*.45).toFixed(2)}s" x="${x}" y="${y0+i*gap}" width="${w}" height="${3+i*.25}" rx="2" fill="${color}"/>`;
+  }
+  return s;
+}
+
+function sceneDawn() {
+  const arch = 'M80 500V250C80 128 178 48 300 48S520 128 520 250V500Z';
+  return `<defs>${grad('a-sky',[[0,'#8fb1c4'],[.55,'#f1d3b4'],[1,'#f29a6c']])}${grad('a-sea',[[0,'#8aa9a8'],[1,'#1d4c60']])}<clipPath id="a-clip"><path d="${arch}"/></clipPath></defs>
+  <rect width="600" height="600" fill="#e6d3b8"/>
+  <path d="M520 250 600 330V600H380L520 500Z" fill="#f2e3c6" opacity=".7"/>
+  <g clip-path="url(#a-clip)">
+    <rect x="60" y="30" width="480" height="320" fill="url(#a-sky)"/>
+    <g data-depth="90"><circle cx="300" cy="300" r="92" fill="#ffd9a0" opacity=".4"/><circle cx="300" cy="300" r="60" fill="#fbe0a8"/></g>
+    <path d="M60 150h150M120 172h190M330 116h170M380 138h90" stroke="#fdf1df" stroke-width="7" stroke-linecap="round" opacity=".6"/>
+    <rect x="60" y="328" width="480" height="200" fill="url(#a-sea)"/>
+    <path d="M392 328q30-26 52-22t44 22Z" fill="#547780"/>
+    ${glints(300,340,11,'#ffd4a0',14)}
+    ${wave(430,9,100,'#245a6c',7,520,'opacity=".8"')}
+    ${wave(466,11,140,'#1b475b',9,520)}
+  </g>
+  <path d="${arch}" fill="none" stroke="#8c6144" stroke-width="16"/>
+  <path d="M300 48V500M80 262H520" stroke="#8c6144" stroke-width="7" fill="none"/>
+  <path class="sway" d="M58 40C130 60 150 150 118 270C96 360 132 430 108 500L58 500Z" fill="#fbf6ea" opacity=".86"/>
+  <path d="M58 40h484" stroke="#5c402d" stroke-width="7" stroke-linecap="round"/>
+  <rect x="56" y="500" width="488" height="18" fill="#a5785a"/>
+  <path d="M0 540Q150 522 300 540T600 536V600H0Z" fill="#f8f3e8"/>
+  <rect x="62" y="514" width="148" height="52" rx="24" fill="#fffdf6"/><rect x="220" y="520" width="132" height="46" rx="22" fill="#efe6d4"/>
+  <path d="M250 556Q400 532 600 548V600H236Z" fill="#c9694a"/>
+  <path d="M270 572Q420 552 600 566M262 590Q420 572 600 586" stroke="#f0c2a4" stroke-width="5" fill="none"/>`;
+}
+
+function sceneTide() {
+  let planks = '';
+  for (let i = -6; i <= 6; i++) planks += `<path d="M${300+i*36} 420L${300+i*70} 500"/>`;
+  let stones = '';
+  for (let i = 0; i < 26; i++) stones += `<ellipse cx="${56+i*20}" cy="${398+Math.sin(i*4.1)*7}" rx="${11+(i*7)%9}" ry="${7+(i*3)%5}" fill="${['#3d4b50','#59676a','#2f3b41','#778286'][i%4]}"/>`;
+  return `<defs>${grad('b-sky',[[0,'#a9cbd6'],[1,'#eef0e2']])}${grad('b-sea',[[0,'#4d93a0'],[1,'#1e6072']])}<clipPath id="b-clip"><rect x="44" y="92" width="512" height="408"/></clipPath></defs>
+  <rect width="600" height="600" fill="#c9dad6"/>
+  <g clip-path="url(#b-clip)">
+    <rect x="44" y="92" width="512" height="160" fill="url(#b-sky)"/>
+    <g data-depth="30"><path d="M90 170q14-26 42-18q18-30 52-12q34-6 36 30Z" fill="#fdfaf1"/><path d="M370 140q12-20 34-12q20-22 44-6q28-2 30 18Z" fill="#fdfaf1"/></g>
+    <rect x="44" y="232" width="512" height="200" fill="url(#b-sea)"/>
+    <path d="M70 250h60M200 262h90M390 246h70M470 270h60M110 280h50" stroke="#bfe0dd" stroke-width="3" stroke-linecap="round"/>
+    ${wave(292,14,120,'#3a8290',8,430)}
+    ${wave(322,20,160,'#dcefea',5.5,430)}
+    ${wave(329,19,160,'#2d7483',5.5,430)}
+    ${wave(362,16,110,'#e9f4ee',4.5,430)}
+    ${wave(369,15,110,'#4f97a0',4.5,430)}
+    ${stones}
+    <rect x="44" y="414" width="512" height="90" fill="#b98a62"/>
+    <g stroke="#8d6242" stroke-width="2.5">${planks}</g>
+    <path d="M44 414H556" stroke="#8d6242" stroke-width="5"/>
+    <g stroke="#5e3d2a" stroke-width="7" fill="none" stroke-linecap="round"><path d="M116 368 164 452H232M176 410 130 480M214 452 228 480"/></g>
+    <path d="M122 372 164 446H222" stroke="#e9b44c" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="270" cy="470" rx="30" ry="9" fill="#7b5439"/><path d="M258 446h24l-3 22h-18Z" fill="#f7f2e6"/>
+    <path class="steam" d="M270 438q-10-10 0-20t0-20" stroke="#fff" stroke-width="3" fill="none"/>
+  </g>
+  <rect x="44" y="92" width="512" height="408" fill="none" stroke="#4d3a2e" stroke-width="16"/>
+  <path d="M430 92V500M472 92V500" stroke="#4d3a2e" stroke-width="9"/>
+  <rect x="434" y="96" width="34" height="400" fill="#fff" opacity=".18"/>
+  <rect y="508" width="600" height="92" fill="#c8c08f"/>
+  <path d="M0 508H600M200 508 170 600M400 508 430 600" stroke="#6d7350" stroke-width="7" fill="none"/>
+  <rect x="380" y="530" width="120" height="30" rx="14" fill="#2f6571"/><rect x="392" y="522" width="96" height="14" rx="7" fill="#f4efe4"/>`;
+}
+
+function sceneGinger() {
+  let rows = '';
+  [[350,7,26],[385,10,42],[432,15,62]].forEach(([y,r,gap],k) => {
+    rows += `<path d="M80 ${y+r}H520" stroke="#8a5c40" stroke-width="${r*1.1}"/>`;
+    for (let x = 116 + k*9; x < 510; x += gap) rows += `<g transform="translate(${x} ${y})"><circle r="${r}" fill="${k%2?'#8fae5a':'#6f9350'}"/><circle cy="${-r*.35}" r="${r*.55}" fill="#b7cd7c"/></g>`;
+  });
+  let trellis = '';
+  for (let x = 360; x <= 480; x += 30) trellis += `<path d="M${x} 340 ${x+8} 220" stroke="#b08d57" stroke-width="4"/>`;
+  for (let i = 0; i < 24; i++) trellis += `<ellipse cx="${356+(i*37)%134}" cy="${232+(i*23)%78}" rx="10" ry="6" fill="${i%5?'#5f8745':'#f2d25c'}" transform="rotate(${i*47} ${356+(i*37)%134} ${232+(i*23)%78})"/>`;
+  const leaf = (x,y,len,rot,c) => `<g transform="translate(${x} ${y}) rotate(${rot})"><path d="M0 0C${len*.3} ${-len*.2} ${len*.75} ${-len*.14} ${len} 0C${len*.7} ${len*.18} ${len*.3} ${len*.18} 0 0Z" fill="${c}"/><path d="M0 0H${len*.88}" stroke="#cfe0a0" stroke-width="1.5"/></g>`;
+  let buds = '';
+  for (let i = 0; i < 11; i++) {
+    const x = 196 + Math.sin(i*.55)*14 + (i%2?17:-15) + i*3, y = 120 + i*19, s = 1 - i*.035;
+    buds += `<g transform="translate(${x} ${y}) scale(${s}) rotate(${i%2?-25:25})"><path d="M0-15C14-6 13 14 0 19C-13 14-14-6 0-15Z" fill="#fdf6ee"/><circle cy="14" r="6" fill="#e27d8d"/>${i<5?'<path d="M-6 16q6 16 14 2Z" fill="#f2c14e"/>':''}</g>`;
+  }
+  return `<defs>${grad('c-sky',[[0,'#b8d6d8'],[1,'#f6efd8']])}<clipPath id="c-clip"><rect x="100" y="76" width="400" height="400"/></clipPath></defs>
+  <rect width="600" height="600" fill="#e9cfc0"/>
+  <g clip-path="url(#c-clip)">
+    <rect x="100" y="76" width="400" height="200" fill="url(#c-sky)"/>
+    <g data-depth="24"><circle cx="420" cy="140" r="30" fill="#fbe3a2"/></g>
+    <rect x="100" y="246" width="400" height="44" fill="#3f8290"/>
+    <path d="M120 262h50M260 256h40M430 270h46" stroke="#cbe6e2" stroke-width="3" stroke-linecap="round"/>
+    <path d="M100 290Q300 268 500 290V480H100Z" fill="#b98a60"/>
+    <path d="M100 292Q190 270 260 290T500 288V316H100Z" fill="#7f9f5b"/>
+    ${trellis}${rows}
+  </g>
+  <rect x="100" y="76" width="400" height="400" fill="none" stroke="#fbf7ee" stroke-width="18"/>
+  <path d="M300 76V476M100 250H500" stroke="#fbf7ee" stroke-width="9" fill="none"/>
+  <rect x="88" y="64" width="424" height="424" fill="none" stroke="#9a6d55" stroke-width="6"/>
+  <g class="sway">
+    ${leaf(20,40,270,20,'#3f6a3c')}${leaf(30,30,230,52,'#557f42')}${leaf(10,80,190,76,'#3f6a3c')}${leaf(60,20,250,-4,'#6a9149')}
+    <path d="M70 46Q176 50 198 118T226 320" stroke="#7a8f4a" stroke-width="5" fill="none"/>
+    ${buds}
+  </g>
+  <rect y="504" width="600" height="96" fill="#8a5d43"/><rect y="504" width="600" height="12" fill="#a87a59"/>
+  <path d="M300 532 372 522 444 536 450 582 376 570 306 580Z" fill="#fbf7ea"/>
+  <path d="M376 524V570M318 544l44-4M318 556l44-4M392 540l40 6M392 554l40 6" stroke="#9aa9a6" stroke-width="2.5"/>
+  <path d="M96 520h72l-10 52h-52Z" fill="#2f6571"/><path d="M132 520q-40-50-30-66q28 14 30 66q4-60 34-70q10 34-34 70" fill="#6a9149"/>`;
+}
+
+function sceneMoon() {
+  const gable = 'M300 44 548 268V452H52V268Z';
+  let stars = '';
+  for (let i = 0; i < 60; i++) stars += `<circle class="twinkle" style="--s:${(1.2+(i%7)*.4).toFixed(1)}s" cx="${60+(i*137.5)%480}" cy="${50+(i*61.8)%240}" r="${i%9?1.4:2.6}" fill="#fff6da"/>`;
+  return `<defs>${grad('d-sky',[[0,'#0d1f3c'],[1,'#3b5a7c']])}${grad('d-sea',[[0,'#274a66'],[1,'#0a1b2e']])}<clipPath id="d-clip"><path d="${gable}"/></clipPath>
+  <radialGradient id="d-lamp"><stop offset="0" stop-color="#ffd48a" stop-opacity=".75"/><stop offset="1" stop-color="#ffd48a" stop-opacity="0"/></radialGradient></defs>
+  <rect width="600" height="600" fill="#4a4152"/>
+  <path d="M0 0H300L0 270ZM600 0H300L600 270Z" fill="#3a3244"/>
+  <g clip-path="url(#d-clip)">
+    <rect x="50" y="40" width="500" height="290" fill="url(#d-sky)"/>
+    ${stars}
+    <g data-depth="70"><circle cx="370" cy="178" r="68" fill="#fdf1c8" opacity=".13"/><circle cx="370" cy="178" r="38" fill="#fdf1c8"/><circle cx="358" cy="168" r="8" fill="#eadfae"/><circle cx="382" cy="190" r="5" fill="#eadfae"/></g>
+    <rect x="50" y="308" width="500" height="160" fill="url(#d-sea)"/>
+    ${glints(370,316,10,'#f8eab5',13)}
+    ${wave(404,7,100,'#142c46',9,460,'opacity=".75"')}
+    ${wave(432,9,150,'#0c1e33',11,460)}
+  </g>
+  <path d="${gable}" fill="none" stroke="#b08260" stroke-width="15"/>
+  <path d="M300 44V452M52 268H548" stroke="#b08260" stroke-width="7"/>
+  <path d="M-10 260 300-18 610 260" stroke="#8a5f45" stroke-width="26" fill="none"/>
+  <rect y="482" width="600" height="118" fill="#80604c"/>
+  <path d="M0 512H600M0 546H600M0 580H600" stroke="#6a4d3d" stroke-width="3"/>
+  <rect x="34" y="506" width="208" height="70" rx="14" fill="#e8e0cf"/><rect x="44" y="498" width="64" height="30" rx="14" fill="#fffaf0"/><rect x="112" y="506" width="130" height="70" rx="14" fill="#5d7f98"/>
+  <rect x="268" y="506" width="208" height="70" rx="14" fill="#e8e0cf"/><rect x="278" y="498" width="64" height="30" rx="14" fill="#fffaf0"/><rect x="346" y="506" width="130" height="70" rx="14" fill="#c57a5c"/>
+  <circle cx="530" cy="490" r="100" fill="url(#d-lamp)"/>
+  <path d="M510 462h40l12 36h-64Z" fill="#ffe2a8"/><path d="M530 498v36M512 536h36" stroke="#3a2c25" stroke-width="6" stroke-linecap="round"/>`;
+}
+
+const ROOMS = [
+  { name:'初光', price:3200, cap:2, view:'東向拱窗', art:sceneDawn, meta:'二樓・雙人床・約 8 坪',
+    text:'床頭正對海平線。想看日出不必起身，把窗簾拉開就好；想賴床，也記得睡前拉上。',
+    list:[['窗','整面東向拱窗，太陽從正中央出來'],['床','雙人床，被單用海風曬乾'],['浴','獨立衛浴，乾濕分離']],
+    alt:'插圖：拱形窗外是日出的海面，窗邊有白色窗簾與床鋪' },
+  { name:'潮聲', price:2800, cap:2, view:'臨海木平台', art:sceneTide, meta:'一樓・和室通鋪・約 7 坪',
+    text:'離浪最近的一間。拉門一推就是木平台，礫石被浪捲動的聲音，整晚都聽得到。',
+    list:[['門','落地拉門通往私人木平台'],['席','榻榻米地板，鋪兩床墊被'],['椅','一張躺椅、一壺熱茶']],
+    alt:'插圖：拉門外是一波波的海浪、礫石灘與木平台上的躺椅' },
+  { name:'月桃', price:3400, cap:3, view:'菜園與遠海', art:sceneGinger, meta:'一樓・雙人床＋單人床・約 10 坪',
+    text:'窗外是林老師的菜園，再過去才是海。春末月桃開花，整個房間都是淡淡的香。',
+    list:[['窗','看得到菜園、瓜棚與一線藍海'],['床','一大一小，適合帶孩子'],['桌','周老師寫教案用過的老書桌']],
+    alt:'插圖：方窗外是菜園與遠方的海，窗前垂著一串月桃花' },
+  { name:'月光海', price:4600, cap:4, view:'閣樓山形窗', art:sceneMoon, meta:'閣樓・兩張雙人墊・約 13 坪',
+    text:'屋頂下的大房間。滿月前後，海面會鋪出一條銀色的路，一直鋪到窗下。',
+    list:[['窗','山形大窗，看月亮從海上升起'],['床','兩張雙人床墊，一家人躺得開'],['梯','木樓梯較陡，長輩請住一樓']],
+    alt:'插圖：閣樓山形窗外是星空、月亮與月光灑落的海面' }
+];
+
+$('#roomList').innerHTML = ROOMS.map((r,i) => `
+  <article class="room">
+    <div class="art rv">
+      <svg viewBox="0 0 600 600" role="img" aria-label="${r.alt}">${r.art()}</svg>
+      <span class="tag">${r.view}</span>
+    </div>
+    <div class="rv" style="--d:.15s">
+      <h3>${r.name}</h3>
+      <p class="meta">${r.meta}・最多 ${r.cap} 人</p>
+      <p>${r.text}</p>
+      <ul>${r.list.map(l => `<li><b>${l[0]}</b><span>${l[1]}</span></li>`).join('')}</ul>
+      <div class="price">
+        <div><strong>${money(r.price)}</strong><small>平日每晚・週五六 ${money(r.price+800)}</small></div>
+        <a class="btn" href="#book" data-room="${i}">訂「${r.name}」</a>
+      </div>
+    </div>
+  </article>`).join('');
+
+/* ───── 早餐桌 ───── */
+(() => {
+  const plate = (x,y,r,rim,inner,body) => `<g transform="translate(${x} ${y})"><ellipse cx="7" cy="12" rx="${r}" ry="${r}" fill="#3b2415" opacity=".22"/><circle r="${r}" fill="${rim}"/><circle r="${r*.8}" fill="${inner}"/>${body}</g>`;
+  const dish = (d,inner) => `<g class="dish" style="--d:${d}s">${inner}</g>`;
+  const tag = (x,y,n) => `<g transform="translate(${x} ${y})"><circle r="17" fill="#163240"/><text y="1" text-anchor="middle" dominant-baseline="central" fill="#fbf8f0" font-size="19" font-family="serif">${n}</text></g>`;
+  let porridge = '', greens = '', egg = '', cuke = '', fruit = '', grain = '';
+  for (let i=0;i<46;i++){const a=i*2.4,d=Math.sqrt(i)*11;porridge+=`<ellipse cx="${Math.cos(a)*d}" cy="${Math.sin(a)*d}" rx="6" ry="3" fill="#fffdf4" transform="rotate(${i*31} ${Math.cos(a)*d} ${Math.sin(a)*d})"/>`;}
+  [[-32,-14],[18,-34],[30,22],[-14,32],[2,-2]].forEach((p,i)=>porridge+=`<rect x="${p[0]-13}" y="${p[1]-11}" width="27" height="23" rx="8" fill="${i%2?'#eea23c':'#f4b64c'}" transform="rotate(${i*29} ${p[0]} ${p[1]})"/>`);
+  for (let i=0;i<20;i++){const a=i*2.4,d=Math.sqrt(i)*13;greens+=`<g transform="translate(${Math.cos(a)*d} ${Math.sin(a)*d}) rotate(${i*67})"><path d="M-24 0Q-4-18 24 0Q-4 18-24 0Z" fill="${['#4f7a38','#699446','#3f662f'][i%3]}"/><path d="M-24 0H14" stroke="#b9d18a" stroke-width="2"/></g>`;}
+  for (let i=0;i<24;i++){const a=i*2.4,d=Math.sqrt(i)*11;egg+=`<circle cx="${Math.cos(a)*d}" cy="${Math.sin(a)*d}" r="${3+i%3}" fill="${i%4?'#b4742c':'#5d8a3c'}"/>`;}
+  [[-22,-14],[14,-20],[-6,8],[24,14],[-26,22],[4,30]].forEach(p=>cuke+=`<g transform="translate(${p[0]} ${p[1]})"><circle r="17" fill="#557f3c"/><circle r="13" fill="#d7e8ac"/><circle cx="-4" cy="-2" r="2" fill="#f5f6da"/><circle cx="4" cy="-2" r="2" fill="#f5f6da"/><circle cy="5" r="2" fill="#f5f6da"/></g>`);
+  [[-18,-10],[16,-16],[2,14],[-24,20],[27,15]].forEach(p=>fruit+=`<g transform="translate(${p[0]} ${p[1]})"><circle r="16" fill="#cf4a32"/><circle cx="-5" cy="-6" r="4" fill="#f6a58c"/><path d="M0-6-7-13M0-6 7-13M0-6V-17" stroke="#4f7a38" stroke-width="3"/></g>`);
+  for (let y=40;y<620;y+=34) grain+=`<path d="M0 ${y}q160-${14+y%23} 320 0t320 ${y%11-5}" fill="none" stroke="#9c6c46" stroke-width="2" opacity=".55"/>`;
+  $('#tableArt').innerHTML = `<svg viewBox="0 0 640 620" role="img" aria-label="插圖：從上方看的早餐桌，有地瓜稀飯、青菜、菜脯蛋、醃小黃瓜、豆漿和小番茄">
+    <defs><clipPath id="t-clip"><rect x="10" y="10" width="620" height="600" rx="300"/></clipPath></defs>
+    <g clip-path="url(#t-clip)"><rect width="640" height="620" fill="#b7855b"/>${grain}
+    <rect x="66" y="92" width="508" height="436" rx="18" fill="#33606a" transform="rotate(-3 320 310)"/>
+    <rect x="80" y="106" width="480" height="408" rx="12" fill="none" stroke="#a9c8c6" stroke-width="2" stroke-dasharray="9 7" transform="rotate(-3 320 310)"/></g>
+    ${dish(.1, plate(232,310,112,'#f7f2e4','#f3ecd4',porridge)+tag(146,236,1))}
+    ${dish(.25, plate(430,208,88,'#2b4650','#e9e2cf',greens)+tag(500,148,2))}
+    ${dish(.4, plate(440,398,80,'#f7f2e4','#ece4cf','<circle r="56" fill="#f1c24b"/>'+egg)+tag(512,448,3))}
+    ${dish(.55, plate(266,154,58,'#e3d6bd','#f4eee0',cuke)+tag(212,112,4))}
+    ${dish(.7, plate(294,470,50,'#8d5b45','#f6efdc','<path d="M-22-6q22-14 44 0" stroke="#fffdf5" stroke-width="5" fill="none"/>')+tag(232,500,5))}
+    ${dish(.85, plate(136,418,54,'#f7f2e4','#dfe9e4',fruit)+tag(86,378,6))}
+    ${dish(1, '<path d="M536 250 592 508M552 246 608 500" stroke="#6b3f2a" stroke-width="8" stroke-linecap="round"/><path d="M84 270Q30 190 88 112Q126 190 84 270Z" fill="#5d8a45"/><path d="M84 270 89 130" stroke="#cfe0a0" stroke-width="2"/>')}
+    <g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round">
+      <path class="steam" d="M206 300q-18-22 0-42t0-42"/><path class="steam" style="animation-delay:1.2s" d="M244 310q18-22 0-42t0-42"/><path class="steam" style="animation-delay:2.3s" d="M274 290q-14-18 0-34t0-34"/>
+    </g></svg>`;
+})();
+
+/* ───── 附近地圖 ───── */
+const SPOTS = [
+  { n:'門前礫石灘', t:'步行 3 分鐘', d:'黑色的圓石被浪推著走，聲音像倒彈珠。石頭看看就好，請留在海邊。', x:372, y:322 },
+  { n:'潮間帶小教室', t:'步行 10 分鐘', d:'退潮時林老師會帶路，認螃蟹、海膽和藤壺。時間看當天潮汐。', x:405, y:460 },
+  { n:'老漁港', t:'騎車 12 分鐘', d:'下午三點船進港。買得到什麼看海的心情，旁邊麵攤的魚丸湯很穩。', x:312, y:600 },
+  { n:'稻田小路', t:'屋裡借腳踏車', d:'山腳下的田埂路，一邊是稻浪一邊是海。夏天收割前最好看。', x:196, y:400 },
+  { n:'山腳瀑布步道', t:'開車 15 分鐘', d:'來回約一小時，溪邊石頭滑，請穿包鞋。雨後不建議前往。', x:110, y:214 },
+  { n:'岬角觀景台', t:'步行 18 分鐘', d:'清晨看日出、晚上看星星。回程沒有路燈，手電筒記得帶。', x:452, y:132 }
+];
+(() => {
+  let hills = '', ripples = '', paddies = '';
+  [[40,90,80],[110,120,100],[30,230,110],[90,330,70],[36,450,100],[104,560,84],[40,660,90],[170,110,64]].forEach(([x,y,s],i) =>
+    hills += `<path d="M${x-s*.8} ${y+s*.4}Q${x-s*.2} ${y-s*.2} ${x} ${y-s*.55}Q${x+s*.3} ${y} ${x+s*.8} ${y+s*.4}Z" fill="${i%2?'#7fa07a':'#96b28a'}"/><path d="M${x} ${y-s*.55}L${x+s*.12} ${y}L${x+s*.02} ${y+s*.3}" stroke="#557657" stroke-width="3" fill="none"/>`);
+  for (let i=0;i<34;i++){const x=470+(i*71)%140,y=30+(i*97)%640;ripples+=`<path d="M${x} ${y}q9-8 18 0t18 0"/>`;}
+  for (let r=0;r<4;r++) for (let c=0;c<3;c++) paddies+=`<rect x="${164+c*38-r*5}" y="${420+r*30}" width="33" height="25" rx="4" fill="${(r+c)%2?'#c9cf7c':'#b3c56e'}"/>`;
+  const coast = 'M520 0C470 60 520 100 486 140C440 180 380 230 398 300C415 370 468 420 432 480C400 530 372 560 372 610C372 650 410 680 420 700';
+  const walk = 'M330 290Q362 292 372 322Q430 390 405 460Q380 540 312 600Q190 540 196 400Q130 320 110 214Q300 60 452 132';
+  $('#map').innerHTML = `<svg viewBox="0 0 640 700" role="group" aria-label="手繪地圖：西邊是山，東邊是太平洋，六個景點以數字標示">
+    <rect width="640" height="700" rx="8" fill="#e9e3c9"/>
+    <path d="${coast}H632Q640 700 640 692V8Q640 0 632 0Z" fill="#5e9ba4"/>
+    <path d="${coast}" fill="none" stroke="#f6f2e2" stroke-width="12"/>
+    <path d="${coast}" fill="none" stroke="#86b8bb" stroke-width="3" transform="translate(20 0)"/>
+    <g fill="none" stroke="#d5ebe8" stroke-width="2.5" stroke-linecap="round">${ripples}</g>
+    ${hills}${paddies}
+    <path d="M440 0C420 80 300 190 282 300S340 500 280 600S250 680 260 700" fill="none" stroke="#fbf8ee" stroke-width="15"/>
+    <path d="M440 0C420 80 300 190 282 300S340 500 280 600S250 680 260 700" fill="none" stroke="#b9a983" stroke-width="2" stroke-dasharray="10 9"/>
+    <mask id="m-walk" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="700"><path id="walkMask" pathLength="1" d="${walk}" fill="none" stroke="#fff" stroke-width="12"/></mask>
+    <path mask="url(#m-walk)" d="${walk}" fill="none" stroke="#b4502e" stroke-width="4" stroke-dasharray="2 11" stroke-linecap="round"/>
+    <g transform="translate(330 282)"><circle r="36" fill="#f4efe4" opacity=".85"/><path d="M-22-2 0-22 22-2Z" fill="#b4502e"/><rect x="-16" y="-3" width="32" height="24" fill="#fff" stroke="#163240" stroke-width="2.5"/><rect x="-10" y="3" width="7" height="7" fill="#e9a94f"/><rect x="3" y="3" width="7" height="7" fill="#e9a94f"/></g>
+    <g font-family="serif" fill="#163240" font-weight="700">
+      <text x="284" y="246" font-size="26" text-anchor="middle">聽浪小屋</text>
+      <text x="568" y="330" font-size="34" fill="#f6f2e2" style="writing-mode:vertical-rl;letter-spacing:12px" text-anchor="middle">太平洋</text>
+      <text x="40" y="360" font-size="26" style="writing-mode:vertical-rl;letter-spacing:8px" text-anchor="middle">海岸山脈</text>
+      <text x="44" y="48" font-size="24">西</text><text x="586" y="48" font-size="24" fill="#f6f2e2">東</text>
+    </g>
+    <g transform="translate(550 620)" stroke="#f6f2e2" stroke-width="3" fill="none"><path d="M-30 10H30L20 26H-20Z" fill="#f6f2e2"/><path d="M0 10V-34L26 2H0"/></g>
+    ${SPOTS.map((s,i)=>`<g transform="translate(${s.x} ${s.y})" data-spot="${i}"><g class="pin"><circle r="23"/><text y="1">${i+1}</text></g></g>`).join('')}
+  </svg>`;
+  $('#spots').innerHTML = SPOTS.map((s,i) => `<li class="rv"><button type="button" data-spot="${i}" aria-pressed="false"><em>${i+1}</em><span><strong>${s.n}</strong><small>${s.t}</small><span>${s.d}</span></span></button></li>`).join('');
+  const pick = i => {
+    $$('#spots button').forEach((b,j) => { b.classList.toggle('on', i===j); b.setAttribute('aria-pressed', i===j); });
+    $$('#map [data-spot]').forEach((g,j) => g.firstElementChild.classList.toggle('on', i===j));
+  };
+  $$('#spots button, #map [data-spot]').forEach(el => {
+    el.addEventListener('click', () => pick(+el.dataset.spot));
+    el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') pick(+el.dataset.spot); });
+  });
+})();
+
+/* ───── 常見問題 ───── */
+const FAQ = [
+  ['幾點可以入住、幾點退房？','入住是下午 3 點到晚上 8 點，退房是上午 11 點前。早到可以先寄放行李，去海邊走走。'],
+  ['浪聲會不會吵到睡不著？','多數客人第一晚會注意到，第二晚就靠它入睡。真的很淺眠，建議住「月桃」，那間離海最遠。我們也備有耳塞。'],
+  ['可以帶小朋友或寵物嗎？','歡迎小朋友，一律算在入住人數裡。寵物目前無法接待，因為菜園和鄰居的雞都很怕生。'],
+  ['附近有地方吃晚餐嗎？','最近的小吃店騎車約 10 分鐘，多半晚上 7 點打烊。我們可以借腳踏車，也能幫忙先訂位。'],
+  ['颱風來了怎麼辦？','如果交通中斷或當地宣布停班停課，訂金全額退還，或免費改期。一般取消請在入住 7 天前告知。'],
+  ['怎麼付款？','收到我們的確認後，匯款三成訂金，尾款入住時以現金或轉帳支付。本示範網站不會收取任何款項。']
+];
+$('#faqList').innerHTML = FAQ.map((f,i) => `<div class="qa"><button type="button" aria-expanded="false" aria-controls="a${i}"><span>${f[0]}</span><i></i></button><div class="ans" id="a${i}"><div><p>${f[1]}</p></div></div></div>`).join('');
+$$('.qa button').forEach(b => b.addEventListener('click', () => {
+  const open = b.parentElement.classList.toggle('open');
+  b.setAttribute('aria-expanded', open);
+}));
+
+/* ───── 夜海背景 ───── */
+(() => {
+  let stars = '';
+  for (let i=0;i<70;i++) stars += `<circle class="twinkle" style="--s:${(1.4+(i%6)*.5).toFixed(1)}s" cx="${(i*193.7)%1200}" cy="${(i*71.3)%300}" r="${i%11?1.2:2.2}" fill="#fff4d6"/>`;
+  $('#night').innerHTML = `<svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice">${stars}</svg>`;
+  const moon = document.createElement('div');
+  moon.id = 'moon';
+  moon.style.cssText = 'position:absolute;top:70px;right:max(24px,12vw);width:clamp(62px,9vw,130px);';
+  moon.innerHTML = `<svg viewBox="0 0 120 120" style="width:100%;height:auto"><circle cx="60" cy="60" r="60" fill="#fdf1c8" opacity=".1"/><circle cx="60" cy="60" r="40" fill="#fdf1c8"/><circle cx="48" cy="50" r="8" fill="#eadfae"/><circle cx="72" cy="72" r="5" fill="#eadfae"/><circle cx="70" cy="44" r="3" fill="#eadfae"/></svg>`;
+  $('#night').appendChild(moon);
+})();
+
+/* ───── 訂房 ───── */
+const state = { in:null, out:null, picking:'in', room:0, guests:2, view:new Date(today.getFullYear(), today.getMonth(), 1) };
+const firstMonth = new Date(state.view);
+const lastMonth = new Date(today.getFullYear(), today.getMonth()+12, 1);
+const addDays = (d,n) => new Date(d.getFullYear(), d.getMonth(), d.getDate()+n);
+const key = d => `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
+const short = d => `${d.getMonth()+1}月${d.getDate()}日（${WEEK[d.getDay()]}）`;
+const long = d => `${d.getFullYear()}年${short(d)}`;
+const isWeekendNight = d => d.getDay()===5 || d.getDay()===6;
+
+function quote() {
+  if (!state.in || !state.out || state.out <= state.in) return null;
+  const nights = Math.round((state.out - state.in) / 864e5);
+  let weekend = 0;
+  for (let i=0;i<nights;i++) if (isWeekendNight(addDays(state.in,i))) weekend++;
+  const base = ROOMS[state.room].price;
+  const sub = (nights-weekend)*base + weekend*(base+800);
+  const total = nights >= 3 ? Math.round(sub*9/10) : sub;
+  return { nights, weekend, weekday:nights-weekend, base, sub, off:sub-total, total };
+}
+
+function hint(text, warn) {
+  const h = $('#hint');
+  h.textContent = text || (state.picking==='out' ? '接著選退房日期，需晚於入住日。要改入住日，請點上方「入住」。' : '請選入住日期。標示 +800 的是週五、週六晚上。');
+  h.classList.toggle('warn', !!warn);
+}
+
+function renderCalendar() {
+  const y = state.view.getFullYear(), m = state.view.getMonth();
+  $('#monthTitle').textContent = `${y} 年 ${m+1} 月`;
+  $('#prev').disabled = state.view <= firstMonth;
+  $('#next').disabled = state.view >= lastMonth;
+  const lead = new Date(y,m,1).getDay(), count = new Date(y,m+1,0).getDate();
+  let html = Array.from(WEEK, w => `<div class="dow">${w}</div>`).join('') + '<div></div>'.repeat(lead);
+  for (let n=1;n<=count;n++) {
+    const d = new Date(y,m,n);
+    const isIn = state.in && +d === +state.in, isOut = state.out && +d === +state.out;
+    const mid = state.in && state.out && d > state.in && d < state.out;
+    const off = d < today || (state.picking==='out' && state.in && d <= state.in);
+    const cls = ['day', isIn?'start':'', isOut?'end':'', mid?'mid':''].join(' ');
+    const label = `${short(d)}${isWeekendNight(d)?'，週末晚上加 800 元':''}${isIn?'，入住日':''}${isOut?'，退房日':''}`;
+    html += `<button type="button" class="${cls}" data-date="${key(d)}" aria-label="${label}" ${off?'disabled':''}>${n}<small>${isIn?'入住':isOut?'退房':(isWeekendNight(d)&&d>=today?'+800':'')}</small></button>`;
+  }
+  $('#days').innerHTML = html;
+}
+
+let shownTotal = 0, totalAnim = 0;
+function animateTotal(value) {
+  cancelAnimationFrame(totalAnim);
+  const el = $('#total');
+  if (value === null) { shownTotal = 0; el.textContent = '—'; return; }
+  const from = shownTotal, t0 = performance.now();
+  const tick = now => {
+    const k = reduced ? 1 : clamp((now-t0)/450, 0, 1);
+    shownTotal = Math.round(from + (value-from)*(1-Math.pow(1-k,3)));
+    el.textContent = money(shownTotal);
+    if (k < 1) totalAnim = requestAnimationFrame(tick);
+  };
+  tick(t0);
+}
+
+function renderBill() {
+  const q = quote(), r = ROOMS[state.room];
+  const row = (a,b,c='') => `<div class="${c}"><span>${a}</span><span>${b}</span></div>`;
+  let html = row('房間', `${r.name}・${state.guests} 人`);
+  if (!q) html += row('日期', state.in ? '還沒選退房日' : '還沒選日期');
+  else {
+    html += row('住宿', `${q.nights} 晚`);
+    if (q.weekday) html += row(`平日 ${q.weekday} 晚 × ${money(q.base)}`, money(q.weekday*q.base));
+    if (q.weekend) html += row(`週五六 ${q.weekend} 晚 × ${money(q.base+800)}`, money(q.weekend*(q.base+800)));
+    if (q.off) html += row('連住 3 晚以上 9 折', '−' + money(q.off), 'off');
+    else html += row('再多住幾晚', '滿 3 晚打 9 折');
+  }
+  $('#lines').innerHTML = html;
+  animateTotal(q ? q.total : null);
+}
+
+function renderForm() {
+  $('#tIn').textContent = state.in ? short(state.in) : '請選日期';
+  $('#tOut').textContent = state.out ? short(state.out) : '請選日期';
+  $('#fIn').classList.toggle('active', state.picking==='in');
+  $('#fOut').classList.toggle('active', state.picking==='out');
+  const cap = ROOMS[state.room].cap;
+  $('#guests').textContent = `${state.guests} 人`;
+  $('#minus').disabled = state.guests <= 1;
+  $('#plus').disabled = state.guests >= cap;
+  renderCalendar();
+  renderBill();
+}
+
+function setRoom(i) {
+  state.room = i;
+  const r = ROOMS[i];
+  const clipped = state.guests > r.cap;
+  if (clipped) state.guests = r.cap;
+  $('#capNote').textContent = clipped ? `「${r.name}」最多 ${r.cap} 人，人數已幫你調整。` : `「${r.name}」最多 ${r.cap} 人`;
+  $$('#picks input')[i].checked = true;
+  renderForm();
+}
+
+$('#picks').innerHTML = ROOMS.map((r,i) => `<label class="pick"><input type="radio" name="room" value="${i}"><span><b>${r.name}</b><small>${money(r.price)} 起・最多 ${r.cap} 人</small></span></label>`).join('');
+$$('#picks input').forEach((el,i) => el.addEventListener('change', () => setRoom(i)));
+$$('[data-room]').forEach(a => a.addEventListener('click', () => setRoom(+a.dataset.room)));
+
+$('#days').addEventListener('click', e => {
+  const b = e.target.closest('button[data-date]');
+  if (!b || b.disabled) return;
+  const hadFocus = document.activeElement === b;
+  const [y,m,d] = b.dataset.date.split('-').map(Number);
+  const date = new Date(y,m-1,d);
+  if (state.picking === 'in') {
+    state.in = date;
+    if (state.out && state.out <= date) state.out = null;
+    state.picking = 'out';
+  } else {
+    if (date <= state.in) return;
+    state.out = date;
+    state.picking = 'in';
+  }
+  renderForm();
+  const q = quote();
+  hint(q ? `已選 ${q.nights} 晚。要改日期，點上方的「入住」或「退房」。` : '');
+  if (hadFocus) {
+    const same = $(`#days [data-date="${key(date)}"]:not(:disabled)`) || $('#days button:not(:disabled)');
+    if (same) same.focus({preventScroll:true});
+  }
+});
+function goPicking(which) {
+  state.picking = which === 'out' && !state.in ? 'in' : which;
+  const target = state[state.picking] || state.in;
+  if (target) state.view = new Date(target.getFullYear(), target.getMonth(), 1);
+  renderForm(); hint();
+}
+$('#fIn').addEventListener('click', () => goPicking('in'));
+$('#fOut').addEventListener('click', () => goPicking('out'));
+$('#prev').addEventListener('click', () => { state.view = new Date(state.view.getFullYear(), state.view.getMonth()-1, 1); renderCalendar(); });
+$('#next').addEventListener('click', () => { state.view = new Date(state.view.getFullYear(), state.view.getMonth()+1, 1); renderCalendar(); });
+$('#minus').addEventListener('click', () => { if (state.guests > 1) state.guests--; $('#capNote').textContent = `「${ROOMS[state.room].name}」最多 ${ROOMS[state.room].cap} 人`; renderForm(); });
+$('#plus').addEventListener('click', () => { if (state.guests < ROOMS[state.room].cap) state.guests++; renderForm(); });
+
+const overlay = $('#overlay');
+const behind = ['#bar','#main','#foot'].map($);
+function closeCard() {
+  if (!overlay.classList.contains('show')) return;
+  overlay.classList.remove('show');
+  behind.forEach(el => el.inert = false);
+  $('#submit').focus({preventScroll:true});
+}
+$('#form').addEventListener('submit', e => {
+  e.preventDefault();
+  const q = quote();
+  if (!q) {
+    state.picking = state.in ? 'out' : 'in';
+    renderForm();
+    hint(state.in ? '還差退房日期，請在月曆上選一天。' : '請先在月曆上選入住日期。', true);
+    $('#fIn').scrollIntoView({block:'center'});
+    return;
+  }
+  const r = ROOMS[state.room];
+  const name = $('#guestName').value.trim();
+  $('#cardHello').textContent = name ? `${name}，以下是您選的內容：` : '以下是您選的內容：';
+  const rows = [['房間',r.name],['入住',long(state.in)],['退房',long(state.out)],['住宿',`${q.nights} 晚（週末 ${q.weekend} 晚）`],['人數',`${state.guests} 人`]];
+  if (q.off) rows.push(['9 折優惠','−'+money(q.off)]);
+  rows.push(['總價',money(q.total)]);
+  $('#cardList').replaceChildren(...rows.flatMap(([a,b]) => {
+    const dt = document.createElement('dt'), dd = document.createElement('dd');
+    dt.textContent = a; dd.textContent = b;
+    return [dt,dd];
+  }));
+  overlay.classList.add('show');
+  behind.forEach(el => el.inert = true);
+  setTimeout(() => $('#close').focus({preventScroll:true}), 60);
+});
+$('#close').addEventListener('click', closeCard);
+overlay.addEventListener('click', e => { if (e.target === overlay) closeCard(); });
+addEventListener('keydown', e => { if (e.key === 'Escape') { closeCard(); setMenu(false); } });
+setRoom(0); hint();
+
+/* ───── 導覽列 ───── */
+function setMenu(open) {
+  $('#bar').classList.toggle('open', open);
+  $('#menuBtn').setAttribute('aria-expanded', open);
+  $('#menuBtn').textContent = open ? '關閉' : '選單';
+}
+$('#menuBtn').addEventListener('click', () => setMenu(!$('#bar').classList.contains('open')));
+$$('header a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+/* ───── 首屏海景 ───── */
+const canvas = $('#seaCanvas'), ctx = canvas.getContext('2d');
+let W = 0, H = 0, heroOn = true;
+const rgb = h => [1,3,5].map(i => parseInt(h.slice(i,i+2),16));
+const mix = (a,b,k) => { const x = rgb(a), y = rgb(b); return `rgb(${x.map((v,i)=>Math.round(v+(y[i]-v)*k)).join(',')})`; };
+
+function sizeCanvas() {
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  W = canvas.clientWidth; H = canvas.clientHeight;
+  canvas.width = Math.round(W*dpr); canvas.height = Math.round(H*dpr);
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  drawHero(performance.now()/1000);
+}
+function shape(color, fn) { ctx.fillStyle = color; ctx.beginPath(); fn(); ctx.fill(); }
+function stroke(color, width, fn) { ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineCap = 'round'; ctx.beginPath(); fn(); ctx.stroke(); }
+const circle = (x,y,r,c) => shape(c, () => ctx.arc(x,y,r,0,7));
+
+function drawHero(t) {
+  if (!W) return;
+  const small = W < 700;
+  const p = clamp(scrollY / H, 0, 1);
+  const hz = H*.6;
+  let g = ctx.createLinearGradient(0,0,0,hz);
+  g.addColorStop(0,'#a4c1ca'); g.addColorStop(.5,'#dcdcd0'); g.addColorStop(.82,'#f4cfa8'); g.addColorStop(1,'#f3ab80');
+  ctx.fillStyle = g; ctx.fillRect(0,0,W,hz+2);
+
+  const sx = W*(small ? .42 : .52), r = Math.min(W,H)*(small ? .13 : .09);
+  const sy = hz - r*.45 - p*H*.22;
+  g = ctx.createRadialGradient(sx,sy,r*.6,sx,sy,r*4.2);
+  g.addColorStop(0,'rgba(255,226,170,.85)'); g.addColorStop(1,'rgba(255,226,170,0)');
+  ctx.fillStyle = g; ctx.fillRect(0,0,W,hz);
+  g = ctx.createLinearGradient(0,sy-r,0,sy+r);
+  g.addColorStop(0,'#fff0c2'); g.addColorStop(1,'#f59a64');
+  circle(sx,sy,r,g);
+
+  [[.08,.17,.2,5],[.38,.3,.26,3],[.7,.45,.18,7],[.2,.48,.3,2.5],[.86,.12,.14,4]].forEach(([x,y,w,v],i) => {
+    const len = w*Math.max(W,700), cx = ((x*W + t*v) % (W+len*2)) - len, cy = y*H + (i===3 ? -p*30 : 0);
+    stroke('rgba(255,247,232,.55)', 7+i%3*3, () => { ctx.moveTo(cx,cy); ctx.lineTo(cx+len*.6,cy); });
+    stroke('rgba(255,247,232,.4)', 6, () => { ctx.moveTo(cx+len*.25,cy+13); ctx.lineTo(cx+len,cy+13); });
+  });
+
+  for (let i=0;i<3;i++) {
+    const x = ((t*(14+i*2) + W*.3 + i*46) % (W+120)) - 60, y = H*(.34+i*.022) + Math.sin(t*.9+i)*6, f = Math.sin(t*4+i*2)*4;
+    stroke('rgba(22,50,64,.7)', 1.6, () => { ctx.moveTo(x-9,y-f); ctx.quadraticCurveTo(x-4,y-5,x,y); ctx.quadraticCurveTo(x+4,y-5,x+9,y-f); });
+  }
+
+  const ridge = (color, pts, lift) => shape(color, () => {
+    ctx.moveTo(0,hz+2);
+    pts.forEach(([x,y]) => ctx.lineTo(x*W*(small?1.35:1), hz - y*H + p*lift));
+    ctx.lineTo(pts[pts.length-1][0]*W*(small?1.35:1), hz+2);
+  });
+  ridge('#92abaf', [[0,.17],[.05,.2],[.09,.15],[.14,.18],[.2,.1],[.25,.115],[.31,.05],[.4,.006]], 26);
+  ridge('#678a8b', [[0,.1],[.04,.085],[.08,.12],[.13,.065],[.18,.075],[.24,.025],[.29,.004]], 12);
+
+  const bx = ((W*.68 + t*3) % (W+80)) - 40;
+  shape('#35545e', () => { ctx.moveTo(bx-17,hz-4); ctx.lineTo(bx+17,hz-4); ctx.lineTo(bx+10,hz+3); ctx.lineTo(bx-11,hz+3); });
+  stroke('#35545e', 1.5, () => { ctx.moveTo(bx-2,hz-4); ctx.lineTo(bx-2,hz-20); ctx.lineTo(bx+9,hz-7); });
+
+  g = ctx.createLinearGradient(0,hz,0,H);
+  g.addColorStop(0,'#86aba8'); g.addColorStop(1,'#0e2c3d');
+  ctx.fillStyle = g; ctx.fillRect(0,hz,W,H-hz);
+
+  const N = 11;
+  for (let i=0;i<N;i++) {
+    const k = i/(N-1), y0 = hz + (H-hz)*Math.pow(k,1.45)*.96 + 5, amp = 1 + k*13, len = 70 + k*250;
+    const yAt = x => y0 + Math.sin(x/len*6.283 + t*(.6+k*.5) + i*1.7)*amp + Math.sin(x/(len*.43)*6.283/1.7 - t*.8 + i)*amp*.35;
+    shape(mix(k<.45?'#86aba8':'#3d7680', k<.45?'#3d7680':'#0e2c3d', k<.45?k/.45:(k-.45)/.55), () => {
+      ctx.moveTo(0,H);
+      for (let x=0;x<=W+8;x+=8) ctx.lineTo(x,yAt(x));
+      ctx.lineTo(W+8,H);
+    });
+    if (i%2) stroke(`rgba(238,246,236,${.34-k*.18})`, 1+k*1.4, () => {
+      for (let x=((i*97)%230)-230; x<W; x+=230+i*13) {
+        ctx.moveTo(x,yAt(x));
+        for (let d=8; d<=60+k*70; d+=8) ctx.lineTo(x+d,yAt(x+d));
+      }
+    });
+    for (let j=0;j<6;j++) {
+      const gx = sx + Math.sin(i*13.1 + j*7.7 + t*(.25+(j%3)*.12))*(r*.45 + k*r*1.9);
+      const gy = y0 + amp*.6 + (j*11 % (7+k*34));
+      const gl = (5 + k*30)*(.35 + .65*Math.abs(Math.sin(t*1.2 + i + j*2.1)));
+      stroke(`rgba(255,${Math.round(214-k*30)},160,${.9-k*.55})`, 1.5+k*2, () => { ctx.moveTo(gx-gl/2,gy); ctx.lineTo(gx+gl/2,gy); });
+    }
+  }
+
+  /* 岬角與小屋 */
+  const hw = W*(small ? .62 : .36), top = H*(small ? .565 : .555), base = H*(small ? .685 : .73);
+  shape('#2b4a41', () => {
+    ctx.moveTo(-5,top-H*.02);
+    ctx.bezierCurveTo(hw*.2,top-H*.035, hw*.42,top+H*.004, hw*.66,top+H*.008);
+    ctx.bezierCurveTo(hw*.86,top+H*.02, hw*.8,base-H*.04, hw,base);
+    ctx.bezierCurveTo(hw*.7,base+H*.02, hw*.3,base+H*.012, -5,base+H*.04);
+  });
+  shape('#3c6350', () => {
+    ctx.moveTo(-5,top-H*.02);
+    ctx.bezierCurveTo(hw*.2,top-H*.035, hw*.42,top+H*.004, hw*.66,top+H*.008);
+    ctx.bezierCurveTo(hw*.46,top+H*.045, hw*.2,top+H*.02, -5,top+H*.05);
+  });
+  for (let i=0;i<9;i++) {
+    const x = hw*(.1+i*.092), y = base + H*.014 - (i>6 ? (i-6)*H*.004 : 0) + Math.sin(t*1.4+i)*2;
+    stroke('rgba(242,248,238,.75)', 2.5, () => { ctx.moveTo(x-13,y+3); ctx.quadraticCurveTo(x,y-5,x+15,y+2); });
+  }
+
+  const u = small ? clamp(W/390,.8,1.3)*.82 : clamp(H/900,.7,1.4)*1.15;
+  const hx = small ? W*.27 : W*.15, hy = top + H*.004;
+  const tree = (x,y,s) => { circle(x,y-s,s,'#213d36'); circle(x+s*.8,y-s*.55,s*.75,'#2b4a41'); circle(x-s*.7,y-s*.5,s*.65,'#335848'); };
+  tree(hx-78*u, hy+4*u, 17*u); tree(hx+80*u, hy+10*u, 13*u);
+  ctx.save(); ctx.translate(hx,hy+4*u); ctx.scale(u,u);
+  shape('#f2e9d6', () => ctx.rect(-55,-58,110,60));
+  shape('#dccfb6', () => ctx.rect(34,-58,21,60));
+  shape('#a4503a', () => { ctx.moveTo(-68,-56); ctx.lineTo(-42,-88); ctx.lineTo(42,-88); ctx.lineTo(68,-56); });
+  shape('#7f3b2c', () => ctx.rect(20,-101,11,18));
+  [[-42,-48],[-12,-48],[-42,-22],[-12,-22]].forEach(([x,y],i) => {
+    circle(x+9,y+8,15,'rgba(255,200,110,.2)');
+    shape(i===1 ? '#ffd27a' : '#f4b45c', () => ctx.rect(x,y,18,16));
+    stroke('#8a5a3c',1.5,() => { ctx.moveTo(x+9,y); ctx.lineTo(x+9,y+16); });
+  });
+  shape('#2f6571', () => ctx.rect(20,-28,17,30));
+  stroke('#f2e9d6',2,() => { ctx.moveTo(-86,2); ctx.lineTo(-58,2); for (let x=-86;x<=-58;x+=9) { ctx.moveTo(x,-8); ctx.lineTo(x,6); } });
+  for (let i=0;i<5;i++) {
+    const k = (t*.16 + i/5) % 1;
+    circle(26 + k*26 + Math.sin(k*8)*4, -104 - k*46, 3+k*9, `rgba(255,250,240,${.55*(1-k)})`);
+  }
+  ctx.restore();
+
+  g = ctx.createLinearGradient(0,H*.68,0,H);
+  g.addColorStop(0,'rgba(8,28,40,0)'); g.addColorStop(1,'rgba(8,28,40,.62)');
+  ctx.fillStyle = g; ctx.fillRect(0,H*.68,W,H*.32);
+}
+
+let lastDraw = 0;
+function loop(now) {
+  if (heroOn && now - lastDraw > 30) { lastDraw = now; drawHero(now/1000); }
+  requestAnimationFrame(loop);
+}
+if (window.ResizeObserver) new ResizeObserver(sizeCanvas).observe(canvas);
+else addEventListener('resize', sizeCanvas);
+sizeCanvas();
+if (!reduced) requestAnimationFrame(loop);
+
+/* ───── 潮線分隔與捲動動態 ───── */
+$$('.tide').forEach((el,i) => {
+  const color = getComputedStyle(el.parentElement).backgroundColor;
+  const path = (y,amp) => { let d = `M0 ${y}`; for (let x=0;x<2880;x+=360) d += `q90 ${-amp} 180 0t180 0`; return d + 'V36H0Z'; };
+  el.innerHTML = `<svg viewBox="0 0 2880 36" preserveAspectRatio="none" aria-hidden="true"><path d="${path(17+i%2*3,20)}" fill="${color}" opacity=".45"/><path d="${path(27,14)}" fill="${color}"/></svg>`;
+});
+
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(list => list.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { rootMargin:'0px 0px -8% 0px', threshold:.08 });
+  $$('.rv').forEach(el => io.observe(el));
+  new IntersectionObserver(([e]) => heroOn = e.isIntersecting).observe($('#top'));
+} else $$('.rv').forEach(el => el.classList.add('in'));
+
+const scenes = $$('.art svg').map(svg => ({ svg, layers: Array.from(svg.querySelectorAll('[data-depth]')) }));
+const tides = $$('.tide svg');
+const TIMES = () => [
+  ['#top',SUNRISE[month-1]],['#story',410],['#rooms',430],['#breakfast',450],['#nearby',600],['#access',900],['#faq',1110],['#book',1260]
+].map(([s,m]) => [$(s).offsetTop, m]);
+
+let queued = false;
+function onScroll() {
+  queued = false;
+  const y = scrollY, vh = innerHeight;
+  $('#bar').classList.toggle('solid', y > 30);
+  const marks = TIMES(), pos = y + (y < vh ? y*.4 : vh*.4);
+  let i = 0;
+  while (i < marks.length-1 && pos >= marks[i+1][0]) i++;
+  const a = marks[i], b = marks[i+1] || a;
+  const k = b === a ? 0 : clamp((pos-a[0])/(b[0]-a[0]), 0, 1);
+  const min = y >= root.scrollHeight - vh - 4 ? 1290 : a[1] + (b[1]-a[1])*k;
+  $('#clock').textContent = (min < 720 ? '清晨 ' : min < 1050 ? '午後 ' : '夜裡 ') + hhmm(min);
+  if (min >= 540 && min < 720) $('#clock').textContent = '上午 ' + hhmm(min);
+  if (reduced) { if (y < H) drawHero(0); return; }
+  scenes.forEach(({svg,layers}) => {
+    const r = svg.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > vh) return;
+    const off = clamp((r.top + r.height/2 - vh/2)/vh, -1, 1);
+    layers.forEach(g => g.setAttribute('transform', `translate(0 ${(off*g.dataset.depth).toFixed(1)})`));
+  });
+  tides.forEach((s,n) => {
+    const r = s.parentElement.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > vh) return;
+    const period = s.clientWidth || s.getBoundingClientRect().width;
+    const step = period/8;
+    if (step) s.style.transform = `translateX(${-((y*(n%2?.16:.11)) % step)}px)`;
+  });
+  const br = $('#book').getBoundingClientRect();
+  if (br.top < vh && br.bottom > 0) $('#moon').style.transform = `translateY(${clamp(br.top/vh, -.2, 1)*140}px)`;
+}
+const queue = () => { if (!queued) { queued = true; requestAnimationFrame(onScroll); } };
+addEventListener('scroll', queue, { passive:true });
+addEventListener('resize', queue);
+onScroll();
+
+/* ───── 錄影示範模式 ?demo=1 ───── */
+async function demo() {
+  let stopped = false;
+  const finger = $('#finger');
+  const stop = () => {
+    stopped = true;
+    finger.classList.remove('show');
+    root.style.scrollBehavior = '';
+  };
+  ['wheel','touchstart','pointerdown'].forEach(ev => addEventListener(ev, stop, { once:true, passive:true }));
+  const check = () => { if (stopped) throw new Error('stopped'); };
+  const wait = ms => new Promise(res => setTimeout(res, ms)).then(check);
+  const maxY = () => root.scrollHeight - innerHeight;
+
+  const glide = (to, ms) => new Promise((res, rej) => {
+    const from = scrollY, dest = clamp(to, 0, maxY()), dist = Math.abs(dest-from);
+    if (dist < 2) return res();
+    const dur = ms || Math.max(900, dist/(innerHeight*.42)*1000);
+    const t0 = performance.now();
+    const step = now => {
+      if (stopped) return rej(new Error('stopped'));
+      const k = clamp((now-t0)/dur, 0, 1);
+      scrollTo(0, from + (dest-from)*(.5 - Math.cos(Math.PI*k)/2));
+      k < 1 ? requestAnimationFrame(step) : res();
+    };
+    requestAnimationFrame(step);
+  });
+  const topOf = (el, gap=64) => el.getBoundingClientRect().top + scrollY - gap;
+  const centerOf = el => {
+    const r = el.getBoundingClientRect();
+    return r.height > innerHeight-90 ? topOf(el,76) : r.top + scrollY - (innerHeight - r.height)/2 - 20;
+  };
+  const show = async (el, pause=1100) => { await glide(centerOf(el)); await wait(pause); };
+
+  const tap = async (el, act) => {
+    let r = el.getBoundingClientRect();
+    if (!el.closest('.overlay') && (r.top < 90 || r.bottom > innerHeight-30)) {
+      finger.classList.remove('show');
+      await glide(r.top + scrollY - innerHeight*.45);
+      r = el.getBoundingClientRect();
+    }
+    finger.classList.add('show');
+    finger.style.transform = `translate(${r.left + r.width/2}px, ${r.top + r.height/2}px)`;
+    await wait(750);
+    finger.classList.add('down');
+    await wait(160);
+    act ? act() : el.click();
+    finger.classList.remove('down');
+    await wait(550);
+  };
+
+  root.style.scrollBehavior = 'auto';
+  history.scrollRestoration = 'manual';
+  scrollTo(0,0);
+  finger.style.transform = `translate(${innerWidth/2}px, ${innerHeight*.8}px)`;
+  try {
+    await wait(2600);
+    await glide(topOf($('#story'), 20)); await wait(1600);
+    if (innerWidth <= 980) await show($('.board'));
+    await glide(topOf($('#rooms'), 20)); await wait(900);
+    for (const room of $$('.room')) {
+      await show(room.querySelector('.art'), 1300);
+      if (innerWidth <= 980) await show(room.querySelector('.price').parentElement, 900);
+    }
+    await glide(topOf($('#breakfast'), 20)); await wait(700);
+    await show($('#tableArt'), 1900);
+    await show($('#veg'), 1700);
+    await glide(topOf($('#nearby'), 20)); await wait(700);
+    await show($('#map'), 2200);
+    for (const n of [1,5]) { await tap($$('#spots button')[n]); await wait(500); }
+    finger.classList.remove('show');
+    await glide(topOf($('#access'), 20)); await wait(1500);
+    if (innerWidth <= 980) await show($('.ways'), 900);
+    await glide(topOf($('#faq'), 20)); await wait(600);
+    await tap($$('.qa button')[1]); await wait(1800);
+    finger.classList.remove('show');
+    await glide(topOf($('#book'), 20)); await wait(1200);
+
+    /* 挑下一個至少一週後的週五，住三晚 */
+    let start = addDays(today, 7);
+    while (start.getDay() !== 5) start = addDays(start, 1);
+    const pickDay = async d => {
+      const want = new Date(d.getFullYear(), d.getMonth(), 1);
+      while (state.view < want) await tap($('#next'));
+      while (state.view > want) await tap($('#prev'));
+      await tap($(`#days [data-date="${key(d)}"]`));
+    };
+    await glide(topOf($('.panel'), 80));
+    await pickDay(start);
+    await pickDay(addDays(start, 3));
+    await wait(700);
+    const radio = $$('#picks input')[2];
+    await tap(radio.parentElement, () => radio.click());
+    await tap($('#plus'));
+    const input = $('#guestName');
+    await tap(input, () => {});
+    input.value = '';
+    for (const ch of '王小姐') { input.value += ch; await wait(260); }
+    await wait(500);
+    finger.classList.remove('show');
+    await show($('.bill'), 1800);
+    await tap($('#submit'));
+    await wait(3200);
+    await tap($('#close'));
+    finger.classList.remove('show');
+    await wait(900);
+    await glide(0, 5200);
+    root.style.scrollBehavior = '';
+  } catch (err) {
+    if (err.message !== 'stopped') throw err;
+  }
+}
+if (new URLSearchParams(location.search).get('demo') === '1') demo();
+})();
+</script>
+<!-- EmilyDuet:start -->
+<a id="ed-credit" href="https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ" target="_blank" rel="noopener" style="position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:2147483647;writing-mode:vertical-rl;padding:10px 4px;border-radius:0 7px 7px 0;background:rgba(12,15,26,.55);color:#fff;font:600 12px/1.2 system-ui,'Microsoft JhengHei',sans-serif;letter-spacing:.06em;text-decoration:none">EmilyDuet</a>
+<script>(()=>{const a=document.getElementById('ed-credit'),h=location.hostname;for(const k of['pointerdown','mousedown','touchstart','click'])a.addEventListener(k,e=>e.stopPropagation());
+if(h&&h!=='emilyduet.github.io'&&!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(h)){a.textContent='原作 EmilyDuet，看原版';a.href='https://emilyduet.github.io/sonnet-demos/works/inn/high/'}
+console.log('%cEmilyDuet','font:700 22px sans-serif;color:#ff8a5c','\n原版：https://emilyduet.github.io/sonnet-demos/works/inn/high/\n頻道：https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ\n授權：CC BY-NC 4.0，分享請標示出處')})()</script>
+<!-- EmilyDuet:end -->
+</body>
+</html>

@@ -1,0 +1,2076 @@
+{
+ "total": 108,
+ "win": {
+  "low": 38,
+  "medium": 36,
+  "high": 34
+ },
+ "vs": {
+  "low對medium": {
+   "low": 19,
+   "medium": 17
+  },
+  "low對high": {
+   "high": 17,
+   "low": 19
+  },
+  "medium對high": {
+   "high": 17,
+   "medium": 19
+  }
+ },
+ "games": [
+  {
+   "id": "high1_low1_111",
+   "side": [
+    "high",
+    "low"
+   ],
+   "run": [
+    1,
+    1
+   ],
+   "seed": 111,
+   "win": "high",
+   "why": "連成五顆",
+   "n": 11,
+   "maxMs": [
+    909,
+    769
+   ]
+  },
+  {
+   "id": "high1_low1_211",
+   "side": [
+    "high",
+    "low"
+   ],
+   "run": [
+    1,
+    1
+   ],
+   "seed": 211,
+   "win": "low",
+   "why": "連成五顆",
+   "n": 32,
+   "maxMs": [
+    934,
+    815
+   ]
+  },
+  {
+   "id": "high1_low2_121",
+   "side": [
+    "high",
+    "low"
+   ],
+   "run": [
+    1,
+    2
+   ],
+   "seed": 121,
+   "win": "high",
+   "why": "連成五顆",
+   "n": 11,
+   "maxMs": [
+    109,
+    752
+   ]
+  },
+  {
+   "id": "high1_low2_221",
+   "side": [
+    "high",
+    "low"
+   ],
+   "run": [
+    1,
+    2
+   ],
+   "seed": 221,
+   "win": "high",
+   "why": "連成五顆",
+   "n": 13,
+   "maxMs": [
+    831,
+    755
+   ]
+  },
+  {
+   "id": "high1_low3_131",
+   "side": [
+    "high",
+    "low"
+   ],
+   "run": [
+    1,
+    3
+   ],
+   "seed": 131,
+   "win": "high",
+   "why": "連成五顆",
+   "n": 13,
+   "maxMs": [
+    825,
+    476
+   ]
+  },
+  {
+   "id": "high1_low3_231",
+   "side": [
+    "high",
+    "low"
+   ],
+   "run": [
+    1,
+    3
+   ],
+   "seed": 231,
+   "win": "high",
+   "why": "連成五顆",
+   "n": 23,
+   "maxMs": [
+    876,
+    600
+   ]
+  },
+  {
+   "id": "high1_medium1_111",
+   "side": [
+    "high",
+    "medium"
+   ],
+   "run": [
+    1,
+    1
+   ],
+   "seed": 111,
+   "win": "high",
+   "why": "連成五顆",
+   "n": 27,
+   "maxMs": [
+    827,
+    855
+   ]
+  },
+  {
+   "id": "high1_medium1_211",
+   "side": [
+    "high",
+    "medium"
+   ],
+   "run": [
+    1,
+    1
+   ],
+   "seed": 211,
+   "win": "medium",
+   "why": "連成五顆",
+   "n": 26,
+   "maxMs": [
+    873,
+    858
+   ]
+  },
+  {
+   "id": "high1_medium2_121",
+   "side": [
+    "high",
+    "medium"
+   ],
+   "run": [
+    1,
+    2
+   ],
+   "seed": 121,
+   "win": "high",
+   "why": "連成五顆",
+   "n": 11,
+   "maxMs": [
+    130,
+    693
+   ]
+  },
+  {
+   "id": "high1_medium2_221",
+   "side": [
+    "high",
+    "medium"
+   ],
+   "run": [
+    1,
+    2
+   ],
+   "seed": 221,
+   "win": "high",
+   "why": "連成五顆",
+   "n": 15,
+   "maxMs": [
+    247,
+    841
+   ]
+  },
+  {
+   "id": "high1_medium3_131",
+   "side": [
+    "high",
+    "medium"
+   ],
+   "run": [
+    1,
+    3
+   ],
+   "seed": 131,
+   "win": "high",
+   "why": "連成五顆",
+   "n": 13,
+   "maxMs": [
+    823,
+    487
+   ]
+  },
+  {
+   "id": "high1_medium3_231",
+   "side": [
+    "high",
+    "medium"
+   ],
+   "run": [
+    1,
+    3
+   ],
+   "seed": 231,
+   "win": "high",
+   "why": "連成五顆",
+   "n": 19,
+   "maxMs": [
+    823,
+    783
+   ]
+  },
+  {
+   "id": "high2_low1_112",
+   "side": [
+    "high",
+    "low"
+   ],
+   "run": [
+    2,
+    1
+   ],
+   "seed": 112,
+   "win": "high",
+   "why": "連成五顆",
+   "n": 11,
+   "maxMs": [
+    782,
+    724
+   ]
+  },
+  {
+   "id": "high2_low1_212",
+   "side": [
+    "high",
+    "low"
+   ],
+   "run": [
+    2,
+    1
+   ],
+   "seed": 212,
+   "win": "high",
+   "why": "連成五顆",
+   "n": 19,
+   "maxMs": [
+    783,
+    722
+   ]
+  },
+  {
+   "id": "high2_low2_122",
+   "side": [
+    "high",
+    "low"
+   ],
+   "run": [
+    2,
+    2
+   ],
+   "seed": 122,
+   "win": "high",
+   "why": "連成五顆",
+   "n": 15,
+   "maxMs": [
+    289,
+    798
+   ]
+  },
+  {
+   "id": "high2_low2_222",
+   "side": [
+    "high",
+    "low"
+   ],
+   "run": [
+    2,
+    2
+   ],
+   "seed": 222,
+   "win": "high",
+   "why": "連成五顆",
+   "n": 15,
+   "maxMs": [
+    782,
+    755
+   ]
+  },
+  {
+   "id": "high2_low3_132",
+   "side": [
+    "high",
+    "low"
+   ],
+   "run": [
+    2,
+    3
+   ],
+   "seed": 132,
+   "win": "high",
+   "why": "連成五顆",
+   "n": 23,
+   "maxMs": [
+    872,
+    599
+   ]
+  },
+  {
+   "id": "high2_low3_232",
+   "side": [
+    "high",
+    "low"
+   ],
+   "run": [
+    2,
+    3
+   ],
+   "seed": 232,
+   "win": "high",
+   "why": "連成五顆",
+   "n": 13,
+   "maxMs": [
+    801,
+    521
+   ]
+  },
+  {
+   "id": "high2_medium1_112",
+   "side": [
+    "high",
+    "medium"
+   ],
+   "run": [
+    2,
+    1
+   ],
+   "seed": 112,
+   "win": "high",
+   "why": "連成五顆",
+   "n": 21,
+   "maxMs": [
+    783,
+    854
+   ]
+  },
+  {
+   "id": "high2_medium1_212",
+   "side": [
+    "high",
+    "medium"
+   ],
+   "run": [
+    2,
+    1
+   ],
+   "seed": 212,
+   "win": "medium",
+   "why": "連成五顆",
+   "n": 30,
+   "maxMs": [
+    872,
+    856
+   ]
+  },
+  {
+   "id": "high2_medium2_122",
+   "side": [
+    "high",
+    "medium"
+   ],
+   "run": [
+    2,
+    2
+   ],
+   "seed": 122,
+   "win": "high",
+   "why": "連成五顆",
+   "n": 15,
+   "maxMs": [
+    169,
+    829
+   ]
+  },
+  {
+   "id": "high2_medium2_222",
+   "side": [
+    "high",
+    "medium"
+   ],
+   "run": [
+    2,
+    2
+   ],
+   "seed": 222,
+   "win": "high",
+   "why": "連成五顆",
+   "n": 19,
+   "maxMs": [
+    781,
+    840
+   ]
+  },
+  {
+   "id": "high2_medium3_132",
+   "side": [
+    "high",
+    "medium"
+   ],
+   "run": [
+    2,
+    3
+   ],
+   "seed": 132,
+   "win": "high",
+   "why": "連成五顆",
+   "n": 25,
+   "maxMs": [
+    871,
+    783
+   ]
+  },
+  {
+   "id": "high2_medium3_232",
+   "side": [
+    "high",
+    "medium"
+   ],
+   "run": [
+    2,
+    3
+   ],
+   "seed": 232,
+   "win": "high",
+   "why": "連成五顆",
+   "n": 17,
+   "maxMs": [
+    783,
+    780
+   ]
+  },
+  {
+   "id": "high3_low1_113",
+   "side": [
+    "high",
+    "low"
+   ],
+   "run": [
+    3,
+    1
+   ],
+   "seed": 113,
+   "win": "high",
+   "why": "連成五顆",
+   "n": 27,
+   "maxMs": [
+    828,
+    737
+   ]
+  },
+  {
+   "id": "high3_low1_213",
+   "side": [
+    "high",
+    "low"
+   ],
+   "run": [
+    3,
+    1
+   ],
+   "seed": 213,
+   "win": "high",
+   "why": "連成五顆",
+   "n": 21,
+   "maxMs": [
+    807,
+    737
+   ]
+  },
+  {
+   "id": "high3_low2_123",
+   "side": [
+    "high",
+    "low"
+   ],
+   "run": [
+    3,
+    2
+   ],
+   "seed": 123,
+   "win": "high",
+   "why": "連成五顆",
+   "n": 19,
+   "maxMs": [
+    793,
+    753
+   ]
+  },
+  {
+   "id": "high3_low2_223",
+   "side": [
+    "high",
+    "low"
+   ],
+   "run": [
+    3,
+    2
+   ],
+   "seed": 223,
+   "win": "low",
+   "why": "連成五顆",
+   "n": 20,
+   "maxMs": [
+    808,
+    758
+   ]
+  },
+  {
+   "id": "high3_low3_133",
+   "side": [
+    "high",
+    "low"
+   ],
+   "run": [
+    3,
+    3
+   ],
+   "seed": 133,
+   "win": "high",
+   "why": "連成五顆",
+   "n": 29,
+   "maxMs": [
+    784,
+    606
+   ]
+  },
+  {
+   "id": "high3_low3_233",
+   "side": [
+    "high",
+    "low"
+   ],
+   "run": [
+    3,
+    3
+   ],
+   "seed": 233,
+   "win": "high",
+   "why": "連成五顆",
+   "n": 17,
+   "maxMs": [
+    776,
+    590
+   ]
+  },
+  {
+   "id": "high3_medium1_113",
+   "side": [
+    "high",
+    "medium"
+   ],
+   "run": [
+    3,
+    1
+   ],
+   "seed": 113,
+   "win": "high",
+   "why": "連成五顆",
+   "n": 21,
+   "maxMs": [
+    773,
+    852
+   ]
+  },
+  {
+   "id": "high3_medium1_213",
+   "side": [
+    "high",
+    "medium"
+   ],
+   "run": [
+    3,
+    1
+   ],
+   "seed": 213,
+   "win": "high",
+   "why": "連成五顆",
+   "n": 21,
+   "maxMs": [
+    260,
+    852
+   ]
+  },
+  {
+   "id": "high3_medium2_123",
+   "side": [
+    "high",
+    "medium"
+   ],
+   "run": [
+    3,
+    2
+   ],
+   "seed": 123,
+   "win": "high",
+   "why": "連成五顆",
+   "n": 19,
+   "maxMs": [
+    770,
+    840
+   ]
+  },
+  {
+   "id": "high3_medium2_223",
+   "side": [
+    "high",
+    "medium"
+   ],
+   "run": [
+    3,
+    2
+   ],
+   "seed": 223,
+   "win": "high",
+   "why": "連成五顆",
+   "n": 25,
+   "maxMs": [
+    802,
+    842
+   ]
+  },
+  {
+   "id": "high3_medium3_133",
+   "side": [
+    "high",
+    "medium"
+   ],
+   "run": [
+    3,
+    3
+   ],
+   "seed": 133,
+   "win": "high",
+   "why": "連成五顆",
+   "n": 21,
+   "maxMs": [
+    758,
+    782
+   ]
+  },
+  {
+   "id": "high3_medium3_233",
+   "side": [
+    "high",
+    "medium"
+   ],
+   "run": [
+    3,
+    3
+   ],
+   "seed": 233,
+   "win": "high",
+   "why": "連成五顆",
+   "n": 23,
+   "maxMs": [
+    683,
+    701
+   ]
+  },
+  {
+   "id": "low1_high1_111",
+   "side": [
+    "low",
+    "high"
+   ],
+   "run": [
+    1,
+    1
+   ],
+   "seed": 111,
+   "win": "low",
+   "why": "連成五顆",
+   "n": 39,
+   "maxMs": [
+    899,
+    966
+   ]
+  },
+  {
+   "id": "low1_high1_211",
+   "side": [
+    "low",
+    "high"
+   ],
+   "run": [
+    1,
+    1
+   ],
+   "seed": 211,
+   "win": "low",
+   "why": "連成五顆",
+   "n": 27,
+   "maxMs": [
+    823,
+    881
+   ]
+  },
+  {
+   "id": "low1_high2_112",
+   "side": [
+    "low",
+    "high"
+   ],
+   "run": [
+    1,
+    2
+   ],
+   "seed": 112,
+   "win": "low",
+   "why": "連成五顆",
+   "n": 17,
+   "maxMs": [
+    899,
+    995
+   ]
+  },
+  {
+   "id": "low1_high2_212",
+   "side": [
+    "low",
+    "high"
+   ],
+   "run": [
+    1,
+    2
+   ],
+   "seed": 212,
+   "win": "high",
+   "why": "連成五顆",
+   "n": 132,
+   "maxMs": [
+    835,
+    962
+   ]
+  },
+  {
+   "id": "low1_high3_113",
+   "side": [
+    "low",
+    "high"
+   ],
+   "run": [
+    1,
+    3
+   ],
+   "seed": 113,
+   "win": "low",
+   "why": "連成五顆",
+   "n": 25,
+   "maxMs": [
+    754,
+    780
+   ]
+  },
+  {
+   "id": "low1_high3_213",
+   "side": [
+    "low",
+    "high"
+   ],
+   "run": [
+    1,
+    3
+   ],
+   "seed": 213,
+   "win": "low",
+   "why": "連成五顆",
+   "n": 21,
+   "maxMs": [
+    727,
+    803
+   ]
+  },
+  {
+   "id": "low1_medium1_111",
+   "side": [
+    "low",
+    "medium"
+   ],
+   "run": [
+    1,
+    1
+   ],
+   "seed": 111,
+   "win": "low",
+   "why": "連成五顆",
+   "n": 69,
+   "maxMs": [
+    734,
+    855
+   ]
+  },
+  {
+   "id": "low1_medium1_211",
+   "side": [
+    "low",
+    "medium"
+   ],
+   "run": [
+    1,
+    1
+   ],
+   "seed": 211,
+   "win": "low",
+   "why": "連成五顆",
+   "n": 25,
+   "maxMs": [
+    724,
+    853
+   ]
+  },
+  {
+   "id": "low1_medium2_112",
+   "side": [
+    "low",
+    "medium"
+   ],
+   "run": [
+    1,
+    2
+   ],
+   "seed": 112,
+   "win": "low",
+   "why": "連成五顆",
+   "n": 31,
+   "maxMs": [
+    724,
+    842
+   ]
+  },
+  {
+   "id": "low1_medium2_212",
+   "side": [
+    "low",
+    "medium"
+   ],
+   "run": [
+    1,
+    2
+   ],
+   "seed": 212,
+   "win": "low",
+   "why": "連成五顆",
+   "n": 39,
+   "maxMs": [
+    727,
+    844
+   ]
+  },
+  {
+   "id": "low1_medium3_113",
+   "side": [
+    "low",
+    "medium"
+   ],
+   "run": [
+    1,
+    3
+   ],
+   "seed": 113,
+   "win": "low",
+   "why": "連成五顆",
+   "n": 21,
+   "maxMs": [
+    609,
+    781
+   ]
+  },
+  {
+   "id": "low1_medium3_213",
+   "side": [
+    "low",
+    "medium"
+   ],
+   "run": [
+    1,
+    3
+   ],
+   "seed": 213,
+   "win": "low",
+   "why": "連成五顆",
+   "n": 17,
+   "maxMs": [
+    725,
+    810
+   ]
+  },
+  {
+   "id": "low2_high1_121",
+   "side": [
+    "low",
+    "high"
+   ],
+   "run": [
+    2,
+    1
+   ],
+   "seed": 121,
+   "win": "low",
+   "why": "連成五顆",
+   "n": 11,
+   "maxMs": [
+    310,
+    314
+   ]
+  },
+  {
+   "id": "low2_high1_221",
+   "side": [
+    "low",
+    "high"
+   ],
+   "run": [
+    2,
+    1
+   ],
+   "seed": 221,
+   "win": "low",
+   "why": "連成五顆",
+   "n": 15,
+   "maxMs": [
+    687,
+    885
+   ]
+  },
+  {
+   "id": "low2_high2_122",
+   "side": [
+    "low",
+    "high"
+   ],
+   "run": [
+    2,
+    2
+   ],
+   "seed": 122,
+   "win": "low",
+   "why": "連成五顆",
+   "n": 9,
+   "maxMs": [
+    684,
+    863
+   ]
+  },
+  {
+   "id": "low2_high2_222",
+   "side": [
+    "low",
+    "high"
+   ],
+   "run": [
+    2,
+    2
+   ],
+   "seed": 222,
+   "win": "low",
+   "why": "連成五顆",
+   "n": 17,
+   "maxMs": [
+    754,
+    873
+   ]
+  },
+  {
+   "id": "low2_high3_123",
+   "side": [
+    "low",
+    "high"
+   ],
+   "run": [
+    2,
+    3
+   ],
+   "seed": 123,
+   "win": "low",
+   "why": "連成五顆",
+   "n": 17,
+   "maxMs": [
+    683,
+    806
+   ]
+  },
+  {
+   "id": "low2_high3_223",
+   "side": [
+    "low",
+    "high"
+   ],
+   "run": [
+    2,
+    3
+   ],
+   "seed": 223,
+   "win": "low",
+   "why": "連成五顆",
+   "n": 15,
+   "maxMs": [
+    769,
+    807
+   ]
+  },
+  {
+   "id": "low2_medium1_121",
+   "side": [
+    "low",
+    "medium"
+   ],
+   "run": [
+    2,
+    1
+   ],
+   "seed": 121,
+   "win": "low",
+   "why": "連成五顆",
+   "n": 11,
+   "maxMs": [
+    145,
+    851
+   ]
+  },
+  {
+   "id": "low2_medium1_221",
+   "side": [
+    "low",
+    "medium"
+   ],
+   "run": [
+    2,
+    1
+   ],
+   "seed": 221,
+   "win": "low",
+   "why": "連成五顆",
+   "n": 15,
+   "maxMs": [
+    682,
+    853
+   ]
+  },
+  {
+   "id": "low2_medium2_122",
+   "side": [
+    "low",
+    "medium"
+   ],
+   "run": [
+    2,
+    2
+   ],
+   "seed": 122,
+   "win": "low",
+   "why": "連成五顆",
+   "n": 13,
+   "maxMs": [
+    682,
+    841
+   ]
+  },
+  {
+   "id": "low2_medium2_222",
+   "side": [
+    "low",
+    "medium"
+   ],
+   "run": [
+    2,
+    2
+   ],
+   "seed": 222,
+   "win": "low",
+   "why": "連成五顆",
+   "n": 15,
+   "maxMs": [
+    754,
+    850
+   ]
+  },
+  {
+   "id": "low2_medium3_123",
+   "side": [
+    "low",
+    "medium"
+   ],
+   "run": [
+    2,
+    3
+   ],
+   "seed": 123,
+   "win": "low",
+   "why": "連成五顆",
+   "n": 17,
+   "maxMs": [
+    759,
+    810
+   ]
+  },
+  {
+   "id": "low2_medium3_223",
+   "side": [
+    "low",
+    "medium"
+   ],
+   "run": [
+    2,
+    3
+   ],
+   "seed": 223,
+   "win": "low",
+   "why": "連成五顆",
+   "n": 31,
+   "maxMs": [
+    753,
+    810
+   ]
+  },
+  {
+   "id": "low3_high1_131",
+   "side": [
+    "low",
+    "high"
+   ],
+   "run": [
+    3,
+    1
+   ],
+   "seed": 131,
+   "win": "low",
+   "why": "連成五顆",
+   "n": 15,
+   "maxMs": [
+    636,
+    878
+   ]
+  },
+  {
+   "id": "low3_high1_231",
+   "side": [
+    "low",
+    "high"
+   ],
+   "run": [
+    3,
+    1
+   ],
+   "seed": 231,
+   "win": "low",
+   "why": "連成五顆",
+   "n": 25,
+   "maxMs": [
+    699,
+    883
+   ]
+  },
+  {
+   "id": "low3_high2_132",
+   "side": [
+    "low",
+    "high"
+   ],
+   "run": [
+    3,
+    2
+   ],
+   "seed": 132,
+   "win": "low",
+   "why": "連成五顆",
+   "n": 19,
+   "maxMs": [
+    596,
+    871
+   ]
+  },
+  {
+   "id": "low3_high2_232",
+   "side": [
+    "low",
+    "high"
+   ],
+   "run": [
+    3,
+    2
+   ],
+   "seed": 232,
+   "win": "low",
+   "why": "連成五顆",
+   "n": 33,
+   "maxMs": [
+    594,
+    877
+   ]
+  },
+  {
+   "id": "low3_high3_133",
+   "side": [
+    "low",
+    "high"
+   ],
+   "run": [
+    3,
+    3
+   ],
+   "seed": 133,
+   "win": "low",
+   "why": "連成五顆",
+   "n": 17,
+   "maxMs": [
+    594,
+    770
+   ]
+  },
+  {
+   "id": "low3_high3_233",
+   "side": [
+    "low",
+    "high"
+   ],
+   "run": [
+    3,
+    3
+   ],
+   "seed": 233,
+   "win": "low",
+   "why": "連成五顆",
+   "n": 15,
+   "maxMs": [
+    504,
+    772
+   ]
+  },
+  {
+   "id": "low3_medium1_131",
+   "side": [
+    "low",
+    "medium"
+   ],
+   "run": [
+    3,
+    1
+   ],
+   "seed": 131,
+   "win": "low",
+   "why": "連成五顆",
+   "n": 15,
+   "maxMs": [
+    499,
+    852
+   ]
+  },
+  {
+   "id": "low3_medium1_231",
+   "side": [
+    "low",
+    "medium"
+   ],
+   "run": [
+    3,
+    1
+   ],
+   "seed": 231,
+   "win": "low",
+   "why": "連成五顆",
+   "n": 27,
+   "maxMs": [
+    590,
+    852
+   ]
+  },
+  {
+   "id": "low3_medium2_132",
+   "side": [
+    "low",
+    "medium"
+   ],
+   "run": [
+    3,
+    2
+   ],
+   "seed": 132,
+   "win": "medium",
+   "why": "連成五顆",
+   "n": 50,
+   "maxMs": [
+    1058,
+    1058
+   ]
+  },
+  {
+   "id": "low3_medium2_232",
+   "side": [
+    "low",
+    "medium"
+   ],
+   "run": [
+    3,
+    2
+   ],
+   "seed": 232,
+   "win": "low",
+   "why": "連成五顆",
+   "n": 19,
+   "maxMs": [
+    647,
+    882
+   ]
+  },
+  {
+   "id": "low3_medium3_133",
+   "side": [
+    "low",
+    "medium"
+   ],
+   "run": [
+    3,
+    3
+   ],
+   "seed": 133,
+   "win": "low",
+   "why": "連成五顆",
+   "n": 23,
+   "maxMs": [
+    837,
+    894
+   ]
+  },
+  {
+   "id": "low3_medium3_233",
+   "side": [
+    "low",
+    "medium"
+   ],
+   "run": [
+    3,
+    3
+   ],
+   "seed": 233,
+   "win": "low",
+   "why": "連成五顆",
+   "n": 13,
+   "maxMs": [
+    607,
+    855
+   ]
+  },
+  {
+   "id": "medium1_high1_111",
+   "side": [
+    "medium",
+    "high"
+   ],
+   "run": [
+    1,
+    1
+   ],
+   "seed": 111,
+   "win": "medium",
+   "why": "連成五顆",
+   "n": 23,
+   "maxMs": [
+    873,
+    904
+   ]
+  },
+  {
+   "id": "medium1_high1_211",
+   "side": [
+    "medium",
+    "high"
+   ],
+   "run": [
+    1,
+    1
+   ],
+   "seed": 211,
+   "win": "medium",
+   "why": "連成五顆",
+   "n": 19,
+   "maxMs": [
+    854,
+    873
+   ]
+  },
+  {
+   "id": "medium1_high2_112",
+   "side": [
+    "medium",
+    "high"
+   ],
+   "run": [
+    1,
+    2
+   ],
+   "seed": 112,
+   "win": "medium",
+   "why": "連成五顆",
+   "n": 23,
+   "maxMs": [
+    855,
+    862
+   ]
+  },
+  {
+   "id": "medium1_high2_212",
+   "side": [
+    "medium",
+    "high"
+   ],
+   "run": [
+    1,
+    2
+   ],
+   "seed": 212,
+   "win": "medium",
+   "why": "連成五顆",
+   "n": 31,
+   "maxMs": [
+    859,
+    873
+   ]
+  },
+  {
+   "id": "medium1_high3_113",
+   "side": [
+    "medium",
+    "high"
+   ],
+   "run": [
+    1,
+    3
+   ],
+   "seed": 113,
+   "win": "high",
+   "why": "連成五顆",
+   "n": 40,
+   "maxMs": [
+    864,
+    804
+   ]
+  },
+  {
+   "id": "medium1_high3_213",
+   "side": [
+    "medium",
+    "high"
+   ],
+   "run": [
+    1,
+    3
+   ],
+   "seed": 213,
+   "win": "medium",
+   "why": "連成五顆",
+   "n": 15,
+   "maxMs": [
+    853,
+    769
+   ]
+  },
+  {
+   "id": "medium1_low1_111",
+   "side": [
+    "medium",
+    "low"
+   ],
+   "run": [
+    1,
+    1
+   ],
+   "seed": 111,
+   "win": "medium",
+   "why": "連成五顆",
+   "n": 29,
+   "maxMs": [
+    854,
+    726
+   ]
+  },
+  {
+   "id": "medium1_low1_211",
+   "side": [
+    "medium",
+    "low"
+   ],
+   "run": [
+    1,
+    1
+   ],
+   "seed": 211,
+   "win": "low",
+   "why": "連成五顆",
+   "n": 26,
+   "maxMs": [
+    853,
+    725
+   ]
+  },
+  {
+   "id": "medium1_low2_121",
+   "side": [
+    "medium",
+    "low"
+   ],
+   "run": [
+    1,
+    2
+   ],
+   "seed": 121,
+   "win": "medium",
+   "why": "連成五顆",
+   "n": 11,
+   "maxMs": [
+    98,
+    660
+   ]
+  },
+  {
+   "id": "medium1_low2_221",
+   "side": [
+    "medium",
+    "low"
+   ],
+   "run": [
+    1,
+    2
+   ],
+   "seed": 221,
+   "win": "medium",
+   "why": "連成五顆",
+   "n": 19,
+   "maxMs": [
+    853,
+    796
+   ]
+  },
+  {
+   "id": "medium1_low3_131",
+   "side": [
+    "medium",
+    "low"
+   ],
+   "run": [
+    1,
+    3
+   ],
+   "seed": 131,
+   "win": "medium",
+   "why": "連成五顆",
+   "n": 13,
+   "maxMs": [
+    854,
+    420
+   ]
+  },
+  {
+   "id": "medium1_low3_231",
+   "side": [
+    "medium",
+    "low"
+   ],
+   "run": [
+    1,
+    3
+   ],
+   "seed": 231,
+   "win": "medium",
+   "why": "連成五顆",
+   "n": 17,
+   "maxMs": [
+    854,
+    595
+   ]
+  },
+  {
+   "id": "medium2_high1_121",
+   "side": [
+    "medium",
+    "high"
+   ],
+   "run": [
+    2,
+    1
+   ],
+   "seed": 121,
+   "win": "medium",
+   "why": "連成五顆",
+   "n": 13,
+   "maxMs": [
+    71,
+    442
+   ]
+  },
+  {
+   "id": "medium2_high1_221",
+   "side": [
+    "medium",
+    "high"
+   ],
+   "run": [
+    2,
+    1
+   ],
+   "seed": 221,
+   "win": "medium",
+   "why": "連成五顆",
+   "n": 21,
+   "maxMs": [
+    787,
+    874
+   ]
+  },
+  {
+   "id": "medium2_high2_122",
+   "side": [
+    "medium",
+    "high"
+   ],
+   "run": [
+    2,
+    2
+   ],
+   "seed": 122,
+   "win": "medium",
+   "why": "連成五顆",
+   "n": 13,
+   "maxMs": [
+    782,
+    862
+   ]
+  },
+  {
+   "id": "medium2_high2_222",
+   "side": [
+    "medium",
+    "high"
+   ],
+   "run": [
+    2,
+    2
+   ],
+   "seed": 222,
+   "win": "medium",
+   "why": "連成五顆",
+   "n": 19,
+   "maxMs": [
+    782,
+    851
+   ]
+  },
+  {
+   "id": "medium2_high3_123",
+   "side": [
+    "medium",
+    "high"
+   ],
+   "run": [
+    2,
+    3
+   ],
+   "seed": 123,
+   "win": "medium",
+   "why": "連成五顆",
+   "n": 17,
+   "maxMs": [
+    781,
+    767
+   ]
+  },
+  {
+   "id": "medium2_high3_223",
+   "side": [
+    "medium",
+    "high"
+   ],
+   "run": [
+    2,
+    3
+   ],
+   "seed": 223,
+   "win": "medium",
+   "why": "連成五顆",
+   "n": 17,
+   "maxMs": [
+    842,
+    759
+   ]
+  },
+  {
+   "id": "medium2_low1_112",
+   "side": [
+    "medium",
+    "low"
+   ],
+   "run": [
+    2,
+    1
+   ],
+   "seed": 112,
+   "win": "medium",
+   "why": "連成五顆",
+   "n": 25,
+   "maxMs": [
+    840,
+    726
+   ]
+  },
+  {
+   "id": "medium2_low1_212",
+   "side": [
+    "medium",
+    "low"
+   ],
+   "run": [
+    2,
+    1
+   ],
+   "seed": 212,
+   "win": "medium",
+   "why": "連成五顆",
+   "n": 21,
+   "maxMs": [
+    786,
+    731
+   ]
+  },
+  {
+   "id": "medium2_low2_122",
+   "side": [
+    "medium",
+    "low"
+   ],
+   "run": [
+    2,
+    2
+   ],
+   "seed": 122,
+   "win": "medium",
+   "why": "連成五顆",
+   "n": 17,
+   "maxMs": [
+    222,
+    753
+   ]
+  },
+  {
+   "id": "medium2_low2_222",
+   "side": [
+    "medium",
+    "low"
+   ],
+   "run": [
+    2,
+    2
+   ],
+   "seed": 222,
+   "win": "medium",
+   "why": "連成五顆",
+   "n": 19,
+   "maxMs": [
+    781,
+    753
+   ]
+  },
+  {
+   "id": "medium2_low3_132",
+   "side": [
+    "medium",
+    "low"
+   ],
+   "run": [
+    2,
+    3
+   ],
+   "seed": 132,
+   "win": "medium",
+   "why": "連成五顆",
+   "n": 21,
+   "maxMs": [
+    880,
+    795
+   ]
+  },
+  {
+   "id": "medium2_low3_232",
+   "side": [
+    "medium",
+    "low"
+   ],
+   "run": [
+    2,
+    3
+   ],
+   "seed": 232,
+   "win": "medium",
+   "why": "連成五顆",
+   "n": 15,
+   "maxMs": [
+    782,
+    615
+   ]
+  },
+  {
+   "id": "medium3_high1_131",
+   "side": [
+    "medium",
+    "high"
+   ],
+   "run": [
+    3,
+    1
+   ],
+   "seed": 131,
+   "win": "medium",
+   "why": "連成五顆",
+   "n": 17,
+   "maxMs": [
+    702,
+    822
+   ]
+  },
+  {
+   "id": "medium3_high1_231",
+   "side": [
+    "medium",
+    "high"
+   ],
+   "run": [
+    3,
+    1
+   ],
+   "seed": 231,
+   "win": "medium",
+   "why": "連成五顆",
+   "n": 17,
+   "maxMs": [
+    702,
+    846
+   ]
+  },
+  {
+   "id": "medium3_high2_132",
+   "side": [
+    "medium",
+    "high"
+   ],
+   "run": [
+    3,
+    2
+   ],
+   "seed": 132,
+   "win": "medium",
+   "why": "連成五顆",
+   "n": 17,
+   "maxMs": [
+    787,
+    872
+   ]
+  },
+  {
+   "id": "medium3_high2_232",
+   "side": [
+    "medium",
+    "high"
+   ],
+   "run": [
+    3,
+    2
+   ],
+   "seed": 232,
+   "win": "medium",
+   "why": "連成五顆",
+   "n": 25,
+   "maxMs": [
+    702,
+    862
+   ]
+  },
+  {
+   "id": "medium3_high3_133",
+   "side": [
+    "medium",
+    "high"
+   ],
+   "run": [
+    3,
+    3
+   ],
+   "seed": 133,
+   "win": "medium",
+   "why": "連成五顆",
+   "n": 19,
+   "maxMs": [
+    715,
+    803
+   ]
+  },
+  {
+   "id": "medium3_high3_233",
+   "side": [
+    "medium",
+    "high"
+   ],
+   "run": [
+    3,
+    3
+   ],
+   "seed": 233,
+   "win": "medium",
+   "why": "連成五顆",
+   "n": 19,
+   "maxMs": [
+    701,
+    765
+   ]
+  },
+  {
+   "id": "medium3_low1_113",
+   "side": [
+    "medium",
+    "low"
+   ],
+   "run": [
+    3,
+    1
+   ],
+   "seed": 113,
+   "win": "medium",
+   "why": "連成五顆",
+   "n": 25,
+   "maxMs": [
+    746,
+    726
+   ]
+  },
+  {
+   "id": "medium3_low1_213",
+   "side": [
+    "medium",
+    "low"
+   ],
+   "run": [
+    3,
+    1
+   ],
+   "seed": 213,
+   "win": "medium",
+   "why": "連成五顆",
+   "n": 17,
+   "maxMs": [
+    702,
+    726
+   ]
+  },
+  {
+   "id": "medium3_low2_123",
+   "side": [
+    "medium",
+    "low"
+   ],
+   "run": [
+    3,
+    2
+   ],
+   "seed": 123,
+   "win": "medium",
+   "why": "連成五顆",
+   "n": 17,
+   "maxMs": [
+    703,
+    753
+   ]
+  },
+  {
+   "id": "medium3_low2_223",
+   "side": [
+    "medium",
+    "low"
+   ],
+   "run": [
+    3,
+    2
+   ],
+   "seed": 223,
+   "win": "low",
+   "why": "連成五顆",
+   "n": 20,
+   "maxMs": [
+    778,
+    753
+   ]
+  },
+  {
+   "id": "medium3_low3_133",
+   "side": [
+    "medium",
+    "low"
+   ],
+   "run": [
+    3,
+    3
+   ],
+   "seed": 133,
+   "win": "medium",
+   "why": "連成五顆",
+   "n": 15,
+   "maxMs": [
+    712,
+    908
+   ]
+  },
+  {
+   "id": "medium3_low3_233",
+   "side": [
+    "medium",
+    "low"
+   ],
+   "run": [
+    3,
+    3
+   ],
+   "seed": 233,
+   "win": "medium",
+   "why": "連成五顆",
+   "n": 15,
+   "maxMs": [
+    703,
+    596
+   ]
+  }
+ ]
+}

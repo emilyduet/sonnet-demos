@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<!-- EmilyDuet:start -->
+<!--
+  透明機芯（Claude Sonnet 5.6，強度 high）
+  製作：EmilyDuet（YouTube）https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ
+  原版：https://emilyduet.github.io/sonnet-demos/works/watch/high/
+  專案：https://github.com/emilyduet/sonnet-demos
+  授權：CC BY-NC 4.0。可以分享和修改，請保留這段、標示 EmilyDuet 並附上原版連結；不可以商業使用。
+-->
+<link rel="canonical" href="https://emilyduet.github.io/sonnet-demos/works/watch/high/"><meta name="author" content="EmilyDuet"><meta name="copyright" content="EmilyDuet，CC BY-NC 4.0"><link rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "透明機芯（Claude Sonnet 5.6，強度 high）", "url": "https://emilyduet.github.io/sonnet-demos/works/watch/high/", "author": {"@type": "Organization", "name": "EmilyDuet", "url": "https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ"}, "license": "https://creativecommons.org/licenses/by-nc/4.0/", "isBasedOn": "https://github.com/emilyduet/sonnet-demos"}</script>
+<!-- EmilyDuet:end -->
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>透明機芯｜可以拆開看的機械錶</title>
+<link rel="icon" href="data:,">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: #090c12; color: #eef1f6;
+    font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif;
+    -webkit-user-select: none; user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
+  }
+  canvas#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+  canvas#view:active { cursor: grabbing; }
+
+  header { position: fixed; left: 32px; top: calc(24px + env(safe-area-inset-top)); pointer-events: none; }
+  h1 { font-size: 28px; letter-spacing: .24em; font-weight: 600; }
+  #clock { margin-top: 6px; font-size: 14px; color: #9aa6b8; font-variant-numeric: tabular-nums; letter-spacing: .08em; }
+
+  #card {
+    position: fixed; left: 32px; top: 42%; width: min(320px, 24vw); min-width: 240px;
+    padding: 18px 20px; border-radius: 14px;
+    background: rgba(20, 26, 37, .86); border: 1px solid rgba(232, 184, 96, .45);
+    box-shadow: 0 14px 40px rgba(0,0,0,.4);
+    opacity: 0; transform: translateY(8px); transition: opacity .25s, transform .25s;
+    pointer-events: none;
+  }
+  #card.show { opacity: 1; transform: none; }
+  #card h2 { font-size: 21px; color: #ffd486; margin-bottom: 8px; letter-spacing: .06em; padding-right: 30px; }
+  #card p { font-size: 15px; line-height: 1.75; color: #dbe1ea; }
+  #close {
+    position: absolute; right: 4px; top: 4px; width: 44px; height: 44px;
+    border: 0; background: none; color: #9aa6b8; font-size: 24px; cursor: pointer; display: none;
+  }
+  #card.show #close { display: block; pointer-events: auto; }
+
+  svg#leader { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  #leader line { stroke: #ffd486; stroke-width: 1.3; opacity: .75; }
+  #leader circle { fill: none; stroke: #ffd486; stroke-width: 2; }
+
+  #controls {
+    position: fixed; left: 50%; transform: translateX(-50%);
+    bottom: calc(18px + env(safe-area-inset-bottom));
+    width: min(620px, calc(100% - 24px));
+  }
+  .bar {
+    display: flex; align-items: center; gap: 12px; padding: 6px 10px 6px 18px;
+    background: rgba(20, 26, 37, .82); border: 1px solid rgba(255,255,255,.1); border-radius: 999px;
+  }
+  .bar span { font-size: 14px; white-space: nowrap; color: #c6cedb; }
+  #explode { -webkit-appearance: none; appearance: none; flex: 1; min-width: 0; height: 44px; background: transparent; cursor: pointer; touch-action: none; }
+  #explode::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: linear-gradient(90deg, #e8b860, #5d6b82); }
+  #explode::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 30px; height: 30px; margin-top: -13px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff4d8, #d9a548 60%, #8d6420); border: 1px solid #fbe3ad;
+    box-shadow: 0 2px 8px rgba(0,0,0,.5);
+  }
+  #explode::-moz-range-track { height: 4px; border-radius: 4px; background: #5d6b82; }
+  #explode::-moz-range-thumb { width: 28px; height: 28px; border-radius: 50%; background: #d9a548; border: 1px solid #fbe3ad; }
+  #reset {
+    height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.18);
+    background: rgba(255,255,255,.05); color: #eef1f6; font: inherit; font-size: 14px; white-space: nowrap; cursor: pointer;
+  }
+  #hint { text-align: center; font-size: 12px; color: #7f8b9e; margin-top: 8px; }
+
+  #fail {
+    position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(440px, calc(100% - 32px));
+    padding: 22px; border-radius: 14px; background: #171d29; line-height: 1.8; font-size: 15px; display: none;
+  }
+
+  @media (max-width: 720px) {
+    header { left: 16px; top: calc(14px + env(safe-area-inset-top)); }
+    h1 { font-size: 21px; }
+    #card { left: 12px; right: 12px; width: auto; min-width: 0; top: auto; bottom: calc(108px + env(safe-area-inset-bottom)); padding: 12px 16px; }
+    body.demo #card { bottom: calc(28px + env(safe-area-inset-bottom)); }
+    #card h2 { font-size: 18px; margin-bottom: 4px; }
+    #card p { font-size: 14px; line-height: 1.65; }
+    .bar { gap: 8px; padding-left: 14px; }
+    #reset { padding: 0 12px; }
+    #hint { font-size: 11px; }
+  }
+  @media (max-height: 520px) and (min-width: 721px) {
+    header { top: 10px; }
+    h1 { font-size: 19px; }
+    #card { top: 76px; padding: 12px 14px; }
+    #controls { bottom: 6px; }
+    #hint { display: none; }
+  }
+  body.demo #controls { display: none; }
+  body.demo #close { display: none !important; }
+  body.demo canvas#view { cursor: default; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "../../../vendor/three/build/three.module.js",
+    "three/addons/": "../../../vendor/three/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="view" aria-label="可旋轉的 3D 機械錶"></canvas>
+<svg id="leader"><line id="leadLine" visibility="hidden"/><circle id="leadDot" r="7" visibility="hidden"/></svg>
+<header>
+  <h1>透明機芯</h1>
+  <div id="clock">現在時間 --:--:--</div>
+</header>
+<div id="card" role="status">
+  <button id="close" aria-label="關閉說明">×</button>
+  <h2 id="cardName"></h2>
+  <p id="cardDesc"></p>
+</div>
+<div id="controls">
+  <div class="bar">
+    <span>組裝</span>
+    <input id="explode" type="range" min="0" max="1000" value="0" aria-label="拆解程度">
+    <span>拆解</span>
+    <button id="reset">重設</button>
+  </div>
+  <div id="hint">拖曳旋轉 · 滾輪或雙指縮放 · 點零件看說明</div>
+</div>
+<div id="fail">
+  畫面沒有載入成功。<br>
+  瀏覽器不允許直接雙擊開啟的網頁讀取 3D 程式庫，請在這個資料夾啟動本機伺服器（例如執行
+  <code>python -m http.server</code>），再打開 <code>http://localhost:8000/</code>。<br>
+  如果已經用伺服器開啟，請確認瀏覽器支援 WebGL2。
+</div>
+<script>
+  window.addEventListener('load', function () {
+    setTimeout(function () {
+      if (!window.__watchReady) document.getElementById('fail').style.display = 'block';
+    }, 300);
+  });
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const DEMO = new URLSearchParams(location.search).get('demo') === '1';
+if (DEMO) document.body.classList.add('demo');
+
+const TAU = Math.PI * 2;
+const V2 = (x, y) => new THREE.Vector2(x, y);
+const polar = (r, a) => V2(r * Math.cos(a), r * Math.sin(a));
+const deg = d => d * Math.PI / 180;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const smooth = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+const mix = (a, b, t) => a + (b - a) * t;
+
+/* ───────── 場景 ───────── */
+const canvas = document.getElementById('view');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(32, 1, 0.5, 400);
+
+function canvasTexture(size, draw, srgb = true) {
+  const c = document.createElement('canvas');
+  c.width = c.height = size;
+  draw(c.getContext('2d'), size);
+  const t = new THREE.CanvasTexture(c);
+  if (srgb) t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  return t;
+}
+
+scene.background = canvasTexture(512, (g, s) => {
+  const grad = g.createRadialGradient(s / 2, s * 0.46, 0, s / 2, s / 2, s * 0.72);
+  grad.addColorStop(0, '#2a3445');
+  grad.addColorStop(0.55, '#141a25');
+  grad.addColorStop(1, '#07090e');
+  g.fillStyle = grad;
+  g.fillRect(0, 0, s, s);
+});
+
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.9;
+
+const keyLight = new THREE.DirectionalLight(0xfff1dc, 1.5);
+keyLight.position.set(5, 10, 7);
+const rimLight = new THREE.DirectionalLight(0x8fb4ff, 1.1);
+rimLight.position.set(-8, 2, -6);
+scene.add(keyLight, rimLight);
+
+/* ───────── 程式貼圖 ───────── */
+// 魚鱗紋（底板）
+const perlage = canvasTexture(256, (g, s) => {
+  g.fillStyle = '#c4c8ce';
+  g.fillRect(0, 0, s, s);
+  const step = s / 6;
+  for (let j = -1; j <= 7; j++) {
+    for (let i = -1; i <= 7; i++) {
+      const x = i * step + (j % 2 ? step / 2 : 0), y = j * step;
+      const grad = g.createRadialGradient(x - 6, y - 6, 2, x, y, step * 0.72);
+      grad.addColorStop(0, '#ffffff');
+      grad.addColorStop(0.6, '#c9cdd4');
+      grad.addColorStop(1, '#8f959e');
+      g.fillStyle = grad;
+      g.beginPath();
+      g.arc(x, y, step * 0.7, 0, TAU);
+      g.fill();
+    }
+  }
+});
+perlage.wrapS = perlage.wrapT = THREE.RepeatWrapping;
+perlage.repeat.set(1.1, 1.1);
+
+// 波紋（夾板）
+const stripes = canvasTexture(256, (g, s) => {
+  for (let x = 0; x < s; x++) {
+    const v = Math.round(190 + 60 * Math.sin((x / s) * TAU * 4));
+    g.fillStyle = `rgb(${v},${v},${v})`;
+    g.fillRect(x, 0, 1, s);
+  }
+});
+stripes.wrapS = stripes.wrapT = THREE.RepeatWrapping;
+stripes.repeat.set(1.15, 1.15);
+stripes.rotation = 0.6;
+
+// 髮絲紋（錶殼粗糙度）
+const brushed = canvasTexture(256, (g, s) => {
+  let seed = 7;
+  const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let y = 0; y < s; y++) {
+    const v = Math.round(150 + rand() * 105);
+    g.fillStyle = `rgb(${v},${v},${v})`;
+    g.fillRect(0, y, s, 1);
+  }
+}, false);
+
+/* ───────── 材質 ───────── */
+const std = o => new THREE.MeshStandardMaterial(o);
+const BASE_MATS = {
+  steel: std({ color: 0xd9dee5, metalness: 1, roughness: 0.24 }),
+  darkSteel: std({ color: 0x77808c, metalness: 1, roughness: 0.34 }),
+  gold: std({ color: 0xe6b864, metalness: 1, roughness: 0.27 }),
+  brass: std({ color: 0xd8b978, metalness: 1, roughness: 0.34 }),
+  rose: std({ color: 0xd8957a, metalness: 1, roughness: 0.26 }),
+  blued: std({ color: 0x3f6fe0, metalness: 0.85, roughness: 0.2, emissive: 0x06113a }),
+  red: std({ color: 0xff6248, metalness: 0.55, roughness: 0.3, emissive: 0x2a0500 }),
+  lume: std({ color: 0xf4f1dc, metalness: 0, roughness: 0.5, emissive: 0x3a392c }),
+  ruby: std({ color: 0xd2103f, metalness: 0.25, roughness: 0.08, emissive: 0x33000c }),
+  slot: std({ color: 0x07102a, metalness: 0.6, roughness: 0.5 }),
+  plate: std({ color: 0xaab1bb, metalness: 1, roughness: 0.36, map: perlage }),
+  bridge: std({ color: 0xd8dce2, metalness: 1, roughness: 0.27, map: stripes }),
+  spring: std({ color: 0x9fb4d8, metalness: 1, roughness: 0.26, side: THREE.DoubleSide }),
+  hair: std({ color: 0x8aa8ff, metalness: 0.9, roughness: 0.25, emissive: 0x0a1540, side: THREE.DoubleSide }),
+  case: std({ color: 0xd3d8df, metalness: 1, roughness: 0.34, roughnessMap: brushed }),
+  glass: std({ color: 0x000000, metalness: 0, roughness: 0.04, emissive: 0x03070d, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }),
+  smoke: std({ color: 0x1b2c4a, metalness: 0, roughness: 0.12, transparent: true, opacity: 0.2, depthWrite: false })
+};
+
+/* ───────── 零件資料 ───────── */
+const INFO = {
+  crystal: ['錶鏡（錶蓋）', '又硬又透明的蓋子，讓你看得到時間，也擋住灰塵和刮傷。'],
+  bezel: ['錶圈', '固定錶鏡的金屬圈，像窗框一樣把玻璃框住。'],
+  hourHand: ['時針', '最短的指針，12 小時才繞一圈。'],
+  minHand: ['分針', '長長的指針，60 分鐘繞一圈，告訴你現在幾分。'],
+  secHand: ['秒針', '直接裝在第四輪的軸上，60 秒繞一圈。'],
+  dial: ['錶盤', '印著刻度的盤面，中間做成透明的，讓你看見裡面的齒輪。'],
+  cannon: ['分輪', '套在中心軸上的小齒輪，把分針的轉動分給時針那一組。'],
+  minuteWheel: ['跨輪', '夾在分輪和時輪中間，幫忙把轉速一步步降下來。'],
+  hourWheel: ['時輪', '帶著時針轉，速度剛好是分針的十二分之一。'],
+  center: ['中心輪', '每小時轉一圈，分針就裝在它的軸上。'],
+  third: ['第三輪', '站在中間傳遞動力，把慢慢的轉動變快再交給下一個。'],
+  fourth: ['第四輪（秒輪）', '每 60 秒轉一圈，秒針就靠它帶著走。'],
+  escape: ['擒縱輪', '一次只放走半格，讓發條的力量不會一口氣跑光。'],
+  pallet: ['擒縱叉', '像蹺蹺板一樣輪流卡住、放開擒縱輪，手錶的滴答聲就從這裡來。'],
+  balance: ['擺輪', '不停來回擺動的輪子，是手錶的節拍器，決定走得快或慢。'],
+  hairspring: ['游絲', '像頭髮一樣細的彈簧，每次都把擺輪拉回中間。'],
+  cock: ['擺輪夾板', '像一座小橋，扶住擺輪的軸，讓它擺得又穩又順。'],
+  barrel: ['發條盒', '裝著發條的圓盒子，外圈的齒把力量送給其他齒輪。'],
+  spring: ['發條', '捲緊的長鋼帶，慢慢鬆開時推動整只錶，就是它的電池。'],
+  ratchet: ['棘輪與棘爪', '像單向門，讓剛捲緊的發條不會倒轉鬆掉。'],
+  bridge: ['夾板', '固定齒輪軸的金屬橋，讓每個齒輪乖乖待在原位。'],
+  jewel: ['寶石軸承', '人造紅寶石又硬又滑，讓軸轉起來少摩擦、不易磨壞。'],
+  screw: ['藍鋼螺絲', '把夾板鎖緊的小螺絲，藍色是鋼加熱後產生的顏色。'],
+  plate: ['主夾板（底板）', '機芯的地基，所有零件都裝在它上面。'],
+  case: ['錶殼', '金屬做的外殼和錶耳，保護裡面脆弱的機芯。'],
+  crown: ['錶冠', '旁邊的小轉鈕，轉它可以上發條或調整時間。'],
+  back: ['透明底蓋', '背面也裝了玻璃，翻過來就能欣賞機芯。']
+};
+const GLASS_PARTS = new Set(['crystal', 'back']);
+const FINE_PARTS = new Set(['hourHand', 'minHand', 'secHand', 'hairspring', 'pallet', 'jewel', 'screw', 'escape', 'cannon', 'spring']);
+const COARSE_PARTS = new Set(['plate', 'case', 'barrel', 'bridge']);
+
+const parts = {};
+for (const key in INFO) parts[key] = { key, meshes: [], mats: new Map(), glow: 0, dim: 0 };
+
+/* ───────── 拆解分層 ───────── */
+const LAYERS = {};
+function makeLayer(name, offset, order) {
+  const group = new THREE.Group();
+  scene.add(group);
+  LAYERS[name] = { group, offset, order };
+  return LAYERS[name];
+}
+const L = {
+  crystal: makeLayer('crystal', 7.0, 0),
+  hands: makeLayer('hands', 5.4, 1),
+  dial: makeLayer('dial', 3.9, 2),
+  gears: makeLayer('gears', 2.0, 3),
+  balance: makeLayer('balance', 0.0, 3),
+  barrel: makeLayer('barrel', -1.7, 2),
+  plate: makeLayer('plate', -2.9, 1),
+  case: makeLayer('case', -4.8, 0),
+  back: makeLayer('back', -5.7, 0)
+};
+
+const pickables = [];
+function add(partKey, layer, geo, matKey, x = 0, y = 0, h = 0, parent = null) {
+  const part = parts[partKey];
+  let mat = part.mats.get(matKey);
+  if (!mat) {
+    mat = BASE_MATS[matKey].clone();
+    mat.userData.color = mat.color.clone();
+    mat.userData.emissive = mat.emissive.clone();
+    part.mats.set(matKey, mat);
+  }
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.position.set(x, h, -y);
+  mesh.userData.part = part;
+  mesh.userData.layer = layer;
+  if (mat.transparent) mesh.renderOrder = 2;
+  (parent || layer.group).add(mesh);
+  part.meshes.push(mesh);
+  pickables.push(mesh);
+  return mesh;
+}
+
+/* ───────── 幾何工具（平面座標 x 向右、y 朝 12 點） ───────── */
+function extrude(shape, thickness, bevel = 0.012) {
+  const depth = Math.max(thickness - bevel * 2, 0.004);
+  const geo = new THREE.ExtrudeGeometry(shape, {
+    depth, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel * 0.7,
+    bevelOffset: -bevel * 0.7, bevelSegments: 1, curveSegments: 24
+  });
+  geo.translate(0, 0, -depth / 2);
+  geo.rotateX(-Math.PI / 2);
+  return geo;
+}
+const cyl = (r, h, seg = 32) => new THREE.CylinderGeometry(r, r, h, seg);
+const flatTorus = (R, r, seg = 96) => { const g = new THREE.TorusGeometry(R, r, 10, seg); g.rotateX(Math.PI / 2); return g; };
+const circlePath = (r, cx = 0, cy = 0) => { const p = new THREE.Path(); p.absarc(cx, cy, r, 0, TAU, true); return p; };
+
+function sectorHole(a0, a1, b0, b1, rOut, rIn) {
+  const pts = [];
+  for (let i = 0; i <= 10; i++) pts.push(polar(rOut, mix(a0, a1, i / 10)));
+  for (let i = 0; i <= 10; i++) pts.push(polar(rIn, mix(b1, b0, i / 10)));
+  return new THREE.Path(pts);
+}
+function spokeHoles(shape, count, rOut, rIn, width) {
+  const step = TAU / count;
+  for (let i = 0; i < count; i++) {
+    const a0 = i * step + width / (2 * rOut), a1 = (i + 1) * step - width / (2 * rOut);
+    const b0 = i * step + width / (2 * rIn), b1 = (i + 1) * step - width / (2 * rIn);
+    if (b1 > b0) shape.holes.push(sectorHole(a0, a1, b0, b1, rOut, rIn));
+  }
+}
+function gearShape(N, m) {
+  const r = m * N / 2, ro = r + 0.95 * m, rr = r - 1.2 * m, q = Math.PI / N;
+  const pts = [];
+  for (let k = 0; k < N; k++) {
+    const a = k * TAU / N;
+    pts.push(
+      polar(rr, a - 0.58 * q), polar(r, a - 0.46 * q), polar(ro, a - 0.2 * q),
+      polar(ro, a + 0.2 * q), polar(r, a + 0.46 * q), polar(rr, a + 0.58 * q), polar(rr, a + q)
+    );
+  }
+  return new THREE.Shape(pts);
+}
+function wheelGeo(N, m, thickness, spokes) {
+  const shape = gearShape(N, m);
+  const r = m * N / 2;
+  if (spokes) spokeHoles(shape, spokes, r - 3.6 * m, Math.max(0.2, r * 0.2), 0.11);
+  return extrude(shape, thickness, spokes ? 0.012 : 0.007);
+}
+function strokeShape(points, width) {
+  const n = points.length, h = width / 2;
+  const dirs = [];
+  for (let i = 0; i < n - 1; i++) dirs.push(points[i + 1].clone().sub(points[i]).normalize());
+  const left = [], right = [];
+  for (let i = 0; i < n; i++) {
+    const d0 = dirs[Math.max(0, i - 1)], d1 = dirs[Math.min(n - 2, i)];
+    const n0 = V2(-d0.y, d0.x), n1 = V2(-d1.y, d1.x);
+    const nm = n0.clone().add(n1).normalize();
+    const len = h / Math.max(0.5, nm.dot(n0));
+    left.push(points[i].clone().addScaledVector(nm, len));
+    right.push(points[i].clone().addScaledVector(nm, -len));
+  }
+  const pts = [...left];
+  const endA = Math.atan2(dirs[n - 2].y, dirs[n - 2].x);
+  for (let k = 1; k < 10; k++) pts.push(points[n - 1].clone().add(polar(h, endA + Math.PI / 2 - Math.PI * k / 10)));
+  for (let i = n - 1; i >= 0; i--) pts.push(right[i]);
+  const startA = Math.atan2(dirs[0].y, dirs[0].x);
+  for (let k = 1; k < 10; k++) pts.push(points[0].clone().add(polar(h, startA - Math.PI / 2 - Math.PI * k / 10)));
+  return new THREE.Shape(pts);
+}
+function barGeo(a, b, width, thickness) {
+  const d = b.clone().sub(a), mid = a.clone().add(b).multiplyScalar(0.5);
+  const geo = new THREE.BoxGeometry(d.length(), thickness, width);
+  geo.rotateY(Math.atan2(d.y, d.x));
+  geo.translate(mid.x, 0, -mid.y);
+  return geo;
+}
+function spiral(r0, r1, turns, w, h, phase) {
+  const N = Math.round(turns * 56);
+  const pos = new Float32Array((N + 1) * 4 * 3), idx = [];
+  for (let i = 0; i < N; i++) {
+    for (let j = 0; j < 4; j++) {
+      const j2 = (j + 1) % 4;
+      const a = i * 4 + j, b = i * 4 + j2, c = (i + 1) * 4 + j2, d = (i + 1) * 4 + j;
+      idx.push(a, b, d, b, c, d);
+    }
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  geo.setIndex(idx);
+  const section = [[-w / 2, h / 2], [w / 2, h / 2], [w / 2, -h / 2], [-w / 2, -h / 2]];
+  geo.userData.update = twist => {
+    let o = 0;
+    for (let i = 0; i <= N; i++) {
+      const s = i / N, r = mix(r0, r1, s), a = phase + s * turns * TAU + twist * (1 - s);
+      const c = Math.cos(a), sn = Math.sin(a);
+      for (const [dr, dy] of section) {
+        pos[o++] = (r + dr) * c;
+        pos[o++] = dy;
+        pos[o++] = -(r + dr) * sn;
+      }
+    }
+    geo.attributes.position.needsUpdate = true;
+    geo.computeVertexNormals();
+  };
+  geo.userData.update(0);
+  return geo;
+}
+
+/* ───────── 配置與齒數 ───────── */
+const C = V2(0, 0);                 // 中心輪
+const F = V2(0, -2.1);              // 第四輪（小秒針）
+const T = V2(1.028, -1.109);        // 第三輪
+const E = F.clone().add(V2(-1.366, 0.238));          // 擒縱輪
+const B = polar(1.89, deg(115));    // 發條盒
+const BAL = E.clone().add(polar(1.651, deg(135)));   // 擺輪
+const P = E.clone().add(polar(0.9, deg(135)));       // 擒縱叉軸
+const MW = polar(0.8, deg(32));     // 跨輪
+
+// 讓從動輪的齒剛好落在主動輪的齒縫
+function meshPhase(from, to, nFrom, nTo, phaseFrom) {
+  const phi = Math.atan2(to.y - from.y, to.x - from.x);
+  const u = (phi - phaseFrom) * nFrom / TAU;
+  return phi + Math.PI - (0.5 - u) * TAU / nTo;
+}
+
+function arbor(layer, at) {
+  const g = new THREE.Group();
+  g.position.set(at.x, 0, -at.y);
+  layer.group.add(g);
+  return g;
+}
+function shaft(part, layer, parent, r, h0, h1, matKey = 'steel') {
+  add(part, layer, cyl(r, h1 - h0, 20), matKey, 0, 0, (h0 + h1) / 2, parent);
+}
+function gear(part, layer, parent, N, m, h, thick, spokes, matKey, phase = 0) {
+  const mesh = add(part, layer, wheelGeo(N, m, thick, spokes), matKey, 0, 0, h, parent);
+  mesh.rotation.y = phase;
+  return mesh;
+}
+
+/* ───────── 齒輪列 ───────── */
+const centerG = arbor(L.gears, C);
+gear('center', L.gears, centerG, 64, 0.042, 0.22, 0.07, 5, 'gold');
+gear('center', L.gears, centerG, 12, 0.045, -0.04, 0.09, 0, 'steel', meshPhase(B, C, 72, 12, 0));
+shaft('center', L.gears, centerG, 0.055, -0.42, 1.19);
+
+const thirdG = arbor(L.gears, T);
+gear('third', L.gears, thirdG, 8, 0.042, 0.22, 0.1, 0, 'steel', meshPhase(C, T, 64, 8, 0));
+gear('third', L.gears, thirdG, 60, 0.042, -0.15, 0.065, 5, 'brass');
+shaft('third', L.gears, thirdG, 0.05, -0.42, 0.54);
+
+const fourthG = arbor(L.gears, F);
+gear('fourth', L.gears, fourthG, 8, 0.042, -0.15, 0.1, 0, 'steel', meshPhase(T, F, 60, 8, 0));
+gear('fourth', L.gears, fourthG, 70, 0.036, 0.38, 0.065, 4, 'gold');
+shaft('fourth', L.gears, fourthG, 0.042, -0.42, 1.05);
+
+const escapeG = arbor(L.gears, E);
+gear('escape', L.gears, escapeG, 7, 0.036, 0.38, 0.1, 0, 'steel', meshPhase(F, E, 70, 7, 0));
+{
+  const pts = [], p = TAU / 15, R = 0.63, rr = 0.46;
+  for (let k = 0; k < 15; k++) {
+    const a = k * p;
+    pts.push(polar(rr, a - 0.35 * p), polar(R, a + 0.16 * p), polar(R * 0.965, a + 0.28 * p), polar(rr, a + 0.07 * p), polar(rr, a + 0.36 * p));
+  }
+  const shape = new THREE.Shape(pts);
+  spokeHoles(shape, 4, 0.39, 0.14, 0.08);
+  add('escape', L.gears, extrude(shape, 0.06, 0.008), 'rose', 0, 0, 0.12, escapeG);
+}
+shaft('escape', L.gears, escapeG, 0.035, -0.42, 0.54);
+
+/* 擒縱叉 */
+const palletG = arbor(L.gears, P);
+{
+  const rel = q => q.clone().sub(P);
+  const stones = [E.clone().add(polar(0.64, deg(105))), E.clone().add(polar(0.64, deg(165)))];
+  stones.forEach(s => {
+    add('pallet', L.gears, barGeo(V2(0, 0), rel(s), 0.09, 0.055), 'steel', 0, 0, 0.12, palletG);
+    add('pallet', L.gears, barGeo(rel(s).add(polar(0.09, deg(135))), rel(s).add(polar(0.07, deg(-45))), 0.075, 0.09), 'ruby', 0, 0, 0.12, palletG);
+  });
+  const tip = polar(0.6, deg(135));
+  add('pallet', L.gears, barGeo(V2(0, 0), tip, 0.08, 0.05), 'steel', 0, 0, 0.12, palletG);
+  for (const side of [-1, 1]) {
+    const off = polar(0.055, deg(225)).multiplyScalar(side);
+    add('pallet', L.gears, barGeo(tip.clone().add(off), tip.clone().add(off).add(polar(0.13, deg(135))), 0.035, 0.05), 'steel', 0, 0, 0.12, palletG);
+  }
+  add('pallet', L.gears, cyl(0.1, 0.08), 'gold', 0, 0, 0.12, palletG);
+  shaft('pallet', L.gears, palletG, 0.03, -0.42, 0.22);
+}
+
+/* 時針傳動組 */
+const cannonG = arbor(L.gears, C);
+gear('cannon', L.gears, cannonG, 10, 0.04, 0.68, 0.065, 0, 'steel');
+const minuteG = arbor(L.gears, MW);
+const minutePhase = meshPhase(C, MW, 10, 30, 0);
+gear('minuteWheel', L.gears, minuteG, 30, 0.04, 0.68, 0.055, 4, 'brass', minutePhase);
+gear('minuteWheel', L.gears, minuteG, 8, 0.04, 0.775, 0.08, 0, 'steel');
+shaft('minuteWheel', L.gears, minuteG, 0.035, 0.56, 0.84);
+const hourG = arbor(L.gears, C);
+gear('hourWheel', L.gears, hourG, 32, 0.04, 0.775, 0.055, 4, 'rose', meshPhase(MW, C, 8, 32, 0));
+shaft('hourWheel', L.gears, hourG, 0.1, 0.75, 1.07, 'brass');
+
+/* ───────── 夾板、寶石、螺絲 ───────── */
+function jewel(layer, at, h) {
+  add('jewel', layer, flatTorus(0.125, 0.03, 32), 'gold', at.x, at.y, h);
+  add('jewel', layer, cyl(0.1, 0.045), 'ruby', at.x, at.y, h);
+}
+function screw(layer, at, h, angle) {
+  add('screw', layer, cyl(0.13, 0.07), 'blued', at.x, at.y, h);
+  const slot = add('screw', layer, new THREE.BoxGeometry(0.22, 0.02, 0.038), 'slot', at.x, at.y, h + 0.038);
+  slot.rotation.y = angle;
+}
+function bridge(part, layer, pts, width, h) {
+  add(part, layer, extrude(strokeShape(pts, width), 0.09, 0.018), 'bridge', 0, 0, h);
+}
+
+const bridges = [
+  [polar(3.75, deg(-33)), T, C],
+  [polar(3.75, deg(-113)), E, F],
+  [polar(3.75, deg(98)), B]
+];
+bridges.forEach((pts, i) => {
+  bridge('bridge', L.gears, pts, 0.34, 0.52 - i * 0.003);
+  screw(L.gears, pts[0], 0.6, i * 1.3);
+  pts.slice(1).forEach(at => {
+    add('bridge', L.gears, cyl(0.21, 0.1), 'steel', at.x, at.y, 0.52);
+    jewel(L.gears, at, 0.58);
+  });
+});
+
+/* ───────── 擺輪 ───────── */
+const balanceG = arbor(L.balance, BAL);
+{
+  add('balance', L.balance, flatTorus(1.0, 0.055), 'gold', 0, 0, 0.36, balanceG);
+  add('balance', L.balance, barGeo(V2(-1, 0), V2(1, 0), 0.1, 0.05), 'gold', 0, 0, 0.36, balanceG);
+  for (let i = 0; i < 12; i++) {
+    const a = i * TAU / 12 + TAU / 24, p = polar(1.075, a);
+    const s = add('balance', L.balance, cyl(0.042, 0.09, 12), i % 3 ? 'brass' : 'steel', p.x, p.y, 0.36, balanceG);
+    s.rotation.set(0, a, Math.PI / 2);
+  }
+  add('balance', L.balance, cyl(0.13, 0.1), 'steel', 0, 0, 0.36, balanceG);
+  shaft('balance', L.balance, balanceG, 0.035, -0.42, 0.66);
+  add('balance', L.balance, cyl(0.19, 0.035), 'steel', 0, 0, 0.055, balanceG);
+  const pin = polar(0.13, deg(-45));
+  add('balance', L.balance, cyl(0.03, 0.1, 12), 'ruby', pin.x, pin.y, 0.11, balanceG);
+}
+const cockAngle = Math.atan2(BAL.y, BAL.x);
+const hairGeo = spiral(0.13, 0.76, 6, 0.02, 0.05, cockAngle);
+add('hairspring', L.balance, hairGeo, 'hair', BAL.x, BAL.y, 0.49);
+{
+  const foot = polar(3.75, cockAngle);
+  bridge('cock', L.balance, [foot, BAL], 0.3, 0.66);
+  add('cock', L.balance, cyl(0.22, 0.11), 'steel', BAL.x, BAL.y, 0.66);
+  const stud = BAL.clone().add(polar(0.76, cockAngle));
+  add('cock', L.balance, cyl(0.045, 0.18, 12), 'steel', stud.x, stud.y, 0.56);
+  jewel(L.balance, BAL, 0.73);
+  screw(L.balance, foot, 0.74, 0.5);
+}
+
+/* ───────── 發條盒 ───────── */
+const barrelG = arbor(L.barrel, B);
+{
+  const teeth = gearShape(72, 0.045);
+  teeth.holes.push(circlePath(1.4));
+  add('barrel', L.barrel, extrude(teeth, 0.12, 0.012), 'gold', 0, 0, -0.04, barrelG);
+
+  const floor = new THREE.Shape();
+  floor.absarc(0, 0, 1.44, 0, TAU, false);
+  floor.holes.push(circlePath(0.14));
+  add('barrel', L.barrel, extrude(floor, 0.035, 0.006), 'brass', 0, 0, -0.13, barrelG);
+
+  const wall = new THREE.LatheGeometry([V2(1.38, -0.13), V2(1.46, -0.12), V2(1.46, 0.09), V2(1.43, 0.11), V2(1.39, 0.11), V2(1.38, 0.09), V2(1.38, -0.13)], 96);
+  add('barrel', L.barrel, wall, 'gold', 0, 0, 0, barrelG);
+
+  const lid = new THREE.Shape();
+  lid.absarc(0, 0, 1.39, 0, TAU, false);
+  spokeHoles(lid, 5, 1.24, 0.42, 0.14);
+  add('barrel', L.barrel, extrude(lid, 0.035, 0.008), 'gold', 0, 0, 0.1, barrelG);
+}
+add('spring', L.barrel, spiral(0.22, 1.33, 8, 0.045, 0.17, 0), 'spring', 0, 0, -0.01, barrelG);
+{
+  add('ratchet', L.barrel, wheelGeo(32, 0.028, 0.045, 0), 'steel', B.x, B.y, 0.145);
+  const a = B.clone().add(polar(0.78, deg(160))), tip = B.clone().add(polar(0.47, deg(150)));
+  add('ratchet', L.barrel, barGeo(a, tip, 0.11, 0.045), 'darkSteel', 0, 0, 0.145);
+  add('ratchet', L.barrel, cyl(0.09, 0.07), 'steel', a.x, a.y, 0.145);
+  add('ratchet', L.barrel, cyl(0.1, 0.34), 'steel', B.x, B.y, 0.0);
+  screw(L.barrel, B, 0.2, 0.9);
+}
+
+/* ───────── 主夾板 ───────── */
+{
+  const ring = new THREE.Shape();
+  ring.absarc(0, 0, 4.1, 0, TAU, false);
+  ring.holes.push(circlePath(3.55));
+  add('plate', L.plate, extrude(ring, 0.12, 0.02), 'plate', 0, 0, -0.46);
+  const ribs = [
+    [polar(3.8, deg(18)), C, B, polar(3.8, deg(108))],
+    [polar(3.8, deg(-33)), T, C],
+    [polar(3.8, deg(-85)), F, T],
+    [polar(3.8, deg(-122)), E, F],
+    [polar(3.8, deg(-150)), P, E],
+    [polar(3.8, cockAngle), BAL, P]
+  ];
+  ribs.forEach((pts, i) => add('plate', L.plate, extrude(strokeShape(pts, 0.42), 0.09, 0.015), 'plate', 0, 0, -0.462 - i * 0.003));
+  [C, T, F, E, B, BAL, P].forEach(at => {
+    add('plate', L.plate, cyl(0.27, 0.1), 'darkSteel', at.x, at.y, -0.43);
+    jewel(L.plate, at, -0.37);
+  });
+  for (let i = 0; i < 6; i++) screw(L.plate, polar(3.83, deg(52 + i * 60)), -0.37, i);
+}
+
+/* ───────── 錶盤 ───────── */
+{
+  const chapter = canvasTexture(1024, (g, s) => {
+    const c = s / 2, k = c / 4.12;
+    g.fillStyle = '#0f2344';
+    g.fillRect(0, 0, s, s);
+    for (let i = 0; i < 360; i++) {
+      g.strokeStyle = `rgba(150,185,255,${0.05 + 0.05 * Math.sin(i * 2.7)})`;
+      g.lineWidth = 3;
+      const p = polar(1, deg(i));
+      g.beginPath();
+      g.moveTo(c + p.x * 3.1 * k, c + p.y * 3.1 * k);
+      g.lineTo(c + p.x * 4.2 * k, c + p.y * 4.2 * k);
+      g.stroke();
+    }
+    g.strokeStyle = '#e9edf5';
+    for (let i = 0; i < 60; i++) {
+      const p = polar(1, i * TAU / 60);
+      g.lineWidth = i % 5 ? 3 : 7;
+      g.beginPath();
+      g.moveTo(c + p.x * 3.92 * k, c + p.y * 3.92 * k);
+      g.lineTo(c + p.x * 4.07 * k, c + p.y * 4.07 * k);
+      g.stroke();
+    }
+    g.fillStyle = '#f4efe0';
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.font = '600 50px "Microsoft JhengHei", "PingFang TC", sans-serif';
+    for (let h = 1; h <= 12; h++) {
+      const a = h * TAU / 12;
+      g.fillText(String(h), c + Math.sin(a) * 3.47 * k, c - Math.cos(a) * 3.47 * k);
+    }
+  });
+  const face = std({ map: chapter, metalness: 0.35, roughness: 0.42, side: THREE.DoubleSide });
+  BASE_MATS.face = face;
+  add('dial', L.dial, new THREE.RingGeometry(3.2, 4.12, 128, 1).rotateX(-Math.PI / 2), 'face', 0, 0, 0.95);
+  add('dial', L.dial, flatTorus(3.2, 0.035, 128), 'gold', 0, 0, 0.955);
+  add('dial', L.dial, flatTorus(4.12, 0.035, 128), 'gold', 0, 0, 0.955);
+  add('dial', L.dial, new THREE.CircleGeometry(3.2, 96).rotateX(-Math.PI / 2), 'smoke', 0, 0, 0.928);
+  for (let h = 0; h < 12; h++) {
+    const a = h * TAU / 12, dir = V2(Math.sin(a), Math.cos(a));
+    add('dial', L.dial, barGeo(dir.clone().multiplyScalar(3.69), dir.clone().multiplyScalar(3.88), h % 3 ? 0.07 : 0.14, 0.07), 'gold', 0, 0, 0.985);
+  }
+
+  BASE_MATS.subface = std({
+    metalness: 0.35, roughness: 0.42, side: THREE.DoubleSide,
+    map: canvasTexture(512, (g, s) => {
+      const c = s / 2, k = c / 0.83;
+      g.fillStyle = '#132a50';
+      g.fillRect(0, 0, s, s);
+      g.strokeStyle = g.fillStyle = '#eef1f8';
+      for (let i = 0; i < 60; i++) {
+        const p = polar(1, i * TAU / 60);
+        g.lineWidth = i % 5 ? 3 : 8;
+        g.beginPath();
+        g.moveTo(c + p.x * 0.75 * k, c + p.y * 0.75 * k);
+        g.lineTo(c + p.x * 0.815 * k, c + p.y * 0.815 * k);
+        g.stroke();
+      }
+      g.textAlign = 'center';
+      g.textBaseline = 'middle';
+      g.font = '600 40px "Microsoft JhengHei", "PingFang TC", sans-serif';
+      [['60', 0, -1], ['15', 1, 0], ['30', 0, 1], ['45', -1, 0]].forEach(([t, x, y]) => g.fillText(t, c + x * 0.65 * k, c + y * 0.65 * k));
+    })
+  });
+  add('dial', L.dial, new THREE.RingGeometry(0.53, 0.83, 72, 1).rotateX(-Math.PI / 2), 'subface', F.x, F.y, 0.96);
+  add('dial', L.dial, flatTorus(0.83, 0.022, 72), 'gold', F.x, F.y, 0.962);
+  add('dial', L.dial, flatTorus(0.53, 0.014, 72), 'gold', F.x, F.y, 0.962);
+}
+
+/* ───────── 指針 ───────── */
+function handShape(len, tail, w) {
+  return new THREE.Shape([
+    V2(-w * 0.55, -tail), V2(w * 0.55, -tail), V2(w * 0.5, 0), V2(w, len * 0.72),
+    V2(0, len), V2(-w, len * 0.72), V2(-w * 0.5, 0)
+  ]);
+}
+const hourHand = arbor(L.hands, C);
+add('hourHand', L.hands, extrude(handShape(2.4, 0.45, 0.17), 0.045, 0.012), 'blued', 0, 0, 1.08, hourHand);
+add('hourHand', L.hands, barGeo(V2(0, 0.85), V2(0, 1.75), 0.1, 0.018), 'lume', 0, 0, 1.108, hourHand);
+add('hourHand', L.hands, cyl(0.21, 0.045), 'blued', 0, 0, 1.08, hourHand);
+const minHand = arbor(L.hands, C);
+add('minHand', L.hands, extrude(handShape(3.75, 0.65, 0.12), 0.04, 0.01), 'blued', 0, 0, 1.16, minHand);
+add('minHand', L.hands, barGeo(V2(0, 1.2), V2(0, 2.8), 0.07, 0.018), 'lume', 0, 0, 1.186, minHand);
+add('minHand', L.hands, cyl(0.15, 0.045), 'blued', 0, 0, 1.16, minHand);
+add('minHand', L.hands, cyl(0.075, 0.07), 'gold', 0, 0, 1.2, minHand);
+const secHand = arbor(L.hands, F);
+add('secHand', L.hands, extrude(handShape(0.76, 0.28, 0.038), 0.025, 0.006), 'red', 0, 0, 1.04, secHand);
+add('secHand', L.hands, cyl(0.085, 0.05), 'red', 0, 0, 1.045, secHand);
+add('secHand', L.hands, cyl(0.035, 0.065), 'gold', 0, 0, 1.055, secHand);
+
+/* ───────── 錶蓋、錶殼、底蓋 ───────── */
+const lathe = (pts, seg = 128) => new THREE.LatheGeometry(pts.map(p => V2(p[0], p[1])), seg);
+add('bezel', L.crystal, lathe([[4.14, 1.19], [4.6, 1.19], [4.62, 1.27], [4.52, 1.37], [4.34, 1.44], [4.18, 1.42], [4.12, 1.33], [4.14, 1.19]]), 'steel');
+add('bezel', L.crystal, flatTorus(4.47, 0.028, 128), 'gold', 0, 0, 1.405);
+add('crystal', L.crystal, lathe([[4.13, 1.32], [3.9, 1.39], [3.2, 1.47], [2.1, 1.54], [1.0, 1.575], [0.001, 1.585]]), 'glass');
+
+add('case', L.case, lathe([
+  [4.18, -0.74], [4.24, -0.83], [4.45, -0.85], [4.64, -0.66], [4.75, -0.35], [4.79, 0.15], [4.75, 0.7],
+  [4.66, 1.02], [4.55, 1.16], [4.42, 1.18], [4.22, 1.17], [4.17, 1.08], [4.17, -0.55], [4.18, -0.74]
+]), 'case');
+{
+  const lug = new THREE.Shape();
+  lug.moveTo(3.95, 0.82);
+  lug.bezierCurveTo(4.8, 0.9, 5.45, 0.55, 5.68, -0.25);
+  lug.quadraticCurveTo(5.75, -0.62, 5.42, -0.68);
+  lug.quadraticCurveTo(5.15, -0.7, 5.02, -0.42);
+  lug.bezierCurveTo(4.85, -0.05, 4.55, 0.05, 3.95, -0.05);
+  lug.closePath();
+  for (const x of [-2.15, 2.15]) {
+    for (const dir of [1, -1]) {
+      const geo = new THREE.ExtrudeGeometry(lug, { depth: 0.46, bevelEnabled: true, bevelThickness: 0.07, bevelSize: 0.06, bevelOffset: -0.02, bevelSegments: 3, curveSegments: 20 });
+      geo.translate(0, 0, -0.23);
+      geo.rotateY(dir * Math.PI / 2);
+      add('case', L.case, geo, 'steel', x, 0, 0);
+    }
+  }
+  const knurl = [];
+  for (let i = 0; i < 48; i++) knurl.push(polar(i % 2 ? 0.4 : 0.45, i * TAU / 48));
+  const crown = extrude(new THREE.Shape(knurl), 0.46, 0.04);
+  crown.rotateZ(-Math.PI / 2);
+  add('crown', L.case, crown, 'steel', 5.14, 0, 0.12);
+  const neck = cyl(0.2, 0.3);
+  neck.rotateZ(Math.PI / 2);
+  add('crown', L.case, neck, 'darkSteel', 4.84, 0, 0.12);
+  const cap = cyl(0.24, 0.07);
+  cap.rotateZ(Math.PI / 2);
+  add('crown', L.case, cap, 'gold', 5.39, 0, 0.12);
+  const stem = cyl(0.06, 0.9, 12);
+  stem.rotateZ(Math.PI / 2);
+  add('crown', L.case, stem, 'steel', 4.35, 0, 0.12);
+}
+add('back', L.back, new THREE.CircleGeometry(4.12, 96).rotateX(Math.PI / 2), 'glass', 0, 0, -0.82);
+add('back', L.back, lathe([[4.08, -0.9], [4.36, -0.9], [4.4, -0.84], [4.3, -0.78], [4.08, -0.78], [4.08, -0.9]]), 'steel');
+
+/* ───────── 走時 ───────── */
+const BEATS = 5;   // 每秒 5 拍（擺輪 2.5 Hz），擒縱輪 15 齒，6 秒一圈
+let lastClock = -1;
+const clockEl = document.getElementById('clock');
+
+function runMovement() {
+  const now = new Date();
+  const sec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds() + now.getMilliseconds() / 1000;
+  const beats = sec * BEATS, n = Math.floor(beats), k = smooth((beats - n) / 0.28);
+  const t = (n + k) / BEATS;   // 齒輪看到的時間：被擒縱機構切成一格一格
+  const turn = period => TAU * ((t / period) % 1);
+
+  centerG.rotation.y = -turn(3600);
+  cannonG.rotation.y = -turn(3600);
+  thirdG.rotation.y = turn(450);       // 64 : 8
+  fourthG.rotation.y = -turn(60);      // 60 : 8
+  escapeG.rotation.y = turn(6);        // 70 : 7
+  barrelG.rotation.y = turn(21600);    // 72 : 12
+  minuteG.rotation.y = turn(10800);    // 10 : 30
+  hourG.rotation.y = -turn(43200);     // 8 : 32
+
+  hourHand.rotation.y = -turn(43200);
+  minHand.rotation.y = -turn(3600);
+  secHand.rotation.y = -turn(60);
+
+  palletG.rotation.y = (n % 2 ? -1 : 1) * (2 * k - 1) * 0.1;
+  const swing = 2.3 * Math.sin(Math.PI * (beats % 2));
+  balanceG.rotation.y = swing;
+  hairGeo.userData.update(swing);
+
+  const whole = Math.floor(sec);
+  if (whole !== lastClock) {
+    lastClock = whole;
+    clockEl.textContent = '現在時間 ' + [now.getHours(), now.getMinutes(), now.getSeconds()].map(v => String(v).padStart(2, '0')).join(':');
+  }
+}
+
+/* ───────── 選取與說明卡 ───────── */
+const card = document.getElementById('card');
+const cardName = document.getElementById('cardName');
+const cardDesc = document.getElementById('cardDesc');
+const leadLine = document.getElementById('leadLine');
+const leadDot = document.getElementById('leadDot');
+
+const ghostMat = new THREE.MeshBasicMaterial({ color: 0xffb436, transparent: true, opacity: 0.2, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending });
+let ghosts = [];
+let selected = null;
+const anchor = { layer: null, local: new THREE.Vector3() };
+
+function showCard(name, desc) {
+  cardName.textContent = name;
+  cardDesc.textContent = desc;
+  card.classList.add('show');
+}
+
+function select(part, layer, local) {
+  ghosts.forEach(g => g.removeFromParent());
+  ghosts = [];
+  selected = part;
+  if (!part) {
+    card.classList.remove('show');
+    anchor.layer = null;
+    return;
+  }
+  anchor.layer = layer;
+  anchor.local.copy(local);
+  if (!GLASS_PARTS.has(part.key) && part.key !== 'case') {
+    for (const mesh of part.meshes) {
+      if (mesh.material.transparent) continue;
+      const ghost = new THREE.Mesh(mesh.geometry, ghostMat);
+      ghost.renderOrder = 5;
+      ghost.raycast = () => {};
+      mesh.add(ghost);
+      ghosts.push(ghost);
+    }
+  }
+  showCard(...INFO[part.key]);
+}
+
+const amber = new THREE.Color(0xffa424);
+const tmpColor = new THREE.Color();
+function updateHighlight(dt, time) {
+  const rate = 1 - Math.exp(-dt * 10);
+  const pulse = 0.36 + 0.1 * Math.sin(time * 4.5);
+  ghostMat.opacity = 0.13 + 0.06 * Math.sin(time * 4.5);
+  for (const key in parts) {
+    const p = parts[key];
+    p.glow += ((selected === p ? 1 : 0) - p.glow) * rate;
+    p.dim += ((selected && selected !== p ? 1 : 0) - p.dim) * rate;
+    for (const [matKey, m] of p.mats) {
+      const strength = matKey === 'glass' ? 0.1 : matKey === 'smoke' ? 0.35
+        : COARSE_PARTS.has(key) || matKey === 'face' || matKey === 'subface' ? 0.2 : pulse;
+      m.color.copy(m.userData.color).multiplyScalar(1 - 0.55 * p.dim);
+      m.emissive.copy(m.userData.emissive).add(tmpColor.copy(amber).multiplyScalar(p.glow * strength));
+    }
+  }
+}
+
+const raycaster = new THREE.Raycaster();
+const ndc = new THREE.Vector2();
+function cast(x, y) {
+  ndc.set(x / window.innerWidth * 2 - 1, -(y / window.innerHeight) * 2 + 1);
+  raycaster.setFromCamera(ndc, camera);
+  const hits = raycaster.intersectObjects(pickables, false);
+  return {
+    solid: hits.find(h => !h.object.material.transparent),
+    glass: hits[0]
+  };
+}
+function pick(x, y) {
+  scene.updateMatrixWorld();
+  const first = cast(x, y);
+  const solid = first.solid;
+  if (solid && !COARSE_PARTS.has(solid.object.userData.part.key)) return solid;
+  // 手指比細零件粗：在附近再找一次指針、游絲這類小東西
+  for (const r of [8, 15]) {
+    for (let i = 0; i < 8; i++) {
+      const hit = cast(x + r * Math.cos(i * TAU / 8), y + r * Math.sin(i * TAU / 8)).solid;
+      if (hit && FINE_PARTS.has(hit.object.userData.part.key)) return hit;
+    }
+  }
+  return solid || first.glass;
+}
+function tap(x, y) {
+  const hit = pick(x, y);
+  if (!hit) { select(null); return; }
+  const { part, layer } = hit.object.userData;
+  select(part, layer, layer.group.worldToLocal(hit.point.clone()));
+}
+
+/* ───────── 視角與操作 ───────── */
+const HOME = { az: 0, el: 1.08 };
+const view = { az: HOME.az, el: HOME.el, zoom: 1 };
+const slider = document.getElementById('explode');
+let explode = 0;
+
+const pointers = new Map();
+let tapStart = null, pinch = 0;
+const spread = () => { const [a, b] = [...pointers.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
+
+if (!DEMO) {
+  canvas.addEventListener('pointerdown', e => {
+    if (e.button > 0) return;
+    canvas.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    tapStart = pointers.size === 1 ? { x: e.clientX, y: e.clientY, t: performance.now() } : null;
+    if (pointers.size === 2) pinch = spread();
+  });
+  canvas.addEventListener('pointermove', e => {
+    const p = pointers.get(e.pointerId);
+    if (!p) return;
+    const dx = e.clientX - p.x, dy = e.clientY - p.y;
+    p.x = e.clientX;
+    p.y = e.clientY;
+    if (tapStart && Math.hypot(e.clientX - tapStart.x, e.clientY - tapStart.y) > 9) tapStart = null;
+    if (pointers.size === 1) {
+      view.az -= dx * 0.008;
+      view.el = clamp(view.el + dy * 0.007, -1.45, 1.45);
+    } else if (pointers.size === 2) {
+      const d = spread();
+      if (d > 0 && pinch > 0) view.zoom = clamp(view.zoom * pinch / d, 0.3, 1.8);
+      pinch = d;
+    }
+  });
+  const release = e => {
+    if (!pointers.delete(e.pointerId)) return;
+    if (e.type === 'pointerup' && tapStart && performance.now() - tapStart.t < 600) tap(e.clientX, e.clientY);
+    tapStart = null;
+  };
+  canvas.addEventListener('pointerup', release);
+  canvas.addEventListener('pointercancel', release);
+  canvas.addEventListener('wheel', e => {
+    e.preventDefault();
+    const delta = e.deltaY * (e.deltaMode === 1 ? 30 : 1);
+    view.zoom = clamp(view.zoom * Math.exp(delta * 0.0012), 0.3, 1.8);
+  }, { passive: false });
+  document.getElementById('close').addEventListener('click', () => select(null));
+  document.getElementById('reset').addEventListener('click', () => {
+    select(null);
+    slider.value = 0;
+    view.az = HOME.az;
+    view.el = HOME.el - 0.74 * explode;   // 之後隨著組回去自然轉回原角度
+    view.zoom = 1;
+  });
+  window.addEventListener('keydown', e => { if (e.key === 'Escape') select(null); });
+}
+
+function resize() {
+  const w = window.innerWidth, h = window.innerHeight;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+}
+window.addEventListener('resize', resize);
+resize();
+
+const target = new THREE.Vector3();
+const focus = new THREE.Vector3();
+const focusGoal = new THREE.Vector3();
+let focusWeight = 0;
+
+function placeCamera(dt, focusAmount, zoom) {
+  const w = window.innerWidth, h = window.innerHeight;
+  const narrow = w <= 720, short = h <= 520;
+  const top = narrow ? 76 : short ? 20 : 30;
+  const bottom = narrow ? (DEMO ? 160 : 190) : short ? 56 : DEMO ? 30 : 100;
+  const tanV = Math.tan(deg(camera.fov / 2));
+  const tanFree = tanV * Math.max(h - top - bottom, h * 0.4) / h;
+
+  // 依拆解程度估算整體高度，讓畫面永遠裝得下
+  const halfHeight = mix(1.3, 7.7, explode);
+  const radius = 5.45;
+  const halfV = halfHeight * Math.cos(view.el) + radius * Math.abs(Math.sin(view.el));
+  const dist = (Math.max(halfV / tanFree, radius / (tanV * camera.aspect)) + 2.2 * Math.cos(view.el)) * zoom;
+
+  target.set(0, mix(0.3, 1.1, explode), 0);
+  if (anchor.layer) {
+    focusGoal.copy(anchor.local).add(anchor.layer.group.position);
+    if (DEMO) focusGoal.x = focusGoal.z = 0;   // 展示時只上下移動，直式畫面才不會切到左右
+    if (focusWeight < 0.01) focus.copy(focusGoal);
+    else focus.lerp(focusGoal, 1 - Math.exp(-dt * 5));
+  }
+  focusWeight += ((anchor.layer ? focusAmount : 0) - focusWeight) * (1 - Math.exp(-dt * 4));
+  target.lerp(focus, focusWeight);
+
+  const ce = Math.cos(view.el);
+  camera.position.set(
+    target.x + dist * Math.sin(view.az) * ce,
+    target.y + dist * Math.sin(view.el),
+    target.z + dist * Math.cos(view.az) * ce
+  );
+  camera.lookAt(target);
+  camera.setViewOffset(w, h, 0, (bottom - top) / 2, w, h);
+  camera.updateMatrixWorld();
+}
+
+const projected = new THREE.Vector3();
+function updateLeader() {
+  let visible = !!anchor.layer;
+  if (visible) {
+    projected.copy(anchor.local).add(anchor.layer.group.position).project(camera);
+    const x = (projected.x + 1) / 2 * window.innerWidth;
+    const y = (1 - projected.y) / 2 * window.innerHeight;
+    const r = card.getBoundingClientRect();
+    const narrow = window.innerWidth <= 720;
+    const x1 = narrow ? clamp(x, r.left + 20, r.right - 20) : r.right;
+    const y1 = narrow ? r.top : r.top + 30;
+    visible = narrow ? y < r.top - 10 : x > r.right + 10;
+    leadLine.setAttribute('x1', x1);
+    leadLine.setAttribute('y1', y1);
+    leadLine.setAttribute('x2', x);
+    leadLine.setAttribute('y2', y);
+    leadDot.setAttribute('cx', x);
+    leadDot.setAttribute('cy', y);
+  }
+  leadLine.setAttribute('visibility', visible ? 'visible' : 'hidden');
+  leadDot.setAttribute('visibility', visible ? 'visible' : 'hidden');
+}
+
+/* ───────── 展示模式（40 秒循環） ───────── */
+const at = (p, h) => new THREE.Vector3(p.x, h, -p.y);
+const TOUR = [
+  ['crystal', L.crystal, at(V2(-1.6, 1.2), 1.55)],
+  ['minHand', L.hands, at(C, 1.2)],
+  ['dial', L.dial, at(V2(-2.5, 2.5), 0.96)],
+  ['center', L.gears, at(C, 0.24)],
+  ['escape', L.gears, at(E, 0.14)],
+  ['balance', L.balance, at(BAL, 0.4)],
+  ['barrel', L.barrel, at(B, 0.12)],
+  ['case', L.case, at(V2(-4.75, 0), 0.3)]
+];
+const SLOT = 2.75;
+let demoStep = '';
+
+function runDemo(t) {
+  let step;
+  if (t < 5) step = 'intro';
+  else if (t < 11) step = 'open';
+  else if (t < 33) step = 'part' + Math.min(TOUR.length - 1, Math.floor((t - 11) / SLOT));
+  else step = 'close';
+
+  if (step !== demoStep) {
+    demoStep = step;
+    if (step.startsWith('part')) {
+      const [key, layer, local] = TOUR[Number(step.slice(4))];
+      select(parts[key], layer, local);
+    } else {
+      select(null);
+      if (step === 'intro') showCard('機械錶．透明機芯', '指針顯示的是現在時間，裡面的齒輪正在一起工作。');
+      if (step === 'open') showCard('拆開看看', '一層一層分開，看看手錶裡面藏了什麼。');
+      if (step === 'close') showCard('組回去', '每個零件回到原位，照樣滴答滴答地走。');
+    }
+  }
+  explode = t < 5 ? 0 : t < 11 ? smooth((t - 5) / 6) : t < 33 ? 1 : 1 - smooth((t - 33) / 5);
+  view.az = TAU * t / 40;
+  view.el = mix(1.02, 0.36, explode);
+}
+
+/* ───────── 主迴圈 ───────── */
+let last = performance.now();
+const start = last;
+
+renderer.setAnimationLoop(() => {
+  const now = performance.now();
+  const dt = Math.min((now - last) / 1000, 0.1);
+  last = now;
+  const elapsed = (now - start) / 1000;
+
+  runMovement();
+
+  if (DEMO) {
+    runDemo(elapsed % 40);
+  } else {
+    const before = explode;
+    const goal = slider.value / 1000;
+    explode += (goal - explode) * (1 - Math.exp(-dt * 9));
+    if (Math.abs(goal - explode) < 0.0005) explode = goal;
+    // 拆開時自動轉向側面，才看得出分層
+    view.el = clamp(view.el - (explode - before) * 0.74, -1.45, 1.45);
+  }
+
+  for (const name in LAYERS) {
+    const layer = LAYERS[name];
+    const delay = layer.order * 0.08;
+    layer.group.position.y = layer.offset * smooth((explode - delay) / 0.76);
+  }
+
+  updateHighlight(dt, elapsed);
+  if (DEMO) placeCamera(dt, 0.18, 1 - 0.04 * smooth(focusWeight / 0.18));
+  else placeCamera(dt, clamp((1 - view.zoom) * 1.8, 0, 1), view.zoom);
+  renderer.render(scene, camera);
+  updateLeader();
+});
+
+window.__watchReady = true;
+</script>
+<!-- EmilyDuet:start -->
+<a id="ed-credit" href="https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ" target="_blank" rel="noopener" style="position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:2147483647;writing-mode:vertical-rl;padding:10px 4px;border-radius:0 7px 7px 0;background:rgba(12,15,26,.55);color:#fff;font:600 12px/1.2 system-ui,'Microsoft JhengHei',sans-serif;letter-spacing:.06em;text-decoration:none">EmilyDuet</a>
+<script>(()=>{const a=document.getElementById('ed-credit'),h=location.hostname;for(const k of['pointerdown','mousedown','touchstart','click'])a.addEventListener(k,e=>e.stopPropagation());
+if(h&&h!=='emilyduet.github.io'&&!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(h)){a.textContent='原作 EmilyDuet，看原版';a.href='https://emilyduet.github.io/sonnet-demos/works/watch/high/'}
+console.log('%cEmilyDuet','font:700 22px sans-serif;color:#ff8a5c','\n原版：https://emilyduet.github.io/sonnet-demos/works/watch/high/\n頻道：https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ\n授權：CC BY-NC 4.0，分享請標示出處')})()</script>
+<!-- EmilyDuet:end -->
+</body>
+</html>

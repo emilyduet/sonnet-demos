@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<!-- EmilyDuet:start -->
+<!--
+  聽浪小屋（Claude Sonnet 5.6，強度 medium）
+  製作：EmilyDuet（YouTube）https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ
+  原版：https://emilyduet.github.io/sonnet-demos/works/inn/medium/
+  專案：https://github.com/emilyduet/sonnet-demos
+  授權：CC BY-NC 4.0。可以分享和修改，請保留這段、標示 EmilyDuet 並附上原版連結；不可以商業使用。
+-->
+<link rel="canonical" href="https://emilyduet.github.io/sonnet-demos/works/inn/medium/"><meta name="author" content="EmilyDuet"><meta name="copyright" content="EmilyDuet，CC BY-NC 4.0"><link rel="license" href="https://creativecommons.org/licenses/by-nc/4.0/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "聽浪小屋（Claude Sonnet 5.6，強度 medium）", "url": "https://emilyduet.github.io/sonnet-demos/works/inn/medium/", "author": {"@type": "Organization", "name": "EmilyDuet", "url": "https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ"}, "license": "https://creativecommons.org/licenses/by-nc/4.0/", "isBasedOn": "https://github.com/emilyduet/sonnet-demos"}</script>
+<!-- EmilyDuet:end -->
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>聽浪小屋｜東海岸只有四間房的海邊民宿</title>
+<meta name="description" content="臺灣東部海邊的四房小民宿，由兩位退休老師照顧，早餐是自家菜園種的。">
+<style>
+:root{
+  --ink:#153b46;
+  --deep:#0e2a36;
+  --paper:#f4eee2;
+  --paper2:#ebe2d0;
+  --foam:#fbf8f1;
+  --sea:#2f7580;
+  --mint:#a9cbbd;
+  --coral:#c4532f;
+  --sun:#f0b550;
+  --leaf:#5d7a4a;
+  --serif:"Noto Serif TC","Noto Serif CJK TC","Source Han Serif TC","Songti TC","PMingLiU",serif;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --pad:clamp(20px,6vw,112px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html.demo{scroll-behavior:auto}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.9;font-size:16px;overflow-x:hidden;overflow-x:clip}
+svg{display:block;max-width:100%}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.35}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+section[id]{scroll-margin-top:64px}
+
+/* 紙紋 */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.35;
+  background-image:radial-gradient(rgba(21,59,70,.13) .6px,transparent .8px),radial-gradient(rgba(255,255,255,.5) .6px,transparent .8px);
+  background-size:5px 5px,7px 7px;background-position:0 0,2px 3px}
+
+header{position:fixed;left:0;right:0;top:0;z-index:40;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);transition:background .4s,box-shadow .4s}
+header.solid,header.open{background:rgba(244,238,226,.96);box-shadow:0 1px 0 rgba(21,59,70,.14)}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:700;font-size:19px;letter-spacing:.2em;text-decoration:none;min-height:44px}
+nav{display:flex;align-items:center;gap:4px}
+nav a{text-decoration:none;padding:0 14px;min-height:44px;display:flex;align-items:center;font-size:15px;letter-spacing:.08em}
+nav a:hover{color:var(--coral)}
+nav a.book{background:var(--ink);color:var(--foam);border-radius:99px;padding:0 24px;margin-left:8px}
+nav a.book:hover{background:var(--coral);color:#fff}
+.menu-btn{display:none;width:48px;height:44px;border:1px solid rgba(21,59,70,.35);background:rgba(251,248,241,.6);border-radius:99px;font-size:14px}
+#tide{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--coral);transform-origin:0 50%;transform:scaleX(0)}
+
+/* 首屏 */
+.hero{position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden;background:#cfe0dc}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero-copy{position:absolute;left:var(--pad);top:max(96px,13vh);display:flex;gap:clamp(20px,3vw,48px);align-items:flex-start}
+.hero h1{writing-mode:vertical-rl;font-size:clamp(62px,min(11vh,9vw),150px);letter-spacing:.08em;line-height:1.05}
+.hero-side{max-width:22em;padding-top:8px}
+.hero-side .lead{font-family:var(--serif);font-size:clamp(17px,1.5vw,27px);line-height:1.9;letter-spacing:.06em}
+.hero-side .meta{margin-top:20px;font-size:clamp(13px,.95vw,17px);letter-spacing:.14em;border-top:1px solid rgba(21,59,70,.4);padding-top:12px;display:inline-block}
+.hero-actions{position:absolute;left:var(--pad);bottom:max(28px,7vh);display:flex;gap:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 32px;border-radius:99px;text-decoration:none;letter-spacing:.12em;border:1px solid transparent;transition:transform .25s,background .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn-sun{background:var(--sun);color:var(--deep);font-weight:700}
+.btn-line{border-color:rgba(251,248,241,.8);color:var(--foam);background:rgba(14,42,54,.4)}
+
+/* 共用 */
+.sec{padding:clamp(80px,11vw,180px) var(--pad);position:relative}
+.wrap{max-width:1440px;margin:0 auto}
+.kicker{display:flex;align-items:center;gap:14px;font-size:14px;letter-spacing:.22em;color:var(--coral);margin-bottom:18px}
+.kicker::after{content:"";width:64px;height:1px;background:currentColor}
+h2{font-size:clamp(32px,4.2vw,66px);letter-spacing:.06em}
+.intro{max-width:33em;margin-top:22px;font-size:clamp(16px,1.1vw,19px)}
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+
+/* 主人 */
+.hosts .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(40px,7vw,120px);align-items:center}
+.letter p{margin-top:20px;max-width:34em;font-size:clamp(16px,1.15vw,19px)}
+.sign{font-family:var(--serif);margin-top:30px;letter-spacing:.14em}
+.hosts figure svg{width:100%;height:auto}
+figcaption{font-size:13px;letter-spacing:.12em;margin-top:12px;opacity:.75}
+
+/* 房間 */
+.rooms{background:var(--foam)}
+.room{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,96px);align-items:center;margin-top:clamp(64px,8vw,130px)}
+.room:nth-of-type(even) .art{order:2}
+.art{position:relative}
+.art svg{width:100%;height:auto;border-radius:var(--r,220px 220px 6px 6px)}
+.art::before{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid rgba(21,59,70,.3);border-radius:var(--r,220px 220px 6px 6px);z-index:0}
+.art svg{position:relative;z-index:1}
+.room:nth-of-type(even) .art{--r:6px 160px 6px 160px}
+.room:nth-of-type(3) .art{--r:6px}
+.room:nth-of-type(4) .art{--r:160px 6px 160px 6px}
+.room .no{font-family:var(--serif);color:var(--coral);letter-spacing:.2em;font-size:14px}
+.room h3{font-size:clamp(30px,3vw,48px);letter-spacing:.14em;margin:4px 0 14px}
+.tags{list-style:none;margin:22px 0;border-top:1px solid rgba(21,59,70,.2)}
+.tags li{border-bottom:1px solid rgba(21,59,70,.2);padding:9px 0;font-size:15px}
+.price-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+.price b{font-family:var(--serif);font-size:34px;letter-spacing:.02em}
+.price span{font-size:13px;opacity:.75;margin-left:6px}
+.pick{min-height:48px;padding:0 26px;border-radius:99px;border:1px solid var(--ink);background:none;letter-spacing:.1em;transition:background .25s,color .25s}
+.pick:hover{background:var(--ink);color:var(--foam)}
+
+/* 早餐 */
+.food{background:#dfe7d3}
+.food .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,100px);align-items:center}
+.table-art svg{width:100%;height:auto;max-width:680px;margin:0 auto}
+.seasons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:36px;border-top:1px solid var(--ink)}
+.season{padding:18px 16px 18px 0;border-bottom:1px solid rgba(21,59,70,.3)}
+.season h3{font-size:19px;letter-spacing:.12em}
+.season p{font-size:14px;line-height:1.8}
+.season.now h3::after{content:"現在吃得到";font-family:var(--sans);font-size:11px;letter-spacing:.08em;background:var(--coral);color:#fff;border-radius:99px;padding:2px 8px;margin-left:8px;vertical-align:3px;white-space:nowrap}
+.note{margin-top:22px;font-size:14px}
+.steam{animation:steam 4s ease-in-out infinite;opacity:0}
+.steam:nth-of-type(2){animation-delay:1.3s}
+.steam:nth-of-type(3){animation-delay:2.6s}
+@keyframes steam{0%{opacity:0;transform:translateY(14px)}45%{opacity:.85}100%{opacity:0;transform:translateY(-26px)}}
+
+/* 附近 */
+.explore .wrap>.map-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,100px);margin-top:56px;align-items:start}
+.map{position:sticky;top:90px}
+.map svg{width:100%;height:auto;max-height:calc(100vh - 120px);margin:0 auto}
+.route{stroke-dasharray:1;stroke-dashoffset:var(--draw,1)}
+.pin circle{transition:fill .3s}
+.pin.on .halo{animation:halo 1.6s ease-out infinite}
+.halo{fill:none;stroke:var(--coral);stroke-width:3;opacity:0;transform-box:fill-box;transform-origin:center}
+@keyframes halo{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(1.7)}}
+.pin.on .dot{fill:var(--coral)}
+.spots{list-style:none}
+.spot{border-top:1px solid rgba(21,59,70,.3)}
+.spot button{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;width:100%;background:none;border:0;text-align:left;padding:30px 0}
+.spot i{font-style:normal;font-family:var(--serif);width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);display:grid;place-items:center;transition:background .3s,color .3s}
+.spot.on i{background:var(--coral);border-color:var(--coral);color:#fff}
+.spot strong{display:block;font-family:var(--serif);font-size:23px;letter-spacing:.1em}
+.spot em{display:block;font-style:normal;font-size:13px;color:var(--coral);letter-spacing:.1em}
+.spot span{display:block;font-size:15px;margin-top:6px}
+
+/* 怎麼來 */
+.way{background:var(--sea);color:var(--foam)}
+.way .kicker{color:var(--sun)}
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,64px);margin-top:56px}
+.ways article{border-top:1px solid rgba(251,248,241,.6);padding-top:24px}
+.ways svg{width:110px;height:70px;margin-bottom:14px}
+.ways h3{font-size:24px;letter-spacing:.12em;margin-bottom:8px}
+.ways ol{padding-left:1.3em;font-size:15px}
+.addr{margin-top:48px;font-size:15px;border:1px dashed rgba(251,248,241,.55);padding:18px 22px}
+
+/* 問答 */
+.faq .wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,6vw,100px);align-items:start}
+details{border-bottom:1px solid rgba(21,59,70,.3)}
+details:first-child{border-top:1px solid rgba(21,59,70,.3)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-family:var(--serif);font-size:clamp(17px,1.4vw,22px);min-height:64px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";color:var(--coral);transition:transform .3s;flex:none}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 24px;max-width:36em;animation:drop .4s ease}
+@keyframes drop{from{opacity:0;transform:translateY(-8px)}}
+
+/* 訂房 */
+.booking{background:linear-gradient(#0e2a36,#143d4c 60%,#1b5261);color:var(--foam);overflow:hidden}
+.booking .kicker{color:var(--sun)}
+.night{position:absolute;left:0;top:0;width:100%;height:420px;pointer-events:none}
+.star{animation:tw 3.5s ease-in-out infinite}
+@keyframes tw{50%{opacity:.15}}
+.booking .wrap{position:relative}
+form{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3vw,48px);margin-top:52px;align-items:start}
+.panel{background:var(--foam);color:var(--ink);border-radius:8px;padding:clamp(12px,2.6vw,40px)}
+fieldset{border:0;min-width:0}
+fieldset+fieldset,.block{margin-top:34px}
+legend,.label{font-family:var(--serif);font-size:19px;letter-spacing:.14em;margin-bottom:14px;display:block}
+.room-opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.opt span{display:block;border:1px solid rgba(21,59,70,.3);border-radius:6px;padding:12px 8px;text-align:center;font-size:13px;line-height:1.6;pointer-events:none;transition:background .25s,color .25s}
+.opt b{display:block;font-family:var(--serif);font-size:19px;letter-spacing:.14em}
+.opt input:checked+span{background:var(--ink);color:var(--foam);border-color:var(--ink)}
+.opt input:focus-visible+span{outline:3px solid var(--coral);outline-offset:2px}
+.date-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.date-tab{background:none;border:1px solid rgba(21,59,70,.3);border-radius:6px;padding:8px 14px;text-align:left;min-height:64px}
+.date-tab small{display:block;font-size:12px;letter-spacing:.14em}
+.date-tab b{font-family:var(--serif);font-size:17px}
+.date-tab.active{border-color:var(--coral);box-shadow:inset 0 0 0 1px var(--coral)}
+.cal-head{display:flex;align-items:center;justify-content:space-between}
+.cal-head button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(21,59,70,.3);background:none;font-size:20px}
+.cal-head button:disabled{opacity:.25;cursor:default}
+.cal-title{font-family:var(--serif);font-size:18px;letter-spacing:.1em}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:8px;text-align:center;row-gap:3px}
+.cal-grid .dow{font-size:12px;padding:6px 0;opacity:.7}
+.day{height:50px;border:0;background:none;line-height:1.1;padding:0;font-size:15px;border-radius:6px}
+.day small{display:block;font-size:9px;color:var(--coral);height:11px;white-space:nowrap}
+.day:hover:not(:disabled){background:var(--paper2)}
+.day:disabled{opacity:.28;cursor:default}
+.day.range{background:#d8e8e0;border-radius:0}
+.day.start,.day.end{background:var(--ink);color:#fff;opacity:1}
+.day.start:hover:not(:disabled),.day.end:hover:not(:disabled){background:var(--ink)}
+.day.start small,.day.end small{color:var(--sun)}
+.hint{font-size:13px;margin-top:10px;min-height:1.9em;color:#8c3a20}
+.stepper{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.stepper button{width:52px;height:52px;border-radius:50%;border:1px solid var(--ink);background:none;font-size:22px}
+.stepper button:disabled{opacity:.25;cursor:default}
+.stepper output{font-family:var(--serif);font-size:26px;min-width:3em;text-align:center}
+.stepper .cap{font-size:13px}
+.field{width:100%;min-height:52px;border:1px solid rgba(21,59,70,.3);border-radius:6px;background:#fff;padding:0 14px;font-size:16px}
+.bill{position:sticky;top:88px;border:1px solid rgba(251,248,241,.35);border-radius:8px;padding:clamp(22px,2.6vw,40px)}
+.bill h3{font-size:22px;letter-spacing:.16em;margin-bottom:14px}
+.line{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px dashed rgba(251,248,241,.3);font-size:15px}
+.line span:last-child{white-space:nowrap}
+.line.off{color:var(--sun)}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0;gap:12px}
+.total b{font-family:var(--serif);font-size:clamp(34px,3.6vw,54px);color:var(--sun);white-space:nowrap}
+.submit{width:100%;min-height:58px;border:0;border-radius:99px;background:var(--sun);color:var(--deep);font-weight:700;letter-spacing:.3em;font-size:17px}
+.submit:hover{background:#ffc966}
+.rule{font-size:13px;margin-top:14px;opacity:.85}
+dialog{border:0;border-radius:10px;padding:0;width:min(480px,calc(100vw - 32px));max-height:calc(100vh - 32px);margin:auto;background:var(--foam);color:var(--ink);overflow:auto}
+dialog::backdrop{background:rgba(8,26,34,.7)}
+dialog[open]{animation:drop .45s ease}
+.ticket{padding:32px clamp(22px,6vw,40px)}
+.ticket h3{font-size:26px;letter-spacing:.14em}
+.ticket dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 22px;margin:22px 0;border-top:1px dashed var(--ink);border-bottom:1px dashed var(--ink);padding:18px 0;overflow-wrap:anywhere}
+.ticket dt{opacity:.7}
+.ticket dd{text-align:right}
+.ticket p{font-size:13px}
+.ticket button{width:100%;min-height:50px;margin-top:18px;border-radius:99px;border:1px solid var(--ink);background:none;letter-spacing:.16em}
+
+footer{background:#1b5261;color:var(--foam);text-align:center;padding:0 var(--pad) 48px;font-size:13px;letter-spacing:.1em}
+footer svg.waves{width:100%;height:90px;margin-bottom:26px}
+footer .big{font-family:var(--serif);font-size:26px;letter-spacing:.4em}
+.drift{animation:drift 14s linear infinite}
+.drift.slow{animation-duration:23s}
+@keyframes drift{to{transform:translateX(-240px)}}
+
+.wave-edge{position:absolute;left:0;top:-39px;width:100%;height:40px;overflow:hidden;pointer-events:none}
+.wave-edge svg{width:100%;height:40px}
+
+.tap{position:fixed;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:3px solid var(--coral);background:rgba(240,181,80,.35);pointer-events:none;z-index:80;animation:tap .8s ease-out forwards}
+@keyframes tap{from{transform:scale(1.5);opacity:0}30%{opacity:1}to{transform:scale(.6);opacity:0}}
+
+@media (max-width:900px){
+  .menu-btn{display:block}
+  nav{position:absolute;left:0;right:0;top:64px;flex-direction:column;align-items:stretch;background:var(--paper);padding:8px var(--pad) 20px;box-shadow:0 14px 24px rgba(14,42,54,.18);display:none}
+  header.open nav{display:flex}
+  nav a{min-height:48px}
+  nav a.book{margin:8px 0 0;justify-content:center}
+  .hosts .wrap,.food .wrap,.faq .wrap,.explore .wrap>.map-grid,form,.ways{grid-template-columns:minmax(0,1fr)}
+  .room{grid-template-columns:minmax(0,1fr);gap:40px}
+  .room:nth-of-type(even) .art{order:0}
+  .art{margin-right:12px;--r:120px 120px 6px 6px}
+  .room:nth-of-type(even) .art{--r:6px 90px 6px 90px}
+  .room:nth-of-type(3) .art{--r:6px}
+  .room:nth-of-type(4) .art{--r:90px 6px 90px 6px}
+  .art::before{inset:12px -12px -12px 12px}
+  .map{position:static}
+  .bill{position:static}
+  .room-opts{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:600px){
+  .hero-copy{top:88px;right:20px;gap:18px}
+  .hero h1{font-size:clamp(52px,16vw,68px);flex:none}
+  .hero-side .lead{font-size:16px}
+  .hero-actions{right:20px;bottom:24px}
+  .hero-actions .btn{flex:1;padding:0 10px}
+  .booking{padding-left:12px;padding-right:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .drift,.steam,.star,.pin.on .halo{animation:none}
+  .steam{opacity:.6}
+  .js .rv{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js');if(new URLSearchParams(location.search).get('demo')==='1')document.documentElement.classList.add('demo');</script>
+
+<header id="top-bar">
+  <a class="brand" href="#top">
+    <svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><circle cx="17" cy="10" r="7" fill="#f0b550"/><path d="M1 13q4-4 8 0t8 0 8 0 8 0M5 19q4-4 8 0t8 0 8 0" fill="none" stroke="#153b46" stroke-width="2" stroke-linecap="round"/></svg>
+    聽浪小屋
+  </a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">選單</button>
+  <nav id="nav">
+    <a href="#rooms">房間</a>
+    <a href="#food">早餐</a>
+    <a href="#explore">附近玩</a>
+    <a href="#way">怎麼來</a>
+    <a href="#faq">常見問題</a>
+    <a class="book" href="#booking">訂房</a>
+  </nav>
+  <div id="tide"></div>
+</header>
+
+<main id="top">
+<section class="hero" aria-label="聽浪小屋">
+  <canvas id="sea" role="img" aria-label="手繪插圖：清晨太陽從太平洋升起，岬角上有一間紅瓦白牆的小屋"></canvas>
+  <div class="hero-copy">
+    <h1>聽浪小屋</h1>
+    <div class="hero-side">
+      <p class="lead">太陽從海裡起來的時候，<br>菜園的露水還沒乾。</p>
+      <p class="meta">臺灣東海岸・只有四間房</p>
+    </div>
+  </div>
+  <div class="hero-actions">
+    <a class="btn btn-sun" href="#booking">我要訂房</a>
+    <a class="btn btn-line" href="#rooms">看看房間</a>
+  </div>
+</section>
+
+<section class="sec hosts" id="about">
+  <div class="wrap">
+    <div class="letter rv">
+      <p class="kicker">主人的話</p>
+      <h2>教了三十年書，<br>現在學著看海</h2>
+      <p>我們是周老師和許老師。一個以前教地理，一個教國文。退休那年，我們在海邊找到這棟老房子，花了兩個冬天把它修好。</p>
+      <p>房間只有四間，因為早餐想自己煮、客人的名字想記得住。你不需要排滿行程，坐在廊下聽一下午的浪，我們覺得很好。</p>
+      <p class="sign">周老師、許老師　敬上</p>
+    </div>
+    <figure class="rv">
+      <svg viewBox="0 0 560 460" role="img" aria-label="插圖：兩位老師坐在廊下喝茶看海">
+        <rect width="560" height="460" fill="#e9dfca"/>
+        <rect x="40" y="40" width="480" height="250" fill="#bcd8d6"/>
+        <circle cx="390" cy="150" r="46" fill="#f0b550"/>
+        <rect x="40" y="190" width="480" height="100" fill="#3d8089"/>
+        <g stroke="#cfe6df" stroke-width="3" stroke-linecap="round" fill="none"><path d="M70 214h50M180 234h70M350 205h90M380 224h50M100 262h40M300 256h60M440 270h44"/></g>
+        <path d="M40 40h480v26H40zM40 40h18v320H40zM502 40h18v320h-18zM271 40h14v250h-14z" fill="#8a5a3c"/>
+        <path d="M20 290h520v26H20z" fill="#a8714a"/>
+        <path d="M20 316h520v144H20z" fill="#c4926a"/>
+        <path d="M20 350h520M20 390h520M20 432h520" stroke="#a8714a" stroke-width="2"/>
+        <g>
+          <path d="M108 372c0-70 22-108 62-108s58 40 58 108z" fill="#c4532f"/>
+          <circle cx="172" cy="232" r="33" fill="#e8b996"/>
+          <path d="M138 232c-4-30 16-44 38-42 22 1 34 16 30 34-14-12-40-8-48-18-4 10-10 20-20 26z" fill="#8d918f"/>
+          <g fill="none" stroke="#153b46" stroke-width="2.5"><circle cx="175" cy="236" r="8"/><circle cx="197" cy="236" r="8"/><path d="M183 236h6"/></g>
+          <path d="M332 372c0-70 20-108 58-108s62 38 62 108z" fill="#153b46"/>
+          <circle cx="388" cy="232" r="32" fill="#eec3a0"/>
+          <path d="M353 240c-8-36 14-52 38-52s42 18 32 56c-4-18-8-28-14-34-16 12-36 8-48 8z" fill="#b9bbb6"/>
+          <circle cx="421" cy="206" r="15" fill="#b9bbb6"/>
+          <path d="M92 372h160v18H92zM312 372h160v18H312zM104 390h12v56h-12zM228 390h12v56h-12zM324 390h12v56h-12zM448 390h12v56h-12z" fill="#6f4730"/>
+          <rect x="250" y="342" width="64" height="10" fill="#6f4730"/><rect x="276" y="352" width="10" height="94" fill="#6f4730"/>
+          <path d="M262 326h22v10q-11 8-22 0zM292 326h18v10q-9 8-18 0z" fill="#fbf8f1"/>
+          <path class="steam" d="M272 318q-8-10 0-20t0-18" stroke="#fbf8f1" stroke-width="3" fill="none"/>
+          <path class="steam" d="M302 318q8-10 0-20t0-18" stroke="#fbf8f1" stroke-width="3" fill="none"/>
+        </g>
+      </svg>
+      <figcaption>下午四點的廊下，茶通常已經泡好了。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="sec rooms" id="rooms">
+  <div class="wrap">
+    <div class="rv">
+      <p class="kicker">房間</p>
+      <h2>四扇窗，四種海</h2>
+      <p class="intro">每間房都有獨立衛浴與冷暖空調。價格為每房每晚，含兩位老師準備的早餐；週五、週六晚上每晚加 800 元。</p>
+    </div>
+
+    <article class="room rv">
+      <div class="art">
+        <svg viewBox="0 0 600 440" role="img" aria-label="初日房插圖：床正對著日出的大窗">
+          <rect width="600" height="440" fill="#f1d9bd"/>
+          <rect x="90" y="50" width="420" height="240" fill="#f8c9a0"/>
+          <circle cx="300" cy="190" r="62" fill="#fbe3a0"/>
+          <rect x="90" y="190" width="420" height="100" fill="#4f8d93"/>
+          <path d="M265 204h70M276 220h48M254 240h92M284 260h34" stroke="#fbe3a0" stroke-width="5" stroke-linecap="round"/>
+          <path d="M140 100q12-12 24 0 12-12 24 0M190 76q8-8 16 0 8-8 16 0" fill="none" stroke="#153b46" stroke-width="3"/>
+          <path d="M84 44h432v252H84zM96 56v228h200V56zm208 0v228h200V56z" fill="#fbf8f1" fill-rule="evenodd"/>
+          <path d="M60 36c50 0 62 8 62 8-10 100-10 190 10 262H60zM540 36c-50 0-62 8-62 8 10 100 10 190-10 262h72z" fill="#c4532f" opacity=".85"/>
+          <rect y="340" width="600" height="100" fill="#b88561"/>
+          <path d="M120 318h360l50 122H70z" fill="#fbf8f1"/>
+          <path d="M98 372h404l28 68H70z" fill="#2f7580"/>
+          <path d="M150 306q60-22 130 0v26H150zM320 306q60-22 130 0v26H320z" fill="#fff"/>
+        </svg>
+      </div>
+      <div>
+        <p class="no">壹・二樓東側</p>
+        <h3>初日</h3>
+        <p>躺在床上就能看見太陽浮出海面。想早起的人住這間，不想早起的人，記得拉上窗簾。</p>
+        <ul class="tags"><li>雙人床一張・最多 2 人</li><li>正面海景落地窗</li><li>約 7 坪，附手沖茶具</li></ul>
+        <div class="price-row"><p class="price"><b>NT$3,200</b><span>每晚起</span></p><button type="button" class="pick" data-room="0">預訂初日</button></div>
+      </div>
+    </article>
+
+    <article class="room rv">
+      <div class="art">
+        <svg viewBox="0 0 600 440" role="img" aria-label="潮聲房插圖：圓窗旁有一只木浴桶">
+          <rect width="600" height="440" fill="#9fc3bc"/>
+          <path d="M0 0h600M0 70h600M0 140h600M0 210h600M0 280h600M100 0v330M200 0v330M300 0v330M400 0v330M500 0v330" stroke="#b6d3cb" stroke-width="2"/>
+          <clipPath id="porthole"><circle cx="220" cy="170" r="118"/></clipPath>
+          <g clip-path="url(#porthole)">
+            <rect x="90" y="40" width="260" height="140" fill="#d8ecea"/>
+            <rect x="90" y="170" width="260" height="130" fill="#2f7580"/>
+            <path d="M90 250q40-30 80 0t80 0 100-6v60H90z" fill="#1f5b68"/>
+            <path d="M110 196q18-10 36 0t36 0M220 220q18-10 36 0t36 0M130 232q14-8 28 0" stroke="#d8ecea" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <path d="M262 170l24-44v44zM256 174h40l-6 10h-28z" fill="#fbf8f1"/>
+          </g>
+          <circle cx="220" cy="170" r="122" fill="none" stroke="#8a5a3c" stroke-width="14"/>
+          <rect y="330" width="600" height="110" fill="#e6d3b3"/>
+          <path d="M0 366h600M0 404h600" stroke="#cdb48d" stroke-width="2"/>
+          <path d="M300 258h250l-22 132q-4 16-20 16H342q-16 0-20-16z" fill="#b0764c"/>
+          <path d="M350 262l8 140M400 262l3 142M452 262l-3 142M502 262l-10 140" stroke="#8a5a3c" stroke-width="3"/>
+          <path d="M306 300h238M314 364h222" stroke="#153b46" stroke-width="7"/>
+          <ellipse cx="425" cy="258" rx="127" ry="17" fill="#d8ecea" stroke="#8a5a3c" stroke-width="8"/>
+          <path class="steam" d="M385 236q-14-18 0-36t0-34" stroke="#fbf8f1" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <path class="steam" d="M430 232q14-18 0-36t0-34" stroke="#fbf8f1" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <path class="steam" d="M472 238q-12-16 0-32t0-30" stroke="#fbf8f1" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <path d="M60 330h70l-8 70H68z" fill="#c4532f"/>
+          <path d="M95 330q-50-40-42-90 40 20 42 90zM95 330q-6-70 30-110 20 50-30 110zM95 330q30-50 66-52-10 44-66 52z" fill="#5d7a4a"/>
+        </svg>
+      </div>
+      <div>
+        <p class="no">貳・一樓海側</p>
+        <h3>潮聲</h3>
+        <p>離浪最近的一間。泡在檜色木桶裡，透過圓窗看漁船慢慢經過，晚上就讓潮水聲陪你入睡。</p>
+        <ul class="tags"><li>雙人床一張・最多 2 人</li><li>圓窗與泡澡木桶</li><li>一樓出入，行李不必爬樓梯</li></ul>
+        <div class="price-row"><p class="price"><b>NT$2,800</b><span>每晚起</span></p><button type="button" class="pick" data-room="1">預訂潮聲</button></div>
+      </div>
+    </article>
+
+    <article class="room rv">
+      <div class="art">
+        <svg viewBox="0 0 600 440" role="img" aria-label="月桃房插圖：窗外是菜園與月桃花，室內有上下舖">
+          <rect width="600" height="440" fill="#f3e6c4"/>
+          <rect x="44" y="50" width="270" height="260" fill="#cfe5dd"/>
+          <rect x="44" y="150" width="270" height="50" fill="#4f8d93"/>
+          <path d="M44 200q70-26 140-6t130-8v124H44z" fill="#8fab6d"/>
+          <path d="M60 248h240M52 276h258" stroke="#5d7a4a" stroke-width="12" stroke-dasharray="6 14" stroke-linecap="round"/>
+          <path d="M70 310q-10-90 44-150M70 310q20-70 76-92" stroke="#3f5c35" stroke-width="6" fill="none"/>
+          <path d="M80 240q-36-6-44-40 40-2 44 40zM96 195q30-10 30-46-34 8-30 46zM100 262q40 4 56-24-42-12-56 24z" fill="#5d7a4a"/>
+          <g fill="#fbf8f1" stroke="#c4532f" stroke-width="2"><circle cx="118" cy="160" r="10"/><circle cx="132" cy="176" r="9"/><circle cx="142" cy="195" r="8"/><circle cx="146" cy="218" r="9"/></g>
+          <path d="M38 44h282v272H38zM50 56v248h123V56zm135 0v248h123V56z" fill="#8a5a3c" fill-rule="evenodd"/>
+          <rect y="370" width="600" height="70" fill="#b88561"/>
+          <path d="M356 70h16v330h-16zM548 70h16v330h-16z" fill="#6f4730"/>
+          <path d="M372 190h176v24H372zM372 340h176v24H372z" fill="#8a5a3c"/>
+          <path d="M372 164h176v26H372zM372 314h176v26H372z" fill="#fbf8f1"/>
+          <path d="M430 160h118v30H430zM430 310h118v30H430z" fill="#c4532f"/>
+          <rect x="378" y="148" width="44" height="20" rx="10" fill="#fff"/><rect x="378" y="298" width="44" height="20" rx="10" fill="#fff"/>
+          <path d="M520 190l-30 180M548 190l-30 180M513 232h28M505 278h28M498 324h28" stroke="#6f4730" stroke-width="5"/>
+          <ellipse cx="240" cy="398" rx="110" ry="22" fill="#2f7580"/>
+          <circle cx="262" cy="380" r="24" fill="#f0b550"/><path d="M243 366q20 14 42 8M240 388q22-8 40 10" stroke="#c4532f" stroke-width="4" fill="none"/>
+        </svg>
+      </div>
+      <div>
+        <p class="no">參・一樓菜園側</p>
+        <h3>月桃</h3>
+        <p>推開窗就是菜園和一叢月桃。給帶孩子的家庭，或是三五好友；清晨可以跟著許老師去摘菜。</p>
+        <ul class="tags"><li>雙人床加上下舖・最多 4 人</li><li>菜園景，直通後院</li><li>約 10 坪，附兒童繪本一箱</li></ul>
+        <div class="price-row"><p class="price"><b>NT$4,600</b><span>每晚起</span></p><button type="button" class="pick" data-room="2">預訂月桃</button></div>
+      </div>
+    </article>
+
+    <article class="room rv">
+      <div class="art">
+        <svg viewBox="0 0 600 440" role="img" aria-label="星砂房插圖：閣樓斜屋頂下的天窗看得見星星">
+          <rect width="600" height="440" fill="#2a4a5c"/>
+          <path d="M0 0h600v210L300 30 0 210z" fill="#6f4730"/>
+          <path d="M0 210L300 30l300 180v230H0z" fill="#38607a"/>
+          <path d="M185 130h230l26 150H159z" fill="#0e2a36" stroke="#d9b98c" stroke-width="10"/>
+          <path d="M300 130v150" stroke="#d9b98c" stroke-width="6"/>
+          <g fill="#fbf8f1"><circle class="star" cx="208" cy="166" r="3"/><circle class="star" cx="250" cy="214" r="2"/><circle class="star" style="animation-delay:1s" cx="276" cy="156" r="4"/><circle class="star" style="animation-delay:2s" cx="330" cy="240" r="3"/><circle class="star" cx="392" cy="212" r="2"/><circle class="star" style="animation-delay:1.6s" cx="196" cy="248" r="2"/><circle cx="360" cy="262" r="2"/></g>
+          <path d="M370 152a28 28 0 1 0 24 42 22 22 0 0 1-24-42z" fill="#fbe3a0"/>
+          <rect y="370" width="600" height="70" fill="#8a5a3c"/>
+          <path d="M90 340h420v46H90z" fill="#fbf8f1"/>
+          <path d="M200 334h316v58H200z" fill="#f0b550"/>
+          <path d="M230 334v58M300 334v58M370 334v58M440 334v58" stroke="#d99a38" stroke-width="4"/>
+          <rect x="104" y="318" width="84" height="32" rx="16" fill="#fff"/>
+          <path d="M536 386v-80" stroke="#153b46" stroke-width="5"/>
+          <path d="M510 308q26-44 52 0z" fill="#fbe3a0"/>
+          <circle cx="536" cy="316" r="60" fill="#fbe3a0" opacity=".14"/>
+        </svg>
+      </div>
+      <div>
+        <p class="no">肆・閣樓</p>
+        <h3>星砂</h3>
+        <p>斜屋頂下的小閣樓，天窗正好框住一塊夜空。沒有電視，周老師會借你一張星座盤。</p>
+        <ul class="tags"><li>雙人床加單人床墊・最多 3 人</li><li>觀星天窗</li><li>需爬一段木樓梯</li></ul>
+        <div class="price-row"><p class="price"><b>NT$3,600</b><span>每晚起</span></p><button type="button" class="pick" data-room="3">預訂星砂</button></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="sec food" id="food">
+  <div class="wrap">
+    <div class="table-art rv">
+      <svg viewBox="0 0 600 600" role="img" aria-label="插圖：俯瞰早餐桌，有地瓜粥、青菜、荷包蛋、地瓜與熱茶">
+        <circle cx="300" cy="308" r="282" fill="#000" opacity=".08"/>
+        <g id="table">
+          <circle cx="300" cy="300" r="282" fill="#b98259"/>
+          <g fill="none" stroke="#a46f48" stroke-width="3"><circle cx="300" cy="300" r="250"/><path d="M70 220q230-40 460 6M50 340q250 40 500-8M110 450q190-30 380 4"/></g>
+          <circle cx="255" cy="335" r="108" fill="#153b46"/><circle cx="255" cy="335" r="90" fill="#f8f0da"/>
+          <g fill="#e39a45"><rect x="210" y="300" width="36" height="30" rx="9" transform="rotate(18 228 315)"/><rect x="268" y="345" width="40" height="30" rx="10" transform="rotate(-24 288 360)"/><rect x="225" y="370" width="28" height="24" rx="8"/></g>
+          <g fill="#fff"><circle cx="270" cy="305" r="5"/><circle cx="290" cy="318" r="4"/><circle cx="232" cy="348" r="4"/><circle cx="258" cy="332" r="3"/></g>
+          <circle cx="418" cy="218" r="88" fill="#fbf8f1"/><circle cx="418" cy="218" r="68" fill="none" stroke="#2f7580" stroke-width="3"/>
+          <g fill="#5d7a4a"><ellipse cx="395" cy="205" rx="40" ry="17" transform="rotate(30 395 205)"/><ellipse cx="435" cy="225" rx="44" ry="18" transform="rotate(-20 435 225)"/><ellipse cx="415" cy="245" rx="36" ry="15" transform="rotate(12 415 245)"/><ellipse cx="428" cy="190" rx="34" ry="14" transform="rotate(-48 428 190)"/></g>
+          <path d="M372 190l52 30M402 236l60-22M386 250l52-8" stroke="#a9c58a" stroke-width="3"/>
+          <circle cx="195" cy="165" r="76" fill="#2f7580"/>
+          <path d="M150 165c-6-34 30-52 52-36 30-6 50 22 34 44 8 30-28 46-50 30-24 8-42-14-36-38z" fill="#fff"/>
+          <circle cx="194" cy="166" r="22" fill="#f0b550"/><circle cx="188" cy="159" r="6" fill="#ffe0a0"/>
+          <ellipse cx="430" cy="410" rx="84" ry="58" fill="#e9dfca" transform="rotate(-18 430 410)"/>
+          <path d="M376 420q20-48 90-42 20 14 6 30-46 40-96 12z" fill="#9c3f4a"/>
+          <ellipse cx="462" cy="392" rx="15" ry="20" fill="#f0b550" transform="rotate(42 462 392)"/>
+          <circle cx="120" cy="290" r="46" fill="#fbf8f1"/><circle cx="120" cy="290" r="33" fill="#c99a3d"/>
+          <path d="M112 278q14-8 22 6" stroke="#fbe3a0" stroke-width="4" fill="none"/>
+          <path d="M235 492l230-24M238 510l230-28" stroke="#4d2f1f" stroke-width="7" stroke-linecap="round"/>
+          <path d="M300 92q42-44 92-18-40 40-92 18z" fill="#5d7a4a"/><path d="M300 92l70-14" stroke="#cfe0b0" stroke-width="3"/>
+        </g>
+        <g stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round">
+          <path class="steam" d="M225 300q-16-22 0-44t0-42"/><path class="steam" d="M262 290q16-22 0-44t0-42"/><path class="steam" d="M298 304q-14-20 0-40t0-38"/>
+        </g>
+      </svg>
+    </div>
+    <div class="rv">
+      <p class="kicker">早餐・七點半到九點半</p>
+      <h2>菜園裡有什麼，<br>早上就吃什麼</h2>
+      <p class="intro">地瓜粥是固定班底，配兩樣當天現摘的青菜、放養雞蛋、醃瓜和熱茶。菜單沒有辦法事先決定，因為要看菜長得怎麼樣。</p>
+      <div class="seasons">
+        <div class="season" data-s="0"><h3>春</h3><p>地瓜葉、莧菜、桂竹筍、桑葚醬</p></div>
+        <div class="season" data-s="1"><h3>夏</h3><p>絲瓜、空心菜、秋葵、冰鎮冬瓜茶</p></div>
+        <div class="season" data-s="2"><h3>秋</h3><p>南瓜、龍鬚菜、芋頭、洛神蜜餞</p></div>
+        <div class="season" data-s="3"><h3>冬</h3><p>高麗菜、茼蒿、蘿蔔糕、熱薑茶</p></div>
+      </div>
+      <p class="note">吃素或有過敏食材，訂房時告訴我們一聲就好。</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec explore" id="explore">
+  <div class="wrap">
+    <div class="rv">
+      <p class="kicker">附近玩什麼</p>
+      <h2>不趕路的五個地方</h2>
+      <p class="intro">周老師畫的散步地圖。右邊是太平洋，左邊是山，迷路很難。</p>
+    </div>
+    <div class="map-grid">
+      <div class="map">
+        <svg id="map" viewBox="0 0 520 640" role="img" aria-label="手繪地圖：聽浪小屋與附近五個景點">
+          <rect width="520" height="640" fill="#b9d6d2"/>
+          <path d="M0 0h330c-20 60 40 90 20 150s-70 60-60 130 90 60 70 140-80 70-60 130 10 60 6 90H0z" fill="#e6dcc0"/>
+          <path d="M330 0c-20 60 40 90 20 150s-70 60-60 130 90 60 70 140-80 70-60 130 10 60 6 90" fill="none" stroke="#fbf8f1" stroke-width="10"/>
+          <g fill="#8fab6d"><path d="M0 190l66-104 64 104z"/><path d="M40 230l80-130 76 130z" opacity=".75"/><path d="M0 470l74-118 72 118z"/><path d="M20 600l60-92 64 92z" opacity=".75"/></g>
+          <g stroke="#fbf8f1" stroke-width="3" fill="none" stroke-linecap="round"><path d="M410 90q10-9 20 0t20 0M440 300q10-9 20 0t20 0M390 520q10-9 20 0t20 0M420 580q10-9 20 0t20 0M400 200q10-9 20 0t20 0"/></g>
+          <path d="M250 0c-30 90 30 110-10 190s-40 100-10 160 80 80 40 170-20 80-30 120" fill="none" stroke="#fbf8f1" stroke-width="16"/>
+          <path class="route" pathLength="1" d="M286 70c-20 60 10 80-20 130s-30 70-6 110 30 40 40 80 10 80-20 120-20 60-20 80" fill="none" stroke="#c4532f" stroke-width="4"/>
+          <path d="M0 270q90 0 130 30t180 10" fill="none" stroke="#6aa6ae" stroke-width="9" stroke-linecap="round"/>
+          <g transform="translate(232 302)"><path d="M-22 0L0-20 22 0z" fill="#c4532f"/><path d="M-16 0h32v22h-32z" fill="#fbf8f1" stroke="#153b46" stroke-width="2"/><text x="-30" y="16" text-anchor="end" font-size="20" font-weight="700" fill="#153b46">聽浪小屋</text></g>
+          <g font-size="19" font-weight="700" text-anchor="middle">
+            <g class="pin" data-p="0" transform="translate(324 76)"><circle class="halo" r="24"/><circle class="dot" r="18" fill="#153b46"/><text y="7" fill="#fff">1</text></g>
+            <g class="pin" data-p="1" transform="translate(276 210)"><circle class="halo" r="24"/><circle class="dot" r="18" fill="#153b46"/><text y="7" fill="#fff">2</text></g>
+            <g class="pin" data-p="2" transform="translate(322 318)"><circle class="halo" r="24"/><circle class="dot" r="18" fill="#153b46"/><text y="7" fill="#fff">3</text></g>
+            <g class="pin" data-p="3" transform="translate(328 440)"><circle class="halo" r="24"/><circle class="dot" r="18" fill="#153b46"/><text y="7" fill="#fff">4</text></g>
+            <g class="pin" data-p="4" transform="translate(240 570)"><circle class="halo" r="24"/><circle class="dot" r="18" fill="#153b46"/><text y="7" fill="#fff">5</text></g>
+          </g>
+          <g transform="translate(470 46)" fill="#153b46"><path d="M0-28l9 30H-9z"/><text y="24" text-anchor="middle" font-size="18">北</text></g>
+        </svg>
+      </div>
+      <ol class="spots">
+        <li class="spot on" data-p="0"><button type="button"><i>1</i><span><strong>鯨背岬燈塔</strong><em>騎車 12 分鐘</em><span>白色小燈塔立在像鯨背的岬角上。傍晚風大，帶件外套。</span></span></button></li>
+        <li class="spot" data-p="1"><button type="button"><i>2</i><span><strong>月牙礫灘</strong><em>步行 15 分鐘</em><span>整片圓石子，浪退的時候會發出喀啦喀啦的聲音。適合撿石頭看完再放回去。</span></span></button></li>
+        <li class="spot" data-p="2"><button type="button"><i>3</i><span><strong>白浪溪口</strong><em>步行 8 分鐘</em><span>淡水和海水在這裡相遇，夏天可以泡腳，清晨常有白鷺。</span></span></button></li>
+        <li class="spot" data-p="3"><button type="button"><i>4</i><span><strong>潮間帶石坪</strong><em>騎車 10 分鐘</em><span>退潮時露出一窪窪小水池，寄居蟹很多。出門前先問我們潮汐時間。</span></span></button></li>
+        <li class="spot" data-p="4"><button type="button"><i>5</i><span><strong>週六小市集</strong><em>開車 15 分鐘</em><span>在舊車站前的空地，賣小米甜點、手編器物和剛上岸的魚。</span></span></button></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sec way" id="way">
+  <div class="wave-edge" aria-hidden="true"><svg viewBox="0 0 1440 40" preserveAspectRatio="none"><path d="M0 40V22q60-22 120 0t120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0v18z" fill="#2f7580"/></svg></div>
+  <div class="wrap">
+    <div class="rv">
+      <p class="kicker">怎麼來</p>
+      <h2>沿著海岸公路，一直到聞到鹹味</h2>
+    </div>
+    <div class="ways">
+      <article class="rv">
+        <svg viewBox="0 0 110 70" aria-hidden="true" fill="none" stroke="#fbf8f1" stroke-width="3" stroke-linejoin="round"><path d="M8 14h70q24 8 24 36H8zM18 24h16v12H18zM42 24h16v12H42zM66 24h14l8 12H66zM4 62h102"/><circle cx="28" cy="54" r="6"/><circle cx="80" cy="54" r="6"/></svg>
+        <h3>搭火車</h3>
+        <ol><li>搭東部幹線到花蓮站</li><li>轉海線公車約 70 分鐘，在「聽浪灣」下車</li><li>往海的方向走 3 分鐘</li></ol>
+      </article>
+      <article class="rv">
+        <svg viewBox="0 0 110 70" aria-hidden="true" fill="none" stroke="#fbf8f1" stroke-width="3" stroke-linejoin="round"><path d="M8 52V36l14-4 14-18h34l18 18 14 5v15zM38 32l8-11h10v11zM64 21h5l11 11H64z"/><circle cx="32" cy="54" r="9" fill="#2f7580"/><circle cx="80" cy="54" r="9" fill="#2f7580"/></svg>
+        <h3>自己開車</h3>
+        <ol><li>由花蓮市區沿台 11 線南下</li><li>約 1 小時，看到藍色郵筒後左轉</li><li>屋前可停 4 輛車</li></ol>
+      </article>
+      <article class="rv">
+        <svg viewBox="0 0 110 70" aria-hidden="true" fill="none" stroke="#fbf8f1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="50" r="14"/><circle cx="86" cy="50" r="14"/><path d="M24 50l20-24h30l12 24M44 26l14 24 16-24-4-12h10M38 20h14M58 50H24"/></svg>
+        <h3>需要接送</h3>
+        <ol><li>公車站接送免費，請前一天告知抵達時間</li><li>附腳踏車 6 台，房客免費使用</li></ol>
+      </article>
+    </div>
+    <p class="addr rv">入住 15:00 – 20:00　／　退房 11:00 前　／　地點與交通資訊為虛構示範內容</p>
+  </div>
+</section>
+
+<section class="sec faq" id="faq">
+  <div class="wrap">
+    <div class="rv">
+      <p class="kicker">常見問題</p>
+      <h2>來之前，<br>你可能想問</h2>
+    </div>
+    <div class="rv">
+      <details><summary>可以帶寵物嗎？</summary><p>潮聲房可以帶一隻十公斤以下的毛孩，請訂房後來電告知。其他房間因為有客人過敏，暫時不開放。</p></details>
+      <details><summary>晚到怎麼辦？</summary><p>超過晚上八點抵達，請先打電話。我們會留一盞門燈和一壺熱水。</p></details>
+      <details><summary>颱風天可以取消或改期嗎？</summary><p>氣象單位發布陸上警報、或台鐵與公路中斷時，可全額退費或免費改期半年。</p></details>
+      <details><summary>一般取消的規定是？</summary><p>入住 7 天前取消全額退訂金；3 至 6 天前退一半；2 天內恕不退費，但可以改期一次。</p></details>
+      <details><summary>附近有地方吃晚餐嗎？</summary><p>步行十分鐘有一家麵店、開車七分鐘有熱炒。冬天週日多半公休，出門前問我們一下。</p></details>
+      <details><summary>適合帶小小孩嗎？</summary><p>歡迎。屋子離礁岸很近，請大人全程陪同；六歲以下不佔床不另收費，仍請算在人數裡。</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec booking" id="booking">
+  <svg class="night" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+    <circle cx="1200" cy="110" r="46" fill="#fbe9b0"/><circle cx="1182" cy="98" r="42" fill="#102f3d"/>
+    <g fill="#fbf8f1" id="stars"></g>
+  </svg>
+  <div class="wrap">
+    <div class="rv">
+      <p class="kicker">訂房</p>
+      <h2>挑一個看海的日子</h2>
+      <p class="intro">先點入住日，再點退房日。總價會馬上算給你。</p>
+    </div>
+    <form id="form" novalidate>
+      <div class="panel">
+        <fieldset>
+          <legend>房間</legend>
+          <div class="room-opts" id="room-opts"></div>
+        </fieldset>
+        <div class="block">
+          <span class="label">日期</span>
+          <div class="date-tabs">
+            <button type="button" class="date-tab" id="tab-in"><small>入住</small><b id="val-in">請選擇</b></button>
+            <button type="button" class="date-tab" id="tab-out"><small>退房</small><b id="val-out">請選擇</b></button>
+          </div>
+          <div id="calendar">
+            <div class="cal-head">
+              <button type="button" id="prev" aria-label="上個月">‹</button>
+              <span class="cal-title" id="cal-title" aria-live="polite"></span>
+              <button type="button" id="next" aria-label="下個月">›</button>
+            </div>
+            <div class="cal-grid" id="grid"></div>
+          </div>
+          <p class="hint" id="hint" role="status"></p>
+        </div>
+        <div class="block">
+          <span class="label">人數</span>
+          <div class="stepper">
+            <button type="button" id="minus" aria-label="減少一人">−</button>
+            <output id="guests" aria-live="polite"></output>
+            <button type="button" id="plus" aria-label="增加一人">＋</button>
+            <span class="cap" id="cap"></span>
+          </div>
+        </div>
+        <div class="block">
+          <label class="label" for="name">怎麼稱呼你（可不填）</label>
+          <input class="field" id="name" maxlength="20" autocomplete="name">
+        </div>
+      </div>
+      <aside class="bill">
+        <h3>住宿試算</h3>
+        <div id="lines"></div>
+        <div class="total"><span>總價</span><b id="total">—</b></div>
+        <button class="submit" type="submit" id="submit">送出</button>
+        <p class="rule">平日為原價；週五、週六晚上每晚加 800 元；連住 3 晚以上，總額打 9 折。此為示範網站，送出後不會傳送任何資料。</p>
+      </aside>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <svg class="waves" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+    <path class="drift slow" d="M0 40q60-30 120 0t120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0" fill="none" stroke="#6aa6ae" stroke-width="3"/>
+    <path class="drift" d="M0 66q60-30 120 0t120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0 120 0" fill="none" stroke="#a9cbbd" stroke-width="3"/>
+  </svg>
+  <p class="big">聽浪小屋</p>
+  <p>本網站為虛構示範，房型、價格與地點皆非真實。</p>
+</footer>
+
+<dialog id="dialog" aria-labelledby="dlg-title">
+  <div class="ticket">
+    <h3 id="dlg-title">訂房內容確認</h3>
+    <dl id="summary"></dl>
+    <p>這是示範畫面，資料沒有送出，也沒有真的訂房。</p>
+    <button type="button" id="close">回到網頁</button>
+  </div>
+</dialog>
+
+<script>
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s)};
+var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var isDemo=document.documentElement.classList.contains('demo');
+
+/* ───── 首屏的海 ───── */
+var canvas=$('#sea'),ctx=canvas.getContext('2d'),W=0,H=0,heroOn=true;
+function resize(){
+  var r=canvas.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);
+  W=r.width;H=r.height;
+  canvas.width=Math.round(W*d);canvas.height=Math.round(H*d);
+  ctx.setTransform(d,0,0,d,0,0);
+  draw(performance.now());
+}
+function poly(pts,fill){
+  ctx.beginPath();ctx.moveTo(pts[0],pts[1]);
+  for(var i=2;i<pts.length;i+=2)ctx.lineTo(pts[i],pts[i+1]);
+  ctx.closePath();ctx.fillStyle=fill;ctx.fill();
+}
+function disc(x,y,r,fill){ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fillStyle=fill;ctx.fill()}
+function cloud(x,y,s,a){
+  ctx.save();ctx.globalAlpha=a;ctx.fillStyle='#fbf8f1';ctx.beginPath();
+  ctx.moveTo(x-90*s,y);
+  ctx.bezierCurveTo(x-70*s,y-26*s,x-40*s,y-14*s,x-30*s,y-22*s);
+  ctx.bezierCurveTo(x-10*s,y-50*s,x+40*s,y-42*s,x+44*s,y-16*s);
+  ctx.bezierCurveTo(x+70*s,y-26*s,x+96*s,y-10*s,x+110*s,y);
+  ctx.closePath();ctx.fill();ctx.restore();
+}
+function house(x,y,s,t){
+  ctx.save();ctx.translate(x,y);ctx.scale(s,s);
+  for(var i=0;i<5;i++){
+    var p=((t*.12+i/5)%1);
+    ctx.globalAlpha=(1-p)*.65;disc(66+p*46+Math.sin(p*6)*6,-128-p*70,5+p*13,'#fbf8f1');
+  }
+  ctx.globalAlpha=1;
+  ctx.fillStyle='#8a5a3c';ctx.fillRect(58,-124,16,34);
+  ctx.fillStyle='#fbf3e2';ctx.fillRect(-100,-70,200,70);
+  poly([-118,-66,-70,-112,80,-112,118,-66],'#c4532f');
+  ctx.strokeStyle='#a84324';ctx.lineWidth=1.5;
+  for(var k=-90;k<=90;k+=18){ctx.beginPath();ctx.moveTo(k*.72,-110);ctx.lineTo(k,-68);ctx.stroke()}
+  poly([-30,-92,0,-120,30,-92],'#c4532f');
+  disc(0,-95,9,'#f0b550');
+  [-84,-50,30,64].forEach(function(wx){
+    ctx.fillStyle='#153b46';ctx.fillRect(wx,-50,22,26);
+    ctx.fillStyle='#f6cd72';ctx.fillRect(wx+2,-48,8,22);ctx.fillRect(wx+12,-48,8,22);
+  });
+  ctx.fillStyle='#2f7580';ctx.fillRect(-14,-46,28,46);
+  disc(7,-22,2.5,'#f0b550');
+  ctx.fillStyle='#8a5a3c';ctx.fillRect(-112,0,224,7);
+  /* 曬衣繩 */
+  ctx.strokeStyle='#153b46';ctx.lineWidth=2;ctx.beginPath();
+  ctx.moveTo(-190,4);ctx.lineTo(-190,-42);ctx.moveTo(-122,4);ctx.lineTo(-122,-42);
+  ctx.moveTo(-190,-40);ctx.quadraticCurveTo(-156,-32,-122,-40);ctx.stroke();
+  ['#fbf8f1','#f0b550','#a9cbbd'].forEach(function(c,i){
+    var cx=-182+i*20,sw=Math.sin(t*2+i)*4;
+    poly([cx,-37,cx+14,-36,cx+14+sw,-16,cx+sw,-17],c);
+  });
+  ctx.restore();
+}
+function draw(now){
+  if(!W)return;
+  var t=reduce?0:now/1000;
+  var small=W<700;
+  var sc=Math.min(window.scrollY/H,1);
+  var hz=H*(small?.6:.66);
+  var g=ctx.createLinearGradient(0,0,0,hz);
+  g.addColorStop(0,'#b5d3d6');g.addColorStop(.55,'#e8e2d0');g.addColorStop(1,'#f8c295');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  var sr=small?46:Math.min(W,H*1.6)*.055;
+  var sx=W*(small?.72:.6),sy=hz-sr*.9-sc*H*.16+(reduce?0:Math.max(0,1-t/3)*sr*1.4);
+  var glow=ctx.createRadialGradient(sx,sy,sr,sx,sy,sr*5);
+  glow.addColorStop(0,'rgba(255,221,140,.75)');glow.addColorStop(1,'rgba(255,221,140,0)');
+  ctx.fillStyle=glow;ctx.fillRect(0,0,W,hz);
+  disc(sx,sy,sr,'#fbd47a');
+  var cs=small?.6:1.2;
+  cloud(((t*7+W*.78)%(W+300))-150,H*(small?.47:.2),cs,.75);
+  cloud(((t*4+W*.4)%(W+300))-150,hz-H*.09,cs*.7,.55);
+  cloud(((t*5+W*1.05)%(W+300))-150,H*(small?.52:.36),cs*.55,.6);
+  /* 海鳥 */
+  ctx.strokeStyle='#153b46';ctx.lineWidth=2;ctx.lineCap='round';
+  for(var b=0;b<3;b++){
+    var bx=((t*(16+b*3)+W*.62+b*46)%(W+100))-50,by=H*(small?.53:.25)+b*(small?9:22)+Math.sin(t+b)*7,f=Math.sin(t*4+b*2)*4,bs=small?7:11;
+    ctx.beginPath();ctx.moveTo(bx-bs,by-f);ctx.quadraticCurveTo(bx-bs/2,by-6,bx,by);ctx.quadraticCurveTo(bx+bs/2,by-6,bx+bs,by-f);ctx.stroke();
+  }
+  /* 遠島 */
+  var ix=W*(small?.3:.42),iw=small?70:150;
+  ctx.beginPath();ctx.moveTo(ix-iw,hz);
+  ctx.bezierCurveTo(ix-iw*.4,hz-iw*.12,ix-iw*.2,hz-iw*.36,ix+iw*.1,hz-iw*.28);
+  ctx.bezierCurveTo(ix+iw*.4,hz-iw*.2,ix+iw*.6,hz-iw*.04,ix+iw,hz);
+  ctx.fillStyle='#7fa3a3';ctx.fill();
+  /* 海浪 */
+  var cols=['#79adae','#5c999e','#44848d','#2f707c','#1f5b69','#164756','#0f3846'];
+  var sh=H-hz;
+  for(var i=0;i<cols.length;i++){
+    var p=i/cols.length,y=hz+sh*Math.pow(p,1.35),amp=1+i*(small?1.1:1.8),len=60+i*34,sp=t*(.5+i*.13)*(i%2?1:-1);
+    ctx.beginPath();ctx.moveTo(0,H);ctx.lineTo(0,y);
+    for(var x=0;x<=W+8;x+=8){
+      ctx.lineTo(x,y+Math.sin(x/len+sp+i*2)*amp+Math.sin(x/(len*.43)-sp*1.4)*amp*.35);
+    }
+    ctx.lineTo(W,H);ctx.closePath();ctx.fillStyle=cols[i];ctx.fill();
+    /* 太陽倒影 */
+    ctx.strokeStyle='rgba(253,220,140,'+(.85-p*.7)+')';ctx.lineWidth=2+i*.5;
+    for(var j=0;j<3;j++){
+      var yy=y+6+j*sh*.028,w=sr*(.3+Math.abs(Math.sin(t*1.3+i*3+j*1.7))*.9),ox=Math.sin(t*.8+i*5+j*2.3)*sr*(.5+p);
+      ctx.beginPath();ctx.moveTo(sx+ox-w/2,yy);ctx.lineTo(sx+ox+w/2,yy);ctx.stroke();
+    }
+  }
+  /* 漁船 */
+  var boatX=W*(small?.18:.34)+Math.sin(t*.15)*40,boatY=hz+sh*.11+Math.sin(t*1.6)*2,bsz=small?.6:1;
+  ctx.save();ctx.translate(boatX,boatY);ctx.scale(bsz,bsz);
+  poly([-30,0,32,0,22,10,-22,10],'#153b46');
+  poly([2,-36,2,-3,26,-3],'#fbf8f1');poly([-3,-28,-3,-3,-20,-3],'#c4532f');
+  ctx.restore();
+  /* 岬角與小屋 */
+  var left=W*(small?.3:.55),top=hz+(small?48:H*.035),py=sc*30;
+  ctx.save();ctx.translate(0,py);
+  ctx.beginPath();ctx.moveTo(left,H+40);
+  ctx.bezierCurveTo(left+W*.04,H*.86,left+(W-left)*.08,top+30,left+(W-left)*.26,top+8);
+  ctx.bezierCurveTo(left+(W-left)*.5,top-10,left+(W-left)*.75,top+4,W,top-24);
+  ctx.lineTo(W,H+40);ctx.closePath();ctx.fillStyle='#3f5c45';ctx.fill();
+  ctx.beginPath();ctx.moveTo(left+(W-left)*.14,H+40);
+  ctx.bezierCurveTo(left+(W-left)*.2,top+90,left+(W-left)*.55,top+46,W,top+56);
+  ctx.lineTo(W,H+40);ctx.closePath();ctx.fillStyle='#2f4a39';ctx.fill();
+  var hs=small?.62:Math.min(1.45,W/1400,H/760);
+  var hx=left+(W-left)*(small?.66:.54);
+  house(hx,top+(small?3:2),hs,t);
+  /* 菜畦 */
+  ctx.lineCap='round';
+  for(var r=0;r<3;r++){
+    for(var q=0;q<11;q++){
+      var gx=hx-110*hs+q*22*hs-r*9*hs,gy=top+(22+r*17)*hs;
+      disc(gx,gy,(4.5+r)*hs,r%2?'#8fab6d':'#a9c58a');
+    }
+  }
+  /* 芒草 */
+  ctx.strokeStyle='#d9c58f';ctx.lineWidth=2;
+  for(var m=0;m<26;m++){
+    var mx=left+(W-left)*(.16+(m%13)*.012)+(m>12?(W-left)*.62:0),my=top+46+(m%5)*9,bend=Math.sin(t*1.5+m)*7;
+    ctx.beginPath();ctx.moveTo(mx,my+20);ctx.quadraticCurveTo(mx,my-8,mx+9+bend,my-22-(m%3)*7);ctx.stroke();
+  }
+  ctx.restore();
+  /* 浪花 */
+  ctx.strokeStyle='rgba(251,248,241,.8)';ctx.lineWidth=4;
+  for(var n=0;n<4;n++){
+    var fy=H*(.86+n*.035),fx=left+W*.015-n*5,k2=(Math.sin(t*1.4+n*1.6)+1)*9;
+    ctx.beginPath();ctx.moveTo(fx-22-k2,fy);ctx.quadraticCurveTo(fx-10-k2/2,fy-9,fx+6,fy);ctx.stroke();
+  }
+}
+var last=0;
+function loop(now){
+  if(heroOn&&!reduce&&now-last>30){draw(now);last=now}
+  requestAnimationFrame(loop);
+}
+if('IntersectionObserver' in window)new IntersectionObserver(function(e){heroOn=e[0].isIntersecting}).observe(canvas);
+window.addEventListener('resize',resize);
+resize();requestAnimationFrame(loop);
+
+/* ───── 導覽與捲動 ───── */
+var bar=$('#top-bar'),menu=$('.menu-btn');
+function setMenu(o){bar.classList.toggle('open',o);menu.setAttribute('aria-expanded',o);menu.textContent=o?'關閉':'選單'}
+menu.addEventListener('click',function(){setMenu(!bar.classList.contains('open'))});
+$$('#nav a,.brand').forEach(function(a){a.addEventListener('click',function(){setMenu(false)})});
+
+var pins=$$('.pin'),spots=$$('.spot'),route=$('.route'),mapEl=$('#map'),table=$('#table');
+function setSpot(i){
+  pins.forEach(function(p){p.classList.toggle('on',+p.dataset.p===i)});
+  spots.forEach(function(s){s.classList.toggle('on',+s.dataset.p===i)});
+}
+setSpot(0);
+spots.forEach(function(s){
+  var i=+s.dataset.p;
+  s.addEventListener('click',function(){setSpot(i)});
+  s.addEventListener('mouseenter',function(){setSpot(i)});
+});
+var spotIndex=0;
+function onScroll(){
+  var y=window.scrollY,vh=window.innerHeight,max=document.documentElement.scrollHeight-vh;
+  bar.classList.toggle('solid',y>40);
+  $('#tide').style.transform='scaleX('+(max>0?y/max:0)+')';
+  var m=mapEl.getBoundingClientRect();
+  route.style.setProperty('--draw',reduce?0:1-Math.max(0,Math.min(1,(vh*.85-m.top)/(vh*.9))));
+  var tr=table.ownerSVGElement.getBoundingClientRect();
+  if(!reduce&&tr.bottom>0&&tr.top<vh)table.setAttribute('transform','rotate('+((tr.top-vh/2)/vh*14).toFixed(2)+' 300 300)');
+  /* 桌機上地圖固定時，依捲動位置點亮景點 */
+  if(window.innerWidth>900){
+    var near=0;
+    spots.forEach(function(s,i){if(s.getBoundingClientRect().top<vh*.55)near=i});
+    if(near!==spotIndex){spotIndex=near;setSpot(near)}
+  }
+  if(reduce)draw(0);
+}
+window.addEventListener('scroll',onScroll,{passive:true});
+onScroll();
+
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
+  },{threshold:.08});
+  $$('.rv').forEach(function(el){io.observe(el)});
+}else $$('.rv').forEach(function(el){el.classList.add('in')});
+
+var month=new Date().getMonth()+1;
+var season=month>=3&&month<=5?0:month>=6&&month<=8?1:month>=9&&month<=11?2:3;
+$('.season[data-s="'+season+'"]').classList.add('now');
+
+var stars='';
+for(var i=0;i<60;i++){
+  stars+='<circle class="star" cx="'+((i*389)%1440)+'" cy="'+((i*137)%300+10)+'" r="'+(i%7?1.3:2.4)+'" style="animation-delay:'+(i%9)*.4+'s"/>';
+}
+$('#stars').innerHTML=stars;
+
+/* ───── 訂房 ───── */
+var ROOMS=[
+  {name:'初日',price:3200,cap:2},
+  {name:'潮聲',price:2800,cap:2},
+  {name:'月桃',price:4600,cap:4},
+  {name:'星砂',price:3600,cap:3}
+];
+var WEEK='日一二三四五六';
+var now=new Date();
+var today=new Date(now.getFullYear(),now.getMonth(),now.getDate(),12);
+var lastDay=addDays(today,365);
+var state={room:0,guests:2,cin:null,cout:null,mode:'in',view:new Date(today.getFullYear(),today.getMonth(),1,12)};
+
+function addDays(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12)}
+function key(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function fmt(d){return d.getFullYear()+' 年 '+(d.getMonth()+1)+' 月 '+d.getDate()+' 日'}
+function short(d){return (d.getMonth()+1)+' 月 '+d.getDate()+' 日（'+WEEK[d.getDay()]+'）'}
+function money(n){return 'NT$'+n.toLocaleString('en-US')}
+function isWeekend(d){return d.getDay()===5||d.getDay()===6}
+
+function quote(){
+  if(!state.cin||!state.cout||state.cout<=state.cin)return null;
+  var base=ROOMS[state.room].price,n=0,we=0;
+  for(var d=state.cin;d<state.cout;d=addDays(d,1)){n++;if(isWeekend(d))we++}
+  var sub=n*base+we*800;
+  var total=n>=3?Math.round(sub*.9):sub;
+  return {nights:n,weekend:we,weekday:n-we,base:base,sub:sub,off:sub-total,total:total};
+}
+
+$('#room-opts').innerHTML=ROOMS.map(function(r,i){
+  return '<label class="opt"><input type="radio" name="room" value="'+i+'"'+(i?'':' checked')+'><span><b>'+r.name+'</b>'+money(r.price)+'<br>最多 '+r.cap+' 人</span></label>';
+}).join('');
+
+var notice='';
+function setRoom(i){
+  state.room=i;
+  $$('input[name=room]')[i].checked=true;
+  var cap=ROOMS[i].cap;
+  notice='';
+  if(state.guests>cap){state.guests=cap;notice='「'+ROOMS[i].name+'」最多 '+cap+' 人，人數已調整。'}
+  renderForm();
+}
+$$('input[name=room]').forEach(function(el){el.addEventListener('change',function(){setRoom(+el.value)})});
+$$('.pick').forEach(function(b){
+  b.addEventListener('click',function(){
+    setRoom(+b.dataset.room);
+    $('#booking').scrollIntoView({behavior:reduce?'auto':'smooth'});
+  });
+});
+
+function renderCalendar(){
+  var v=state.view,y=v.getFullYear(),m=v.getMonth();
+  $('#cal-title').textContent=y+' 年 '+(m+1)+' 月';
+  var html=WEEK.split('').map(function(w){return '<span class="dow">'+w+'</span>'}).join('');
+  var lead=new Date(y,m,1,12).getDay(),days=new Date(y,m+1,0,12).getDate();
+  for(var i=0;i<lead;i++)html+='<span></span>';
+  for(var n=1;n<=days;n++){
+    var d=new Date(y,m,n,12),cls='day';
+    var off=d<today||d>lastDay||(state.mode==='out'&&state.cin&&d<=state.cin);
+    var isIn=state.cin&&key(d)===key(state.cin),isOut=state.cout&&key(d)===key(state.cout);
+    if(isIn)cls+=' start';
+    if(isOut)cls+=' end';
+    if(state.cin&&state.cout&&d>state.cin&&d<state.cout)cls+=' range';
+    var tag=isIn?'入住':isOut?'退房':(isWeekend(d)&&!off?'+800':'');
+    html+='<button type="button" class="'+cls+'" data-d="'+key(d)+'" data-n="'+n+'"'+(off?' disabled':'')+
+      ' aria-label="'+fmt(d)+'，星期'+WEEK[d.getDay()]+(isIn?'，入住日':'')+(isOut?'，退房日':'')+'" aria-pressed="'+!!(isIn||isOut)+'">'+n+'<small>'+tag+'</small></button>';
+  }
+  for(var k=lead+days;k<42;k++)html+='<span style="height:50px"></span>';
+  $('#grid').innerHTML=html;
+  $('#prev').disabled=new Date(y,m,1,12)<=today;
+  $('#next').disabled=new Date(y,m+1,1,12)>lastDay;
+}
+function line(a,b,cls){return '<div class="line'+(cls||'')+'"><span>'+a+'</span><span>'+b+'</span></div>'}
+function renderForm(){
+  var r=ROOMS[state.room],q=quote();
+  $('#val-in').textContent=state.cin?short(state.cin):'請選擇';
+  $('#val-out').textContent=state.cout?short(state.cout):'請選擇';
+  $('#tab-in').classList.toggle('active',state.mode==='in');
+  $('#tab-out').classList.toggle('active',state.mode==='out');
+  $('#guests').textContent=state.guests+' 人';
+  $('#minus').disabled=state.guests<=1;
+  $('#plus').disabled=state.guests>=r.cap;
+  $('#cap').textContent='「'+r.name+'」最多 '+r.cap+' 人';
+  $('#hint').textContent=notice||(state.mode==='out'?'請選退房日（須晚於入住日）。要改入住日，請點上方「入住」。':'');
+  var html=line('房間',r.name+'・'+state.guests+' 人');
+  if(q){
+    html+=line('住宿晚數',q.nights+' 晚');
+    if(q.weekday)html+=line('平日 '+q.weekday+' 晚 × '+money(q.base),money(q.weekday*q.base));
+    if(q.weekend)html+=line('週五、六 '+q.weekend+' 晚 × '+money(q.base+800),money(q.weekend*(q.base+800)));
+    if(q.off)html+=line('連住 3 晚以上 9 折','−'+money(q.off),' off');
+  }else html+=line('日期','選好後自動計算');
+  $('#lines').innerHTML=html;
+  $('#total').textContent=q?money(q.total):'—';
+  renderCalendar();
+}
+$('#grid').addEventListener('click',function(e){
+  var b=e.target.closest('.day');
+  if(!b||b.disabled)return;
+  var p=b.dataset.d.split('-'),d=new Date(+p[0],p[1]-1,+p[2],12);
+  notice='';
+  if(state.mode==='in'){
+    state.cin=d;
+    if(state.cout&&state.cout<=d)state.cout=null;
+    state.mode='out';
+  }else{
+    if(d<=state.cin){notice='退房日期必須晚於入住日期。';renderForm();return}
+    state.cout=d;state.mode='in';
+  }
+  renderForm();
+  var again=$('.day[data-d="'+key(d)+'"]');
+  if(again&&!again.disabled)again.focus({preventScroll:true});
+});
+$('#tab-in').addEventListener('click',function(){state.mode='in';notice='';showMonth(state.cin)});
+$('#tab-out').addEventListener('click',function(){
+  notice='';
+  if(!state.cin){state.mode='in';notice='請先選入住日期。';renderForm();return}
+  state.mode='out';showMonth(state.cout||state.cin);
+});
+function showMonth(d){if(d)state.view=new Date(d.getFullYear(),d.getMonth(),1,12);renderForm()}
+function shift(n){state.view=new Date(state.view.getFullYear(),state.view.getMonth()+n,1,12);renderCalendar()}
+$('#prev').addEventListener('click',function(){shift(-1)});
+$('#next').addEventListener('click',function(){shift(1)});
+$('#minus').addEventListener('click',function(){if(state.guests>1){state.guests--;notice='';renderForm()}});
+$('#plus').addEventListener('click',function(){if(state.guests<ROOMS[state.room].cap){state.guests++;notice='';renderForm()}});
+
+var dialog=$('#dialog');
+function closeDialog(){if(dialog.close)dialog.close();else dialog.removeAttribute('open')}
+$('#close').addEventListener('click',closeDialog);
+$('#form').addEventListener('submit',function(e){
+  e.preventDefault();
+  var q=quote();
+  if(!q){
+    state.mode=state.cin?'out':'in';
+    notice=state.cin?'還沒選退房日期喔。':'還沒選入住日期喔。';
+    renderForm();
+    $('#calendar').scrollIntoView({block:'center',behavior:reduce?'auto':'smooth'});
+    return;
+  }
+  var rows=[['稱呼',$('#name').value.trim()||'旅人'],['房間',ROOMS[state.room].name],['入住',short(state.cin)],['退房',short(state.cout)],['晚數',q.nights+' 晚'],['人數',state.guests+' 人'],['總價',money(q.total)]];
+  var dl=$('#summary');
+  dl.textContent='';
+  rows.forEach(function(r){
+    var dt=document.createElement('dt'),dd=document.createElement('dd');
+    dt.textContent=r[0];dd.textContent=r[1];dl.appendChild(dt);dl.appendChild(dd);
+  });
+  if(dialog.showModal)dialog.showModal();else dialog.setAttribute('open','');
+});
+renderForm();
+
+/* ───── 自動展示 ?demo=1 ───── */
+if(isDemo){
+  var stopped=false;
+  ['wheel','touchstart','pointerdown','keydown'].forEach(function(ev){
+    window.addEventListener(ev,function(){stopped=true},{passive:true,once:true});
+  });
+  var check=function(){if(stopped)throw new Error('stop')};
+  var sleep=function(ms){return new Promise(function(ok){setTimeout(ok,ms)}).then(check)};
+  var glide=function(to,speed){
+    var from=window.scrollY;
+    to=Math.max(0,Math.min(to,document.documentElement.scrollHeight-window.innerHeight));
+    var dist=to-from;
+    if(Math.abs(dist)<2)return Promise.resolve();
+    var dur=Math.max(700,Math.abs(dist)/speed*1000),t0=null;
+    var ramp=Math.min(.45,900/dur);
+    return new Promise(function(ok,no){
+      requestAnimationFrame(function step(ts){
+        if(stopped)return no(new Error('stop'));
+        if(t0===null)t0=ts;
+        var p=Math.min(1,(ts-t0)/dur),e;
+        /* 起步與收尾緩和，中段等速 */
+        if(p<ramp)e=p*p/(2*ramp*(1-ramp));
+        else if(p>1-ramp)e=1-(1-p)*(1-p)/(2*ramp*(1-ramp));
+        else e=(p-ramp/2)/(1-ramp);
+        window.scrollTo(0,from+dist*e);
+        if(p<1)requestAnimationFrame(step);else ok();
+      });
+    });
+  };
+  var topOf=function(el){return el.getBoundingClientRect().top+window.scrollY};
+  var tap=function(sel){
+    var el=$(sel);
+    var r=el.getBoundingClientRect(),vh=window.innerHeight;
+    var move=(r.top<90||r.bottom>vh-40)?glide(window.scrollY+r.top-vh*.45,500):Promise.resolve();
+    return move.then(function(){
+      var b=$(sel).getBoundingClientRect(),dot=document.createElement('div');
+      dot.className='tap';dot.style.left=(b.left+b.width/2)+'px';dot.style.top=(b.top+b.height/2)+'px';
+      (dialog.open?dialog:document.body).appendChild(dot);
+      setTimeout(function(){dot.remove()},850);
+      return sleep(420).then(function(){$(sel).click();return sleep(650)});
+    });
+  };
+  var run=async function(){
+    window.scrollTo(0,0);
+    await sleep(3200);
+    var speed=window.innerWidth<700?300:340;
+    var stops=['#about','#rooms','#food','#explore','#way','#faq'];
+    for(var i=0;i<stops.length;i++){
+      await glide(topOf($(stops[i]))-40,speed);
+      await sleep(stops[i]==='#faq'?500:900);
+      if(stops[i]==='#rooms'){
+        var rooms=$$('.room');
+        for(var j=0;j<rooms.length;j++){
+          var h=rooms[j].offsetHeight,vh=window.innerHeight;
+          await glide(topOf(rooms[j])-Math.max(72,(vh-h)/2),speed);
+          await sleep(900);
+        }
+      }
+      if(stops[i]==='#faq'){await tap('#faq details summary');await sleep(900)}
+    }
+    await glide(topOf($('#booking'))-40,speed);
+    await sleep(900);
+    var cin=addDays(today,7);
+    while(cin.getDay()!==5)cin=addDays(cin,1);
+    var cout=addDays(cin,3);
+    await tap('.opt:nth-child(3) input');
+    await tap('#tab-in');
+    var pick=async function(d){
+      while(state.view.getFullYear()*12+state.view.getMonth()<d.getFullYear()*12+d.getMonth())await tap('#next');
+      await tap('.day[data-d="'+key(d)+'"]');
+    };
+    await pick(cin);
+    await pick(cout);
+    while(state.guests<3)await tap('#plus');
+    var input=$('#name');
+    var ir=input.getBoundingClientRect();
+    await glide(window.scrollY+ir.top-window.innerHeight*.45,400);
+    input.value='';
+    var who='小海一家';
+    for(var c=1;c<=who.length;c++){input.value=who.slice(0,c);await sleep(220)}
+    await sleep(500);
+    if(window.innerWidth<=900){await glide(topOf($('.bill'))-80,300);await sleep(1400)}
+    await tap('#submit');
+    await sleep(3800);
+    await tap('#close');
+    await sleep(600);
+    await glide(document.documentElement.scrollHeight,speed);
+    await sleep(1000);
+    await glide(0,Math.max(2200,window.scrollY/6));
+  };
+  run().catch(function(e){if(e.message!=='stop')console.error(e)});
+}
+})();
+</script>
+<!-- EmilyDuet:start -->
+<a id="ed-credit" href="https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ" target="_blank" rel="noopener" style="position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:2147483647;writing-mode:vertical-rl;padding:10px 4px;border-radius:0 7px 7px 0;background:rgba(12,15,26,.55);color:#fff;font:600 12px/1.2 system-ui,'Microsoft JhengHei',sans-serif;letter-spacing:.06em;text-decoration:none">EmilyDuet</a>
+<script>(()=>{const a=document.getElementById('ed-credit'),h=location.hostname;for(const k of['pointerdown','mousedown','touchstart','click'])a.addEventListener(k,e=>e.stopPropagation());
+if(h&&h!=='emilyduet.github.io'&&!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(h)){a.textContent='原作 EmilyDuet，看原版';a.href='https://emilyduet.github.io/sonnet-demos/works/inn/medium/'}
+console.log('%cEmilyDuet','font:700 22px sans-serif;color:#ff8a5c','\n原版：https://emilyduet.github.io/sonnet-demos/works/inn/medium/\n頻道：https://www.youtube.com/channel/UC3T-DiCgDp4_JdcTGE6ZIFQ\n授權：CC BY-NC 4.0，分享請標示出處')})()</script>
+<!-- EmilyDuet:end -->
+</body>
+</html>
